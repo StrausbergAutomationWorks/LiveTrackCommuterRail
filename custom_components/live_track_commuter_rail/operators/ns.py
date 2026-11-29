@@ -11,10 +11,15 @@ record carrying `observed_at_source: "first_seen"`. SPEED (`snelheid`, km/h) and
 this is the first railroad here whose feed reports a speed (D2). NO SNAPPING for accuracy; `horizontaleNauwkeurigheid`
 is never published (it is not metres of error; NS note 4.5).
 
-LABEL the train number (Fleet's label). HOVER: "Sprinter <number> · <first>–<last>", e.g. "Sprinter 6632 ·
-Dordrecht–Arnhem Centraal".
+LABEL the train's LINE ("S41") from 13 December 2026, when OVapi's timetable names NS's line numbers; else the train
+number (Fleet's label). HOVER: "<route name> <number> · <first>–<last>", e.g. "Sprinter 6632 · Dordrecht–Arnhem
+Centraal", from 13 December "S41 6632 · ...": the number stays in the hover.
 
-THE LOOK: NS geel #FFC917 with NS blauw #003082 ring, number and arrow outline, as Intercity Rail's `ns`.
+THE LOOK (backlog 369): the shared table saw_livetrack.ns.train_look, the same one Live Track Intercity Rail reads: the
+line's colour on NS's Spoorkaart, a ring by shade, a disc (an S line is never a pill). A Sprinter the table does not
+name (no timetable match, or the generic "Sprinter") keeps NS geel #FFC917 with NS blauw #003082 ring, number and
+arrow outline, the number outlined in the yellow. Fleet styles every train in that fallback (ns_styling); the
+adapter's extras put each train's own look and label over it (poll.apply_extras).
 
 LATE (Lee: "Use 3/10"): NS counts a train on time when it arrives less than 3 minutes late (the 2025-2033 concession's
 definitions, NS note 4.3) and reports 10 minutes beside it. Late from 3, very late from 10.
@@ -38,9 +43,6 @@ from saw_livetrack.ns import ATTRIBUTION, COMMUTER, KEY_URL, OP_NS, TERMS_URL, V
 from .. import ns_lines
 from .base import SOURCE_NS, Obs, Operator
 
-NS_YELLOW = "#FFC917"
-NS_BLUE = "#003082"
-RING_WIDTH = 3
 LATE_MIN = 3
 VERY_LATE_MIN = 10
 # The lines are SpoorKaart's track and the fixes GPS within metres of it (NS note 4.5); a pair SpoorKaart does not draw
@@ -49,15 +51,8 @@ OFF_RAIL_M = 1000.0
 
 
 def look() -> dict[str, Any]:
-    return {
-        "marker_color": NS_YELLOW,
-        "marker_ring_color": NS_BLUE,
-        "marker_ring_width": RING_WIDTH,
-        "marker_label_color": NS_BLUE,
-        "marker_label_outline_color": "none",
-        "marker_arrow_color": NS_YELLOW,
-        "marker_arrow_outline_color": NS_BLUE,
-    }
+    """The look of a Sprinter the table does not name (module docstring, THE LOOK); no label."""
+    return _ns.fallback_look("SPR")
 
 
 def parse(trains: list[Mapping[str, Any]] | None) -> list[Obs]:
@@ -101,7 +96,7 @@ def ns_stops(trains: list[Mapping[str, Any]] | None, static: dict[str, Any] | No
         if not number:
             continue
         key = ns_lines.identity(number, tr.get("service_date"))
-        keys: dict[str, Any] = look()
+        keys: dict[str, Any] = _ns.train_look(tr)
         if tr.get("observed_at") is not None and tr.get("observed_at_source"):
             keys["observed_at_source"] = tr["observed_at_source"]
         if tr.get("speed_kmh") is not None:
@@ -128,7 +123,7 @@ def ns_styling(obs: Obs) -> dict[str, Any]:
 
 
 def ns_decorate(rec: dict[str, Any], obs: Obs, static: dict[str, Any] | None) -> None:
-    """The lateness rule, in place (the label is Fleet's: the train number)."""
+    """The lateness rule, in place (the label is the line's or Fleet's train number: ns_stops)."""
     rec["late_threshold_min"] = LATE_MIN
     rec["very_late_threshold_min"] = VERY_LATE_MIN
 

@@ -17,7 +17,7 @@ Hver bane legges til for seg, fra banens egne åpne data.
 > i 8 land på 3 kontinenter, og vi legger til flere baner og land. Mangler din?
 > [Foreslå den](#hjelp-den-å-vokse), eller legg den til selv: vi hjelper deg.
 
-**Status: 0.1.7, utgitt.** I katalogen til Marketplace ([installer den
+**Status: 0.1.8, utgitt.** I katalogen til Marketplace ([installer den
 nedenfor](#installer-den-trinn-for-trinn)).
 
 Originalt arbeid av StrausbergAutomationWorks. Ikke tilknyttet, eller
@@ -522,14 +522,17 @@ Transport for Ireland, snudd mot Dublin eller Cork. Forsinket fra 5 minutter
 
 ### NS Sprinter (Nederland)
 
-Fra NS sine kjøretøydata, med din egen nøkkel. Etiketten er tognummeret;
-boksen som vises når du peker, sier "Sprinter 6632 · Dordrecht–Arnhem
-Centraal". NS-gul med en NS-blå ring. Dette er den eneste strømmen her som
-melder togets egen fart og retning, og begge sendes videre (`speed_kmh`,
-`course_deg`). Neste stasjon og forsinkelsen kommer fra rutetabellen til
-OVapi. Sporet er NS SpoorKaart, lastet ned én gang om dagen; et tog glir
-langs det mellom to posisjoner, og en posisjon mer enn 1 km fra det avvises.
-Forsinket fra 3 minutter (NS sin egen definisjon), svært forsinket fra 10.
+Fra NS sine kjøretøydata, med din egen nøkkel. Fra 13. desember 2026 er
+etiketten togets linje (S41) i linjens farge fra NS sitt linjekart, med en
+ring etter fargetonen, og boksen som vises når du peker, nevner linjen før
+tognummeret. Et tog uten linje beholder nummeret sitt og NS-gul med en NS-blå
+ring; boksen sier da "Sprinter 6632 · Dordrecht–Arnhem Centraal". Dette er den
+eneste strømmen her som melder togets egen fart og retning, og begge sendes
+videre (`speed_kmh`, `course_deg`). Neste stasjon og forsinkelsen kommer fra
+rutetabellen til OVapi. Sporet er NS SpoorKaart, lastet ned én gang om dagen;
+et tog glir langs det mellom to posisjoner, og en posisjon mer enn 1 km fra
+det avvises. Forsinket fra 3 minutter (NS sin egen definisjon), svært
+forsinket fra 10.
 
 ### Vy, Go-Ahead Norge og Flytoget (Norge)
 

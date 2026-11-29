@@ -19,7 +19,7 @@ open data.
 > landen toe. Ontbreekt de jouwe? [Stel hem voor](#help-het-groeien), of voeg
 > hem zelf toe: we helpen je daarbij.
 
-**Status: 0.1.7, uitgebracht.** In de catalogus van de Marktplaats ([installeer
+**Status: 0.1.8, uitgebracht.** In de catalogus van de Marktplaats ([installeer
 het hieronder](#installeren-stap-voor-stap)).
 
 Origineel werk van StrausbergAutomationWorks. Niet verbonden aan, of
@@ -540,15 +540,18 @@ eigen regel van Irish Rail), sterk vertraagd vanaf 10.
 
 ### NS Sprinter (Nederland)
 
-Uit de voertuiggegevens van NS, met je eigen sleutel. Het label is het
-treinnummer; het hoverblok zegt "Sprinter 6632 · Dordrecht–Arnhem Centraal".
-NS-geel met een NS-blauwe ring. Dit is de enige feed hier die de eigen
-snelheid en richting van de trein meldt, en beide worden doorgegeven
-(`speed_kmh`, `course_deg`). De volgende halte en de vertraging komen uit de
-dienstregeling van OVapi. Het spoor is de SpoorKaart van NS, eens per dag
-gedownload; een trein glijdt er tussen twee posities langs, en een positie
-meer dan 1 km ervandaan wordt geweigerd. Vertraagd vanaf 3 minuten (de eigen
-definitie van NS), sterk vertraagd vanaf 10.
+Uit de voertuiggegevens van NS, met je eigen sleutel. Vanaf 13 december 2026
+is het label de lijn van de trein (S41), in de kleur van die lijn op de
+lijnenkaart van NS, met een ring naar de tint, en noemt het hoverblok de lijn
+vóór het treinnummer. Een trein zonder lijn houdt zijn nummer en NS-geel met
+een NS-blauwe ring; het hoverblok zegt dan "Sprinter 6632 · Dordrecht–Arnhem
+Centraal". Dit is de enige feed hier die de eigen snelheid en richting van de
+trein meldt, en beide worden doorgegeven (`speed_kmh`, `course_deg`). De
+volgende halte en de vertraging komen uit de dienstregeling van OVapi. Het
+spoor is de SpoorKaart van NS, eens per dag gedownload; een trein glijdt er
+tussen twee posities langs, en een positie meer dan 1 km ervandaan wordt
+geweigerd. Vertraagd vanaf 3 minuten (de eigen definitie van NS), sterk
+vertraagd vanaf 10.
 
 ### Vy, Go-Ahead Norge en Flytoget (Noorwegen)
 

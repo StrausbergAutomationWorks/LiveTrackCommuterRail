@@ -19,7 +19,7 @@ sus propios datos abiertos.
 > ¿Falta la tuya? [Sugiérela](#ayúdanos-a-hacerlo-crecer), o añádela tú mismo:
 > te ayudaremos a hacerlo.
 
-**Estado: 0.1.7, publicado.** En el catálogo del Marketplace ([instálalo más
+**Estado: 0.1.8, publicado.** En el catálogo del Marketplace ([instálalo más
 abajo](#instalarlo-paso-a-paso)).
 
 Obra original de StrausbergAutomationWorks. Sin relación con Metra, el
@@ -561,15 +561,17 @@ Con retraso desde 4 minutos, con mucho retraso desde 8.
 
 ### NS Sprinter (Países Bajos)
 
-De los datos de vehículos de NS, con tu propia clave. La etiqueta es el número
-de tren; el recuadro emergente dice "Sprinter 6632 · Dordrecht–Arnhem
-Centraal". Amarillo de NS con un anillo azul de NS. Es el único canal de aquí
-que da la velocidad y el sentido del propio tren, y los dos se transmiten
-(`speed_kmh`, `course_deg`). La próxima parada y el retraso vienen del horario
-de OVapi. La vía es la SpoorKaart de NS, descargada una vez al día; un tren se
-desliza por ella entre dos posiciones, y una posición a más de 1 km de ella se
-rechaza. Con retraso desde 3 minutos (la propia definición de NS), con mucho
-retraso desde 10.
+De los datos de vehículos de NS, con tu propia clave. Desde el 13 de diciembre
+de 2026 la etiqueta es la línea del tren (S41), en su color del mapa de líneas
+de NS, con un anillo según el tono, y el recuadro emergente nombra la línea
+antes del número de tren. Un tren sin línea conserva su número y el amarillo
+de NS con un anillo azul de NS; el recuadro dice entonces "Sprinter 6632 ·
+Dordrecht–Arnhem Centraal". Es el único canal de aquí que da la velocidad y el
+sentido del propio tren, y los dos se transmiten (`speed_kmh`, `course_deg`).
+La próxima parada y el retraso vienen del horario de OVapi. La vía es la
+SpoorKaart de NS, descargada una vez al día; un tren se desliza por ella entre
+dos posiciones, y una posición a más de 1 km de ella se rechaza. Con retraso
+desde 3 minutos (la propia definición de NS), con mucho retraso desde 10.
 
 ### SL Pendeltåg, Västtågen y Arlanda Express (Suecia)
 

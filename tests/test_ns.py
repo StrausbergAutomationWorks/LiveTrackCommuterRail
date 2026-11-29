@@ -119,6 +119,49 @@ class Observations(unittest.TestCase):
         self.assertEqual(rec, {"late_threshold_min": 3, "very_late_threshold_min": 10})
 
 
+class Look(unittest.TestCase):
+    """From 13 December 2026 (backlog 369): the label is the line, the look the shared table's."""
+
+    def test_a_sprinter_on_its_line(self):
+        from saw_livetrack import ns as lib
+        _, _, extras = nsop.ns_stops([train(route_name="S41")], None, NOW)
+        ex = extras["6632-11"]
+        self.assertEqual(ex["marker_label"], "S41")
+        self.assertEqual({k: v for k, v in ex.items() if k.startswith("marker_") and k != "marker_label"},
+                         lib.line_look("NS", "S41"))
+        self.assertEqual((ex["marker_color"], ex["marker_inner_ring_color"]), ("#0067B3", "#FFFFFF"))
+        self.assertNotIn("marker_shape", ex)
+        self.assertEqual(ex["line_name"], "S41 6632 · Dordrecht–Breda")
+
+    def test_r_net_s86_is_slate(self):
+        _, _, extras = nsop.ns_stops([train(number="8726", route_name="S86", agency="R-net")], None, NOW)
+        self.assertEqual((extras["8726-11"]["marker_label"], extras["8726-11"]["marker_color"]), ("S86", "#354868"))
+
+    def test_a_generic_name_keeps_ns_yellow_with_the_number(self):
+        _, _, extras = nsop.ns_stops([train()], None, NOW)
+        ex = extras["6632-11"]
+        self.assertEqual(ex["marker_label"], "6632")
+        self.assertEqual((ex["marker_color"], ex["marker_label_outline_color"]), ("#FFC917", "#FFC917"))
+        self.assertNotIn("marker_shape", ex)
+        self.assertNotIn("marker_inner_ring_color", ex)
+
+    def test_fleets_fallback_is_the_yellow_disc(self):
+        from saw_livetrack import ns as lib
+        self.assertEqual(nsop.ns_styling(None), lib.fallback_look("SPR"))
+        self.assertNotIn("marker_label", nsop.ns_styling(None))
+
+    def test_the_line_label_reaches_the_map(self):
+        poll = load("poll")
+        _, _, extras = nsop.ns_stops([train(route_name="S41")], None, NOW)
+        rec = dict({"vehicle_id": "6632-11", "marker_label": "6632", "in_service": True, "train": "6632"},
+                   **nsop.ns_styling(None))
+        result = {"vehicles": {"6632-11": rec}}
+        poll.apply_extras(result, extras)
+        a = attributes.to_attributes(result["vehicles"]["6632-11"], "ns")
+        self.assertEqual((a["marker_label"], a["marker_color"], a["marker_inner_ring_width"]), ("S41", "#0067B3", 2.5))
+        self.assertNotIn("marker_shape", a)
+
+
 class Map(unittest.TestCase):
     def test_observed_at_source_and_speed_reach_the_map(self):
         rec = {"vehicle_id": "6632-11", "marker_label": "6632", "in_service": True,

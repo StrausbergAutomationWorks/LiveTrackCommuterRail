@@ -18,7 +18,7 @@ next stop. Each railroad is added on its own, from its own open data.
 > countries. Is yours missing? [Suggest it](#help-it-grow), or add it
 > yourself: we will help you do it.
 
-**Status: 0.1.7, released.** In the Marketplace's catalog ([install it
+**Status: 0.1.8, released.** In the Marketplace's catalog ([install it
 below](#install-it-step-by-step)).
 
 Original work by StrausbergAutomationWorks. Not affiliated with, or endorsed
@@ -509,14 +509,16 @@ Ireland's network map, swapped toward Dublin or Cork. Late from 5 minutes
 
 ### NS Sprinter (the Netherlands)
 
-From NS's vehicle data, with your own key. The label is the train number; the
-hover box reads "Sprinter 6632 · Dordrecht–Arnhem Centraal". NS yellow with an
-NS blue ring. This is the one feed here that reports a train's own speed and
-direction, and both are passed on (`speed_kmh`, `course_deg`). The next stop
-and the delay come from OVapi's timetable. The track is NS's SpoorKaart,
-downloaded once a day; a train slides along it between positions, and a
-position more than 1 km from it is refused. Late from 3 minutes (NS's own
-definition), very late from 10.
+From NS's vehicle data, with your own key. From 13 December 2026 the label is
+the train's line (S41) in its colour from NS's line map, with a ring by shade,
+and the hover box names the line before the train number. A train with no line
+keeps its number and NS yellow with an NS blue ring; the hover box then reads
+"Sprinter 6632 · Dordrecht–Arnhem Centraal". This is the one feed here that
+reports a train's own speed and direction, and both are passed on
+(`speed_kmh`, `course_deg`). The next stop and the delay come from OVapi's
+timetable. The track is NS's SpoorKaart, downloaded once a day; a train slides
+along it between positions, and a position more than 1 km from it is refused.
+Late from 3 minutes (NS's own definition), very late from 10.
 
 ### Vy, Go-Ahead Norge and Flytoget (Norway)
 

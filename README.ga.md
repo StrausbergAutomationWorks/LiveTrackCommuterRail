@@ -19,7 +19,7 @@ leith, óna shonraí oscailte féin.
 > iarnród agus tíortha leis. An bhfuil d'iarnród féin in easnamh?
 > [Mol é](#cuidigh-leis-fás), nó cuir leis tú féin é: cabhróimid leat.
 
-**Stádas: 0.1.7, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
+**Stádas: 0.1.8, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
 é](#suiteáil-é-céim-ar-chéim)).
 
 Saothar bunaidh le StrausbergAutomationWorks. Níl baint aige le Metra,
@@ -560,15 +560,17 @@ an-mhoillithe ó 8.
 
 ### NS Sprinter (An Ísiltír)
 
-Ó shonraí feithiclí NS, le d'eochair féin. Is é an lipéad uimhir na traenach;
-deir an bosca a fheictear nuair a dhíríonn tú air "Sprinter 6632 ·
-Dordrecht–Arnhem Centraal". Buí NS le fáinne gorm NS. Is í seo an t-aon
-fhoinse anseo a thuairiscíonn luas agus treo na traenach féin, agus cuirtear an
-dá cheann ar aghaidh (`speed_kmh`, `course_deg`). Tagann an chéad stad eile
-agus an mhoill ó chlár ama OVapi. Is é an rian SpoorKaart NS, íoslódáilte uair
-sa lá; sleamhnaíonn traein feadh air idir dhá shuíomh, agus diúltaítear do
-shuíomh atá níos mó ná 1 km uaidh. Moillithe ó 3 nóiméad (sainmhíniú NS féin),
-an-mhoillithe ó 10.
+Ó shonraí feithiclí NS, le d'eochair féin. Ón 13 Nollaig 2026 is é an lipéad
+líne na traenach (S41), i ndath na líne ó léarscáil línte NS, le fáinne de réir
+an scátha, agus ainmníonn an bosca a fheictear nuair a dhíríonn tú air an líne
+roimh uimhir na traenach. Coinníonn traein gan líne a huimhir agus buí NS le
+fáinne gorm NS; deir an bosca ansin "Sprinter 6632 · Dordrecht–Arnhem
+Centraal". Is í seo an t-aon fhoinse anseo a thuairiscíonn luas agus treo na
+traenach féin, agus cuirtear an dá cheann ar aghaidh (`speed_kmh`,
+`course_deg`). Tagann an chéad stad eile agus an mhoill ó chlár ama OVapi. Is é
+an rian SpoorKaart NS, íoslódáilte uair sa lá; sleamhnaíonn traein feadh air
+idir dhá shuíomh, agus diúltaítear do shuíomh atá níos mó ná 1 km uaidh.
+Moillithe ó 3 nóiméad (sainmhíniú NS féin), an-mhoillithe ó 10.
 
 ### Renfe Cercanías agus Rodalies (An Spáinn)
 

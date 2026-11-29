@@ -103,8 +103,8 @@ class Registry(unittest.TestCase):
 
     def test_the_manifest_asks_for_0_2_39(self):
         m = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
-        # 0.2.42 since 2026-11-20: Live Track writes only its own map-card resource rows (hacs/default review).
-        self.assertIn("saw-livetrack[gtfs]>=0.2.42,<0.3", m["requirements"])
+        # 0.2.44 since 2026-11-28: NS's line look, saw_livetrack.ns.train_look (backlog 369). 0.2.42 from 2026-11-20: Live Track writes only its own map-card resource rows (hacs/default review).
+        self.assertIn("saw-livetrack[gtfs]>=0.2.44,<0.3", m["requirements"])
 
     @unittest.skipUnless(LIB_REF.exists(), "LiveTrackCore clone not present")
     def test_the_shared_copy_is_byte_exact(self):

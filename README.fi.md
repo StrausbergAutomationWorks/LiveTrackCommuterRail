@@ -19,7 +19,7 @@ omista avoimista tiedoista.
 > Puuttuuko omasi? [Ehdota sitä](#auta-sitä-kasvamaan), tai lisää se itse:
 > autamme sinua.
 
-**Tila: 0.1.7, julkaistu.** Markkinapaikan luettelossa ([asenna se
+**Tila: 0.1.8, julkaistu.** Markkinapaikan luettelossa ([asenna se
 alempana](#asenna-se-vaihe-vaiheelta)).
 
 StrausbergAutomationWorksin alkuperäinen työ. Ei sidoksissa seuraaviin,
@@ -504,14 +504,17 @@ lähijunille), paljon myöhässä 12 minuutista.
 
 ### NS Sprinter (Alankomaat)
 
-NS:n kalustotiedoista omalla avaimellasi. Nimiö on junanumero; osoitettaessa
-näkyvä ruutu kertoo "Sprinter 6632 · Dordrecht–Arnhem Centraal". NS:n keltainen
-NS:n sinisellä renkaalla. Tämä on täällä ainoa syöte, joka ilmoittaa junan
-oman nopeuden ja suunnan, ja molemmat välitetään (`speed_kmh`, `course_deg`).
-Seuraava asema ja myöhästyminen tulevat OVapin aikataulusta. Rata on NS:n
-SpoorKaart, joka ladataan kerran päivässä; juna liukuu sitä pitkin kahden
-sijainnin välillä, ja yli 1 km:n päässä siitä oleva sijainti hylätään.
-Myöhässä 3 minuutista (NS:n oma määritelmä), paljon myöhässä 10 minuutista.
+NS:n kalustotiedoista omalla avaimellasi. 13. joulukuuta 2026 alkaen nimiö on
+junan linja (S41) linjan värissä NS:n linjakartasta, sävyn mukaisella
+renkaalla, ja osoitettaessa näkyvä ruutu kertoo linjan ennen junanumeroa. Juna
+ilman linjaa säilyttää numeronsa ja NS:n keltaisen NS:n sinisellä renkaalla;
+ruutu kertoo silloin "Sprinter 6632 · Dordrecht–Arnhem Centraal". Tämä on
+täällä ainoa syöte, joka ilmoittaa junan oman nopeuden ja suunnan, ja molemmat
+välitetään (`speed_kmh`, `course_deg`). Seuraava asema ja myöhästyminen tulevat
+OVapin aikataulusta. Rata on NS:n SpoorKaart, joka ladataan kerran päivässä;
+juna liukuu sitä pitkin kahden sijainnin välillä, ja yli 1 km:n päässä siitä
+oleva sijainti hylätään. Myöhässä 3 minuutista (NS:n oma määritelmä), paljon
+myöhässä 10 minuutista.
 
 ### Renfe Cercanías ja Rodalies (Espanja)
 

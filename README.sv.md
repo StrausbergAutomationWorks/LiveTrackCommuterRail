@@ -18,7 +18,7 @@ nästa station. Varje bana läggs till för sig, från bananas egna öppna data.
 > Saknas din? [Föreslå den](#hjälp-den-att-växa), eller lägg till den själv:
 > vi hjälper dig.
 
-**Status: 0.1.7, utgiven.** I Marknadsplatsens katalog ([installera den
+**Status: 0.1.8, utgiven.** I Marknadsplatsens katalog ([installera den
 nedan](#installera-den-steg-för-steg)).
 
 Originalarbete av StrausbergAutomationWorks. Inte knuten till, eller godkänd
@@ -525,14 +525,16 @@ Rails egen regel), mycket försenat från 10.
 
 ### NS Sprinter (Nederländerna)
 
-Från NS fordonsdata, med din egen nyckel. Etiketten är tågnumret; rutan som
-visas när du pekar säger "Sprinter 6632 · Dordrecht–Arnhem Centraal". NS-gul
-med en NS-blå ring. Det här är det enda flödet här som rapporterar tågets egen
-hastighet och riktning, och båda förs vidare (`speed_kmh`, `course_deg`).
-Nästa station och förseningen kommer från OVapis tidtabell. Spåret är NS
-SpoorKaart, nedladdad en gång om dagen; ett tåg glider längs den mellan två
-positioner, och en position mer än 1 km från den nekas. Försenat från 3
-minuter (NS egen definition), mycket försenat från 10.
+Från NS fordonsdata, med din egen nyckel. Från 13 december 2026 är etiketten
+tågets linje (S41) i linjens färg från NS linjekarta, med en ring efter
+nyansen, och rutan som visas när du pekar nämner linjen före tågnumret. Ett
+tåg utan linje behåller sitt nummer och NS-gult med en NS-blå ring; rutan
+säger då "Sprinter 6632 · Dordrecht–Arnhem Centraal". Det här är det enda
+flödet här som rapporterar tågets egen hastighet och riktning, och båda förs
+vidare (`speed_kmh`, `course_deg`). Nästa station och förseningen kommer från
+OVapis tidtabell. Spåret är NS SpoorKaart, nedladdad en gång om dagen; ett tåg
+glider längs den mellan två positioner, och en position mer än 1 km från den
+nekas. Försenat från 3 minuter (NS egen definition), mycket försenat från 10.
 
 ### Vy, Go-Ahead Norge och Flytoget (Norge)
 
