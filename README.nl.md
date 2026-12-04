@@ -553,6 +553,16 @@ tussen twee posities langs, en een positie meer dan 1 km ervandaan wordt
 geweigerd. Vertraagd vanaf 3 minuten (de eigen definitie van NS), sterk
 vertraagd vanaf 10.
 
+Tot dan blijven de Sprinters van NS geel met hun nummer, en toont het
+hoverblok de lijn waarop elke trein gaat rijden ("Sprinter 5126 (S51 from 13
+Dec)"); een jaar lang na de overstap toont het de treinserie van 2026 die zijn
+lijn heeft overgenomen ("S51 5126 (was series 5000–5200)"). NS heeft voor 2027
+hele verbindingen hernummerd, dus het nummer van een lijn is niet altijd de
+oude serie: serie 4000 (Uitgeest–Rotterdam Centraal) wordt S75. De legenda
+toont elke lijn van NS, haar kleur en de serie die ze vervangt:
+
+![Lijnen van NS vanaf 13 december 2026, hun kleuren en de treinseries van 2026 die ze vervangen](docs/nl_lines_2027.svg)
+
 ### Vy, Go-Ahead Norge en Flytoget (Noorwegen)
 
 Uit Entur, elke spoorweg een eigen item. Het label is de lijncode (L1, L2, L4,

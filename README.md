@@ -520,6 +520,16 @@ timetable. The track is NS's SpoorKaart, downloaded once a day; a train slides
 along it between positions, and a position more than 1 km from it is refused.
 Late from 3 minutes (NS's own definition), very late from 10.
 
+Until then NS's Sprinters stay yellow with their number, and the hover box
+shows the line each will run on ("Sprinter 5126 (S51 from 13 Dec)"); for a
+year after the change it shows the 2026 train series its line took over ("S51
+5126 (was series 5000–5200)"). NS renumbered whole services for 2027, so a
+line's number is not always its old series: series 4000 (Uitgeest–Rotterdam
+Centraal) becomes S75. The key lists every NS line, its colour and the series
+it replaces:
+
+![NS lines from 13 December 2026, their colours and the 2026 train series they replace](docs/nl_lines_2027.svg)
+
 ### Vy, Go-Ahead Norge and Flytoget (Norway)
 
 From Entur, each railroad its own entry. The label is the line code (L1, L2,

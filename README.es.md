@@ -573,6 +573,17 @@ SpoorKaart de NS, descargada una vez al día; un tren se desliza por ella entre
 dos posiciones, y una posición a más de 1 km de ella se rechaza. Con retraso
 desde 3 minutos (la propia definición de NS), con mucho retraso desde 10.
 
+Hasta entonces los Sprinter de NS siguen amarillos con su número, y el
+recuadro emergente muestra la línea en la que circulará cada uno ("Sprinter
+5126 (S51 from 13 Dec)"); durante un año después del cambio muestra la serie
+de trenes de 2026 que su línea ha asumido ("S51 5126 (was series 5000–5200)").
+NS renumeró servicios enteros para 2027, así que el número de una línea no
+siempre es su antigua serie: la serie 4000 (Uitgeest–Rotterdam Centraal) pasa
+a ser S75. La leyenda muestra cada línea de NS, su color y la serie que
+sustituye:
+
+![Líneas de NS desde el 13 de diciembre de 2026, sus colores y las series de trenes de 2026 que sustituyen](docs/nl_lines_2027.svg)
+
 ### SL Pendeltåg, Västtågen y Arlanda Express (Suecia)
 
 De Trafikverket, con tu propia clave gratuita (una clave para las tres). La

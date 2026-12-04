@@ -572,6 +572,17 @@ an rian SpoorKaart NS, íoslódáilte uair sa lá; sleamhnaíonn traein feadh ai
 idir dhá shuíomh, agus diúltaítear do shuíomh atá níos mó ná 1 km uaidh.
 Moillithe ó 3 nóiméad (sainmhíniú NS féin), an-mhoillithe ó 10.
 
+Go dtí sin fanann traenacha Sprinter NS buí lena n-uimhir, agus taispeánann an
+bosca a fheictear nuair a dhíríonn tú air an líne a rithfidh gach traein
+uirthi ("Sprinter 5126 (S51 from 13 Dec)"); ar feadh bliana tar éis an
+athraithe taispeánann sé sraith traenacha 2026 a bhfuil a seirbhís ag a líne
+anois ("S51 5126 (was series 5000–5200)"). D'athuimhrigh NS seirbhísí iomlána
+do 2027, mar sin ní hé uimhir líne a sean-sraith i gcónaí: déantar S75 de
+shraith 4000 (Uitgeest–Rotterdam Centraal). Taispeánann an eochair gach líne
+NS, a dath agus sraith 2026 a seirbhíse:
+
+![Línte NS ón 13 Nollaig 2026, a ndathanna agus sraitheanna traenacha 2026 a seirbhísí](docs/nl_lines_2027.svg)
+
 ### Renfe Cercanías agus Rodalies (An Spáinn)
 
 Ó fhoinse oscailte Renfe, gach ceann de na 15 líonra ina iontráil féin. Is é

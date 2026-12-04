@@ -516,6 +516,17 @@ juna liukuu sitä pitkin kahden sijainnin välillä, ja yli 1 km:n päässä sii
 oleva sijainti hylätään. Myöhässä 3 minuutista (NS:n oma määritelmä), paljon
 myöhässä 10 minuutista.
 
+Siihen asti NS:n Sprinter-junat pysyvät keltaisina numeroineen, ja
+osoitettaessa näkyvä ruutu näyttää linjan, jolla kukin juna tulee kulkemaan
+("Sprinter 5126 (S51 from 13 Dec)"); vuoden ajan muutoksen jälkeen se näyttää
+vuoden 2026 junasarjan, jonka linja on ottanut hoitaakseen ("S51 5126 (was
+series 5000–5200)"). NS numeroi vuodeksi 2027 kokonaisia yhteyksiä uudelleen,
+joten linjan numero ei aina ole sen vanha sarja: sarjasta 4000
+(Uitgeest–Rotterdam Centraal) tulee S75. Selite näyttää jokaisen NS:n linjan,
+sen värin ja sarjan, jonka se korvaa:
+
+![NS:n linjat 13. joulukuuta 2026 alkaen, niiden värit ja vuoden 2026 junasarjat, jotka ne korvaavat](docs/nl_lines_2027.svg)
+
 ### Renfe Cercanías ja Rodalies (Espanja)
 
 Renfen avoimesta syötteestä, kukin 15 verkosta omana kohtanaan. Nimiö on linja

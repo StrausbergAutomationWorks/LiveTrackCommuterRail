@@ -266,8 +266,8 @@ class OperatorTests(unittest.TestCase):
     def test_manifest_asks_for_the_library_with_perth(self):
         m = json.loads((pathlib.Path(__file__).resolve().parents[1] / "custom_components" / "live_track_commuter_rail"
                         / "manifest.json").read_text(encoding="utf-8"))
-        # 0.2.44 since 2026-11-28: NS's line look, saw_livetrack.ns.train_look (backlog 369). 0.2.42 from 2026-11-20: Live Track writes only its own map-card resource rows (hacs/default review).
-        self.assertIn("saw-livetrack[gtfs]>=0.2.44,<0.3", m["requirements"])
+        # 0.2.45 since 2026-12-04: the switch on the Dutch calendar and the hover's note. 0.2.44 since 2026-11-28: NS's line look, saw_livetrack.ns.train_look (backlog 369). 0.2.42 from 2026-11-20: Live Track writes only its own map-card resource rows (hacs/default review).
+        self.assertIn("saw-livetrack[gtfs]>=0.2.45,<0.3", m["requirements"])
 
     def test_every_translation_names_the_region(self):
         root = pathlib.Path(__file__).resolve().parents[1] / "custom_components" / "live_track_commuter_rail"

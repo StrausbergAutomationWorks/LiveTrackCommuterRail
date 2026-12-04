@@ -536,6 +536,16 @@ OVapis tidtabell. Spåret är NS SpoorKaart, nedladdad en gång om dagen; ett t�
 glider längs den mellan två positioner, och en position mer än 1 km från den
 nekas. Försenat från 3 minuter (NS egen definition), mycket försenat från 10.
 
+Fram till dess förblir NS Sprintertåg gula med sitt nummer, och rutan som
+visas när du pekar visar linjen varje tåg kommer att gå på ("Sprinter 5126
+(S51 from 13 Dec)"); i ett år efter bytet visar den tågserien från 2026 som
+linjen har tagit över ("S51 5126 (was series 5000–5200)"). NS har numrerat om
+hela förbindelser inför 2027, så en linjes nummer är inte alltid dess gamla
+serie: serie 4000 (Uitgeest–Rotterdam Centraal) blir S75. Översikten visar
+varje NS-linje, dess färg och serien den ersätter:
+
+![NS linjer från 13 december 2026, deras färger och de tågserier från 2026 som de ersätter](docs/nl_lines_2027.svg)
+
 ### Vy, Go-Ahead Norge och Flytoget (Norge)
 
 Från Entur, varje bana i sin egen post. Etiketten är linjekoden (L1, L2, L4,

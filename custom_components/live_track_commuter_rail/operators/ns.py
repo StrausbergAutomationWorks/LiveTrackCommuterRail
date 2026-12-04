@@ -13,7 +13,10 @@ is never published (it is not metres of error; NS note 4.5).
 
 LABEL the train's LINE ("S41") from 13 December 2026, when OVapi's timetable names NS's line numbers; else the train
 number (Fleet's label). HOVER: "<route name> <number> · <first>–<last>", e.g. "Sprinter 6632 · Dordrecht–Arnhem
-Centraal", from 13 December "S41 6632 · ...": the number stays in the hover.
+Centraal", from 13 December "S41 6632 · ...": the number stays in the hover. THE NOTE (saw-livetrack 0.2.45,
+2026-12-04): `line_note` follows the number in brackets, before 13 December the line that will run the train's
+service ("Sprinter 5126 (S51 from 13 Dec) · ..."), after it the 2026 series ("S51 5126 (was series 5000–5200)").
+THE SWITCH: before 13 December on the Dutch calendar train_look gives the look until then (`lines_live`).
 
 THE LOOK (backlog 369): the shared table saw_livetrack.ns.train_look, the same one Live Track Intercity Rail reads: the
 line's colour on NS's Spoorkaart, a ring by shade, a disc (an S line is never a pill). A Sprinter the table does not
@@ -81,7 +84,8 @@ def hover(tr: Mapping[str, Any]) -> str | None:
     if not calls or not calls[0].get("name") or not calls[-1].get("name"):
         return None
     product = tr.get("route_name") or "Sprinter"
-    return f"{product} {tr.get('number')} · {calls[0]['name']}–{calls[-1]['name']}"
+    note = f" ({tr['line_note']})" if tr.get("line_note") else ""
+    return f"{product} {tr.get('number')}{note} · {calls[0]['name']}–{calls[-1]['name']}"
 
 
 def ns_stops(trains: list[Mapping[str, Any]] | None, static: dict[str, Any] | None, now: float

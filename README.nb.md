@@ -534,6 +534,16 @@ et tog glir langs det mellom to posisjoner, og en posisjon mer enn 1 km fra
 det avvises. Forsinket fra 3 minutter (NS sin egen definisjon), svært
 forsinket fra 10.
 
+Fram til da forblir NS sine Sprinter-tog gule med nummeret sitt, og boksen som
+vises når du peker, viser linjen hvert tog skal kjøre på ("Sprinter 5126 (S51
+from 13 Dec)"); i et år etter skiftet viser den togserien fra 2026 som linjen
+har tatt over ("S51 5126 (was series 5000–5200)"). NS har nummerert om hele
+forbindelser for 2027, så nummeret til en linje er ikke alltid den gamle
+serien: serie 4000 (Uitgeest–Rotterdam Centraal) blir S75. Oversikten viser
+hver av NS' linjer, fargen og serien den erstatter:
+
+![NS' linjer fra 13. desember 2026, fargene deres og togseriene fra 2026 de erstatter](docs/nl_lines_2027.svg)
+
 ### Vy, Go-Ahead Norge og Flytoget (Norge)
 
 Fra Entur, hver bane i sin egen oppføring. Etiketten er linjekoden (L1, L2,
