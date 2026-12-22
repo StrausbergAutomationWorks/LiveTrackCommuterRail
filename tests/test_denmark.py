@@ -345,8 +345,8 @@ class Registry(unittest.TestCase):
 
     def test_the_manifest_asks_for_live_feed(self):
         m = json.loads((COMP / "manifest.json").read_text(encoding="utf-8"))
-        # 0.2.49: saw_livetrack.rejseplan.LiveFeed.
-        self.assertIn("saw-livetrack[gtfs]>=0.2.49,<0.3", m["requirements"])
+        # 0.2.49: saw_livetrack.rejseplan.LiveFeed; 0.2.50 since 2026-12-22 (the Dutch delays).
+        self.assertIn("saw-livetrack[gtfs]>=0.2.50,<0.3", m["requirements"])
 
     def test_the_account_s_values_are_redacted(self):
         src = (COMP / "diagnostics.py").read_text(encoding="utf-8")
