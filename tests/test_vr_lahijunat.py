@@ -386,10 +386,10 @@ class OperatorTests(unittest.TestCase):
                                                         base.SOURCE_TRAFIKVERKET, base.SOURCE_IRISH_RAIL,
                                                         base.SOURCE_NS, base.SOURCE_TFNSW,
                                                         base.SOURCE_TRANSPORT_VIC, base.SOURCE_ADELAIDE_METRO,
-                                                        base.SOURCE_TRANSPERTH):
+                                                        base.SOURCE_TRANSPERTH, base.SOURCE_REJSEPLAN):
                 continue   # Renfe's: tests/test_renfe.py; Norway's: tests/test_norway.py; Sweden's: test_sweden.py;
                 #            Irish Rail's: test_irish_rail.py; NS's: test_ns.py; NSW's: test_nsw.py; V/Line's: test_vline.py;
-                #            Adelaide's: test_adelaide_metro.py
+                #            Adelaide's: test_adelaide_metro.py; Denmark's: test_denmark.py
             self.assertEqual(op.source, base.SOURCE_GTFS_RT, op.id)
             self.assertIsNone(op.parse_stops, op.id)
             self.assertIsNone(op.static_headers, op.id)

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from .adelaide_metro import ADELAIDE_METRO
 from .base import REGIONS, Obs, Operator
+from .denmark import DENMARK
 from .flytoget import FLYTOGET
 from .go_ahead_norge import GO_AHEAD_NORGE
 from .irish_rail import IRISH_RAIL
@@ -31,7 +32,7 @@ OPERATORS: dict[str, Operator] = {op.id: op for op in (METRA, NICTD, QR_CITYTRAI
                                                         VR_LAHIJUNAT, *RENFE_OPERATORS,
                                                         VY, GO_AHEAD_NORGE, FLYTOGET, *SWEDEN,
                                                         IRISH_RAIL, NS, NSW_TRAINLINK, VLINE,
-                                                        ADELAIDE_METRO, PERTH)}
+                                                        ADELAIDE_METRO, PERTH, *DENMARK)}
 
 
 def regions_in_use() -> dict[str, str]:

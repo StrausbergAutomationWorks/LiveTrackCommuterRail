@@ -1,6 +1,6 @@
 # Live Track Commuter Rail
 
-**English** · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Norsk bokmål](README.nb.md) · [Español](README.es.md) · [Nederlands](README.nl.md) · [Gaeilge](README.ga.md) · [All languages](#languages)
+**English** · [Dansk](README.da.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Norsk bokmål](README.nb.md) · [Español](README.es.md) · [Nederlands](README.nl.md) · [Gaeilge](README.ga.md) · [All languages](#languages)
 
 **Commuter trains for Home Assistant, on one map.** Live Track Commuter Rail
 puts every train of the commuter railroads you choose on your Home Assistant
@@ -13,21 +13,22 @@ next stop. Each railroad is added on its own, from its own open data.
 > Install it on its own, or beside the other modules
 > ([list below](#part-of-live-track-the-other-modules)).
 
-> **Growing, and open to ideas.** Live Track Commuter Rail covers 31 railroads
-> in 8 countries on 3 continents today, and we are adding more railroads and
+> **Growing, and open to ideas.** Live Track Commuter Rail covers 33 railroads
+> in 9 countries on 3 continents today, and we are adding more railroads and
 > countries. Is yours missing? [Suggest it](#help-it-grow), or add it
 > yourself: we will help you do it.
 
-**Status: 0.1.9, released.** In the Marketplace's catalog ([install it
+**Status: 0.1.10, released.** In the Marketplace's catalog ([install it
 below](#install-it-step-by-step)).
 
 Original work by StrausbergAutomationWorks. Not affiliated with, or endorsed
 by, Metra, the Northern Indiana Commuter Transportation District (NICTD),
 ETA SPOT, Renfe, Fintraffic, HSL, VR, Entur, Vy, Go-Ahead Norge, Flytoget,
 Trafikverket, SL, Västtågen, Arlanda Express, Irish Rail, the National
-Transport Authority (Ireland), NS, OVapi, Translink, Queensland Rail,
-Transport for NSW, Transport Victoria, V/Line, Adelaide Metro, the Public
-Transport Authority of Western Australia, or any other railroad.
+Transport Authority (Ireland), NS, OVapi, DSB, Lokaltog, Rejseplanen, the
+Danish Road Directorate, Translink, Queensland Rail, Transport for NSW,
+Transport Victoria, V/Line, Adelaide Metro, the Public Transport Authority of
+Western Australia, or any other railroad.
 
 ---
 
@@ -65,7 +66,7 @@ integration again for each other railroad you want.
 | **Trains in service**: one marker per train, labelled with its train number or its line, in the railroad's own colours, turned to the direction it runs | every railroad | each railroad's own live feed |
 | **Lateness**: a train shows as late or very late by the railroad's own rule, where the railroad publishes one | every railroad that reports delays | each railroad's own feed and timetable |
 | **Next stop and its time**: the station a train calls at next, and when it is expected there | every railroad whose feed or timetable says so | each railroad's own feed and timetable |
-| **Trains that follow the tracks**: between two positions a train slides along the line, not straight across | Finland, the Netherlands, Sweden | track files shipped with the integration or downloaded by it |
+| **Trains that follow the tracks**: between two positions a train slides along the line, not straight across | Denmark, Finland, the Netherlands, Sweden | track files shipped with the integration or downloaded by it |
 | **Equipment not in service**: empty trains moving between yards, shown while they move | railroads whose feeds report them | each railroad's own feed |
 | **Two counts per railroad**: trains in service, and vehicles not in service | every railroad | the same feed |
 
@@ -78,9 +79,11 @@ integration again for each other railroad you want.
 | **NS API portal** key | NS Sprinter trains (the Netherlands) |
 | **Transport for NSW Open Data** key | NSW TrainLink Intercity trains (New South Wales, Australia) |
 | **Transport Victoria Open Data** key | V/Line's commuter trains (Victoria, Australia) |
+| **Dataudveksleren** account | DSB S-tog and Lokaltog (Denmark) |
 
-Each takes a few minutes to get: [step by step below](#free-keys-that-switch-on-more-step-by-step).
-The other 26 railroads need no key.
+Each key takes a few minutes to get: [step by step below](#free-keys-that-switch-on-more-step-by-step).
+The Dataudveksleren account can take up to a week. The other 26 railroads need
+neither.
 
 ---
 
@@ -93,6 +96,7 @@ The other 26 railroads need no key.
 | **Australia**: South Australia | Adelaide Metro's trains: the Belair, Gawler, Outer Harbor and Seaford lines | Adelaide Metro | nothing |
 | **Australia**: Victoria | V/Line's commuter trains: the Geelong, Ballarat, Bendigo, Seymour and Traralgon lines | Transport Victoria | a free key |
 | **Australia**: Western Australia | Perth's trains, all nine lines, from the timetable only ([why](#perths-trains-western-australia-australia)) | Public Transport Authority of Western Australia | nothing |
+| **Europe**: Denmark | DSB S-tog (Copenhagen), all seven lines; Lokaltog, its local lines on Zealand, Lolland and Falster | Rejseplanen, by way of Dataudveksleren | a free account |
 | **Europe**: Finland | VR and HSL commuter trains around Helsinki | Fintraffic Digitraffic | nothing |
 | **Europe**: Ireland | Irish Rail's commuter trains around Dublin and Cork | Irish Rail, National Transport Authority | nothing |
 | **Europe**: Netherlands | NS Sprinter trains, the whole country | NS, OVapi | a free key |
@@ -151,8 +155,8 @@ Everything is free and open source. Nothing is held back for sponsors.
   the easy way. Without it you can copy the files by hand.
 * **Internet access** for Home Assistant: every train comes from the
   railroad's own public feed.
-* Nothing to pay. 26 of the 31 railroads need no
-  account; the other five need a free key of your own ([above](#switched-on-by-your-own-free-key-or-account)).
+* Nothing to pay. 26 of the 33 railroads need no account; five need a free key
+  of your own, and the two Danish ones a free account ([above](#switched-on-by-your-own-free-key-or-account)).
 * Home Assistant installs the Python packages it needs (`saw-livetrack`,
   `gtfs-realtime-bindings` and `tzdata`) by itself the first time the
   integration loads.
@@ -201,11 +205,15 @@ To update by hand, replace the folder with the new release's and restart.
    TrainLink Intercity and V/Line commuter. Paste your key
    ([how to get one](#free-keys-that-switch-on-more-step-by-step)) and choose
    **Submit**. The other railroads skip this step.
+6. **Your Dataudveksleren account**: only for DSB S-tog and Lokaltog. Fill in the
+   four fields ([how to get them](#dataudveksleren-denmark-dsb-s-tog-and-lokaltog))
+   and choose **Submit**.
 
 That is all. The trains appear within a minute. Where a railroad's next stops
 come from its timetable, they fill in over the first minutes, once the
-timetable has downloaded. To watch another railroad, add the integration
-again. The same railroad twice is refused.
+timetable has downloaded. The Danish trains appear once their timetable is
+there, a few minutes after you add the first Danish railroad. To watch another
+railroad, add the integration again. The same railroad twice is refused.
 
 ### Change what it shows: the options
 
@@ -228,6 +236,9 @@ You paste the key when the setup dialog asks for it
 password and no secret. The key is stored in Home Assistant with the
 integration and is never written to the log. If the railroad keeps refusing
 it, Home Assistant asks you for a new one.
+
+The two Danish railroads ask for an account instead of a key:
+[Dataudveksleren, below](#dataudveksleren-denmark-dsb-s-tog-and-lokaltog).
 
 ### Metra (Chicago area, United States)
 
@@ -285,6 +296,55 @@ it, Home Assistant asks you for a new one.
 4. Choose **My Account** → **Profile** → **API tokens**. Your key is already
    there. Paste it into **API key** when you add V/Line commuter.
 
+### Dataudveksleren (Denmark: DSB S-tog and Lokaltog)
+
+Dataudveksleren is Denmark's national access point for traffic data, run by the
+Danish Road Directorate (Vejdirektoratet). Each railroad's live times are one
+**dataset** there. You make a **service account**, a sign-in for a program, and
+subscribe it to the dataset of each railroad you want. Allow up to a week if
+you have no European eID.
+
+1. **Get a profile.**
+   * With a Danish MitID Erhverv or another European country's eID, open
+     <https://du-portal-ui.dataudveksler.app.vd.dk> and log in with it.
+   * Without one, fill in the form at
+     <https://www.vejdirektoratet.dk/side/profile-creation-foreign-users>. Your
+     sign-in comes by email in up to 5 business days. Then log in at the
+     address above and choose **User Catalog**.
+2. **First login.** Enter your phone number (country code first) and your name,
+   read the terms, and accept the two required ones. The third, for those who
+   publish data, is optional and not needed here. Choose **Save**.
+3. **Make a service account**: open your profile, then **Service accounts**.
+   ⚠ **Its password is shown once.** Save it at once: it cannot be shown again
+   or reset. If you lose it, make a new service account and subscribe again. If
+   you already have one for Live Track Intercity Rail, use the same one.
+4. **Subscribe** the service account to the dataset of each railroad you want.
+   Search for its number:
+
+   | Railroad | Dataset |
+   |---|---|
+   | DSB S-tog | 801 |
+   | Lokaltog | 799 |
+
+   Choose **Subscribe**, choose your service account, and say in a few words
+   what it is for, such as "personal use: train times in my own Home
+   Assistant".
+5. Open your profile, then **My subscriptions**. The portal shows three values
+   for each: the **service account ID**, the **tenant ID** and the **AMQP
+   URL**.
+6. Add the railroad in Home Assistant and fill in the four fields. In
+   **Subscription (AMQP URL)**, paste the whole address, beginning `amqps://`.
+   For the second Danish railroad the first three are filled in for you: paste
+   only its own AMQP URL.
+
+⚠ **One subscription for each Home Assistant.** A message is gone once it is
+read, so two Home Assistants on one subscription each get only part of the
+live times.
+
+The four values are stored in Home Assistant with the integration, sent only to
+Microsoft's sign-in service, which Dataudveksleren uses, and to Dataudveksleren
+itself, and never written to the log or to a diagnostics download.
+
 ---
 
 ## Put the map on a dashboard
@@ -308,6 +368,7 @@ entity_filter:
         display: attribute
         attribute: marker_label
         position_transition: auto
+        arrow_attribute: icon_rotation_deg
   exclude:
     - state: unavailable
 ```
@@ -317,9 +378,10 @@ Other Live Track modules go in `entity_filter` the same way: one more
 
 **On the map:**
 
-* Each train is a disc in its line's or railroad's colours, labelled with its
-  train number or line. On most railroads the colours swap with the
-  direction: filled leaving the main city, white toward it.
+* Each train is a disc (for Lokaltog a longer, rounded marker) in its line's
+  or railroad's colours, labelled with its train number or line. On most
+  railroads the colours swap with the direction: filled leaving the main city,
+  white toward it.
 * An arrow shows the direction the train runs. A train standing still keeps
   its last direction.
 * **Point at** a train to see its railroad, number or line, and where it runs.
@@ -482,6 +544,29 @@ timetable is checked once a day. The label is the line's first three letters
 box reads "Mandurah Line · Perth Underground–Mandurah". The colours are the
 network map's: filled leaving Perth, white toward it.
 
+### DSB S-tog and Lokaltog (Denmark)
+
+⚠ **Denmark publishes no train positions.** It publishes the timetable, every
+train's line, and live times. So each train is placed along its own line by its
+timetable, corrected by its live times, and marked as an estimate. The live
+times need your own
+[Dataudveksleren account](#dataudveksleren-denmark-dsb-s-tog-and-lokaltog).
+
+* **DSB S-tog**: lines A, B, Bx, C, E, F and H, each in its own colour, with the
+  line as the label. Lines A, B, Bx, C, E and H all run through København H: a
+  train is white toward it and filled once it has left it. Line F never calls
+  there and is always filled.
+* **Lokaltog**: the label is the line (910, 930R), in the timetable's colours,
+  blue for the R-net lines and yellow for the others, the same both ways.
+
+The hover box gives the line, the train number and the ends ("S-tog A 614557 ·
+Hillerød–Hundige"). A train is shown from 5 minutes before it leaves. If the
+live times stop, the trains keep running on the timetable and the last delay
+known. After a restart, the integration goes on from the live times it had
+saved. Late from 3 minutes. DSB's other trains, and Denmark's other railroads,
+are in
+[Live Track Intercity Rail](https://github.com/StrausbergAutomationWorks/LiveTrackIntercityRail).
+
 ### VR and HSL commuter trains (Finland)
 
 From Fintraffic's Digitraffic. A train is a run: its train number and the day
@@ -636,6 +721,7 @@ it once for all of them. Measured on 19 November 2026, 02:20 to 02:40 UTC:
 | Adelaide Metro (Australia) | 298 KB | 20 MB, when Adelaide Metro publishes a new version |
 | V/Line commuter (Australia) | 14 KB | 59 MB, when changed, checked daily |
 | Perth's trains (Australia) | none: Perth publishes no live feed | 28 MB, when changed, checked daily |
+| DSB S-tog, Lokaltog (Denmark), measured 21 December 2026 | nothing at a poll: the live times arrive as they change, about 1 KB a second for each railroad at the afternoon peak | 52 MB, one file for all of Denmark, when changed, checked daily; the download is deleted and 15 MB of trains kept |
 | VR and HSL commuter trains (Finland) | 1.1 KB compressed for the positions, plus the changes to the day's trains once a minute | none as a file: the day's trains come with the live data |
 | Irish Rail (Ireland) | 0.2 KB, at most once every 55 seconds | 6.6 MB, when changed, checked daily; the station list, 18 KB, once a week |
 | NS Sprinter (the Netherlands) | 1.2 KB; delays from OVapi, 1.6 MB, every 5 minutes and only when changed | OVapi's timetable, 274 MB, at most once a week and only when changed; NS's track map, 1.3 MB, every day |
@@ -713,15 +799,15 @@ and we will reply with the next steps.
 
 ## Languages
 
-This README: **English**, [Suomi](README.fi.md), [Svenska](README.sv.md),
-[Norsk bokmål](README.nb.md), [Español](README.es.md),
-[Nederlands](README.nl.md), [Gaeilge](README.ga.md). Each translated README
-is complete. None has yet been read by a native speaker. If one of these
-languages is yours, please tell us whether its README reads well: see
-[Help it grow](#help-it-grow).
+This README: **English**, [Dansk](README.da.md), [Suomi](README.fi.md),
+[Svenska](README.sv.md), [Norsk bokmål](README.nb.md),
+[Español](README.es.md), [Nederlands](README.nl.md), [Gaeilge](README.ga.md).
+Each translated README is complete. None has yet been read by a native
+speaker. If one of these languages is yours, please tell us whether its README
+reads well: see [Help it grow](#help-it-grow).
 
 The setup dialog and the options appear in your Home Assistant language when
-it is one of these: English, Suomi, Svenska, Norsk bokmål, Español,
+it is one of these: English, Dansk, Suomi, Svenska, Norsk bokmål, Español,
 Nederlands, Gaeilge. Any other language shows English.
 
 Found a mistake in a translation, or need another language? Tell us at
@@ -756,6 +842,12 @@ you, as the person receiving its data.
 * **NS** (the Netherlands): vehicle data, with your own key, from the
   [NS API portal](https://apiportal.ns.nl/). Timetable and delays from
   [OVapi](https://gtfs.ovapi.nl), CC0.
+* **Rejseplanen** (Denmark): timetable, lines and live times. Data: Rejseplanen
+  ([rejseplanen.dk](https://www.rejseplanen.dk/)),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed here: cut
+  down to the trains, and positions estimated from the times. Live times come
+  through [Dataudveksleren](https://du-portal-ui.dataudveksler.app.vd.dk), of the
+  Danish Road Directorate, with your own account.
 * **Transport for NSW** (Australia): data under CC BY 4.0
   ([data licence](https://opendata.transport.nsw.gov.au/datalicence)).
 * **Transport Victoria** (Australia): data under CC BY 4.0
@@ -793,10 +885,11 @@ Home Assistant trains · Home Assistant train tracker · live train map ·
 commuter rail · suburban rail · regional rail · GTFS-Realtime · Metra ·
 South Shore Line · Renfe Cercanías · Rodalies · trenes en tiempo real ·
 lähijunat · junat kartalla · HSL · VR · pendeltåg · tåg i realtid · Vy ·
-Flytoget · tog i sanntid · NS · Sprinter · treinen live · Irish Rail ·
-traenacha beo · Queensland Rail · Translink · NSW TrainLink · V/Line ·
-Adelaide Metro · Perth trains · geo_location · map card · Lovelace · HACS ·
-Marketplace · Live Track · LiveTrack · StrausbergAutomationWorks
+Flytoget · tog i sanntid · S-tog · Lokaltog · DSB · tog i realtid · NS ·
+Sprinter · treinen live · Irish Rail · traenacha beo · Queensland Rail ·
+Translink · NSW TrainLink · V/Line · Adelaide Metro · Perth trains ·
+geo_location · map card · Lovelace · HACS · Marketplace · Live Track ·
+LiveTrack · StrausbergAutomationWorks
 
 ---
 

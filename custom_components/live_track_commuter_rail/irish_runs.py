@@ -285,6 +285,8 @@ class IrishRuns:
             "lat": round(lat, 6), "lon": round(lon, 6), "at": min(when, now), "state": state, "index": i,
             "names": [names.get(t[0]["stop"], "") for t in times], "next": nxt_out, "delay_s": delay,
             "course": course, "moving": moving, "line": line if s is not None else None, "held": held,
+            # Metres along `line`, and the way the train goes along it (+1, -1, 0 unknown): danish_runs.py.
+            "s": s, "way": way(s_at, i) if s is not None else 0.0,
         }
 
     def publish(self, result: dict[str, Any]) -> int:

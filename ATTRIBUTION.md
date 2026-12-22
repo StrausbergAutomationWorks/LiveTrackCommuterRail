@@ -46,6 +46,12 @@ portal, https://apiportal.ns.nl/, publishes no separate product terms. Timetable
 (gtfs.ovapi.nl), CC0. Lines: NS SpoorKaart, downloaded by each installation at runtime and kept in its
 own `.storage`, never shipped here.
 
+**DSB S-tog and Lokaltog** (Denmark). Data: Rejseplanen (rejseplanen.dk), CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/, modified: the timetable cut down to the trains, and each train's
+position estimated from its times. Live times come through Dataudveksleren, of the Danish Road Directorate
+(Vejdirektoratet), with each user's own account; the timetable is downloaded by each installation at runtime and
+kept in its own `.storage`, never shipped here.
+
 **NSW TrainLink Intercity** (New South Wales). Data: Transport for NSW (opendata.transport.nsw.gov.au),
 CC BY 4.0, https://opendata.transport.nsw.gov.au/datalicence.
 

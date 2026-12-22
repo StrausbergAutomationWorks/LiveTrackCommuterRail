@@ -62,6 +62,11 @@ SOURCE_ADELAIDE_METRO = "adelaide_metro"
 # timetable per Home Assistant, keyless) keeps the zip on disk; perth_runs.py draws every run from it, and parse(rows)
 # reads those, as Irish Rail's.
 SOURCE_TRANSPERTH = "transperth"
+# Rejseplanen (Denmark, SSOT 28): NO positions. The shared Rejseplanen client (saw_livetrack.rejseplan, one copy of the
+# timetable's trains per Home Assistant, keyless) and this entry's own Dataudveksleren subscription for the live times
+# (saw_livetrack.dataudveksleren, pushed; the account's four values live in the entry). danish_runs.py draws every run,
+# and parse(rows) reads those, as Perth's.
+SOURCE_REJSEPLAN = "rejseplan"
 
 
 @dataclass(frozen=True)
@@ -159,6 +164,9 @@ class Operator:
     # Transperth: the consumer this operator registers with the shared client ("commuter";
     # saw_livetrack.transperth.CONSUMERS).
     transperth_consumer: str | None = None
+    # Rejseplanen: which railroad's trains (saw_livetrack.rejseplan.FEEDS), and its SIRI-ET dataset on Dataudveksleren.
+    rejseplan_feed: str | None = None
+    dataset: str | None = None
     # TfNSW: which of the shared client's timetables this operator's static is distilled from (saw_livetrack.tfnsw
     # NSWTRAINS or SYDNEYTRAINS). None: nswtrains.
     tfnsw_timetable: str | None = None
@@ -221,6 +229,11 @@ class Operator:
     def needs_key(self) -> bool:
         return self.key_param is not None
 
+    @property
+    def needs_account(self) -> bool:
+        """The four values of the user's own Dataudveksleren account, in place of one key (Denmark)."""
+        return self.dataset is not None
+
 
 # Region codes and the label the setup list shows. ISO 3166-2 where one
 # exists, so a new region's code is never a guess.
@@ -233,6 +246,7 @@ REGIONS: dict[str, str] = {
     "AU-SA": "Australia — South Australia",
     "AU-VIC": "Australia — Victoria",
     "AU-WA": "Australia — Western Australia",
+    "DK": "Denmark",
     "FI": "Finland",
     "IE": "Ireland",
     "ES-AN": "Spain — Andalusia",

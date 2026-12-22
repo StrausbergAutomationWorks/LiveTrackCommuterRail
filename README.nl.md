@@ -1,6 +1,6 @@
 # Live Track Commuter Rail
 
-[English](README.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Norsk bokmål](README.nb.md) · [Español](README.es.md) · **Nederlands** · [Gaeilge](README.ga.md) · [Alle talen](#talen)
+[English](README.md) · [Dansk](README.da.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Norsk bokmål](README.nb.md) · [Español](README.es.md) · **Nederlands** · [Gaeilge](README.ga.md) · [Alle talen](#talen)
 
 **Forensentreinen voor Home Assistant, op één kaart.** Live Track Commuter
 Rail zet elke trein van de forensenspoorwegen die je kiest live op je Home
@@ -14,19 +14,20 @@ open data.
 > weer. Installeer het los, of naast de andere modules
 > ([lijst hieronder](#onderdeel-van-live-track-de-andere-modules)).
 
-> **Groeiend, en open voor ideeën.** Live Track Commuter Rail dekt vandaag 31
-> spoorwegen in 8 landen op 3 continenten, en we voegen meer spoorwegen en
+> **Groeiend, en open voor ideeën.** Live Track Commuter Rail dekt vandaag 33
+> spoorwegen in 9 landen op 3 continenten, en we voegen meer spoorwegen en
 > landen toe. Ontbreekt de jouwe? [Stel hem voor](#help-het-groeien), of voeg
 > hem zelf toe: we helpen je daarbij.
 
-**Status: 0.1.9, uitgebracht.** In de catalogus van de Marktplaats ([installeer
+**Status: 0.1.10, uitgebracht.** In de catalogus van de Marktplaats ([installeer
 het hieronder](#installeren-stap-voor-stap)).
 
 Origineel werk van StrausbergAutomationWorks. Niet verbonden aan, of
 onderschreven door, Metra, het Northern Indiana Commuter Transportation
 District (NICTD), ETA SPOT, Renfe, Fintraffic, HSL, VR, Entur, Vy, Go-Ahead
 Norge, Flytoget, Trafikverket, SL, Västtågen, Arlanda Express, Irish Rail, de
-National Transport Authority (Ierland), NS, OVapi, Translink, Queensland Rail,
+National Transport Authority (Ierland), NS, OVapi, DSB, Lokaltog, Rejseplanen, de
+Deense wegbeheerder (Vejdirektoratet), Translink, Queensland Rail,
 Transport for NSW, Transport Victoria, V/Line, Adelaide Metro, de Public
 Transport Authority van West-Australië, of enige andere spoorweg.
 
@@ -66,7 +67,7 @@ integratie opnieuw toe voor elke andere spoorweg die je wilt.
 | **Treinen in dienst**: één marker per trein, met zijn treinnummer of zijn lijn, in de eigen kleuren van de spoorweg, gedraaid in de richting waarin hij rijdt | elke spoorweg | de eigen livefeed van elke spoorweg |
 | **Vertraging**: een trein staat als vertraagd of sterk vertraagd volgens de eigen regel van de spoorweg, waar de spoorweg er een publiceert | elke spoorweg die vertragingen meldt | de feed en dienstregeling van elke spoorweg |
 | **Volgende halte en tijd**: het station waar de trein hierna stopt, en wanneer hij daar wordt verwacht | elke spoorweg waarvan de feed of dienstregeling dat zegt | de feed en dienstregeling van elke spoorweg |
-| **Treinen die het spoor volgen**: tussen twee posities glijdt een trein langs de lijn, niet in een rechte lijn | Finland, Nederland, Zweden | spoorbestanden die met de integratie meekomen of die zij downloadt |
+| **Treinen die het spoor volgen**: tussen twee posities glijdt een trein langs de lijn, niet in een rechte lijn | Denemarken, Finland, Nederland, Zweden | spoorbestanden die met de integratie meekomen of die zij downloadt |
 | **Materieel buiten dienst**: lege treinen tussen opstelterreinen, getoond zolang ze rijden | spoorwegen waarvan de feed ze meldt | de feed van elke spoorweg |
 | **Twee tellingen per spoorweg**: treinen in dienst, en voertuigen buiten dienst | elke spoorweg | dezelfde feed |
 
@@ -79,9 +80,11 @@ integratie opnieuw toe voor elke andere spoorweg die je wilt.
 | Sleutel van het **NS API-portaal** | NS Sprinters (Nederland) |
 | Sleutel van **Transport for NSW Open Data** | NSW TrainLink Intercity-treinen (New South Wales, Australië) |
 | Sleutel van **Transport Victoria Open Data** | de forensentreinen van V/Line (Victoria, Australië) |
+| **Dataudveksleren**-account | DSB S-tog en Lokaltog (Denemarken) |
 
-Elk is in een paar minuten te krijgen: [stap voor stap hieronder](#gratis-sleutels-die-meer-aanzetten-stap-voor-stap).
-De andere 26 spoorwegen hebben geen sleutel nodig.
+Elke sleutel is in een paar minuten te krijgen: [stap voor stap hieronder](#gratis-sleutels-die-meer-aanzetten-stap-voor-stap).
+Het Dataudveksleren-account kan tot een week duren. De andere 26 spoorwegen
+hebben geen van beide nodig.
 
 ---
 
@@ -94,6 +97,7 @@ De andere 26 spoorwegen hebben geen sleutel nodig.
 | **Australië**: Victoria | de forensentreinen van V/Line: de lijnen Geelong, Ballarat, Bendigo, Seymour en Traralgon | Transport Victoria | een gratis sleutel |
 | **Australië**: West-Australië | de treinen van Perth, alle negen lijnen, alleen uit de dienstregeling ([waarom](#treinen-van-perth-west-australië-australië)) | Public Transport Authority van West-Australië | niets |
 | **Australië**: Zuid-Australië | de treinen van Adelaide Metro: de lijnen Belair, Gawler, Outer Harbor en Seaford | Adelaide Metro | niets |
+| **Europa**: Denemarken | DSB S-tog (Kopenhagen), alle zeven lijnen; Lokaltog, de lokale lijnen op Seeland, Lolland en Falster | Rejseplanen, via Dataudveksleren | een gratis account |
 | **Europa**: Finland | de forensentreinen van VR en HSL rond Helsinki | Fintraffic Digitraffic | niets |
 | **Europa**: Ierland | de forensentreinen van Irish Rail rond Dublin en Cork | Irish Rail, National Transport Authority | niets |
 | **Europa**: Nederland | NS Sprinters, het hele land | NS, OVapi | een gratis sleutel |
@@ -155,8 +159,8 @@ Alles is gratis en open source. Niets wordt achtergehouden voor sponsors.
   hand kopiëren.
 * **Internettoegang** voor Home Assistant: elke trein komt uit de openbare
   feed van zijn eigen spoorweg.
-* Niets te betalen. 26 van de 31 spoorwegen hebben geen
-  account nodig; de andere vijf hebben een eigen, gratis sleutel nodig
+* Niets te betalen. 26 van de 33 spoorwegen hebben geen account nodig; vijf
+  hebben een eigen, gratis sleutel nodig, en de twee Deense een gratis account
   ([hierboven](#aangezet-met-je-eigen-gratis-sleutel-of-account)).
 * Home Assistant installeert de Python-pakketten die het nodig heeft
   (`saw-livetrack`, `gtfs-realtime-bindings` en `tzdata`) zelf, de eerste keer
@@ -207,10 +211,16 @@ en herstart je.
    Sprinter, NSW TrainLink Intercity en V/Line commuter. Plak je sleutel
    ([zo krijg je er een](#gratis-sleutels-die-meer-aanzetten-stap-voor-stap))
    en kies **Verzend**. De andere spoorwegen slaan deze stap over.
+6. **Je Dataudveksleren-account**: alleen voor DSB S-tog en Lokaltog. Vul de vier
+   velden in
+   ([zo kom je eraan](#dataudveksleren-denemarken-dsb-s-tog-en-lokaltog)) en kies
+   **Verzend**.
 
 Dat is alles. De treinen verschijnen binnen een minuut. Waar de volgende
 haltes van een spoorweg uit de dienstregeling komen, vullen ze zich in de
-eerste minuten aan, zodra de dienstregeling is gedownload. Om nog een spoorweg
+eerste minuten aan, zodra de dienstregeling is gedownload. De Deense treinen
+verschijnen zodra hun dienstregeling er is, een paar minuten nadat je de eerste
+Deense spoorweg hebt toegevoegd. Om nog een spoorweg
 te volgen, voeg je de integratie opnieuw toe. Dezelfde spoorweg twee keer
 wordt geweigerd.
 
@@ -236,6 +246,9 @@ eigen sleutel. Je plakt de sleutel als de instellingsdialoog erom vraagt
 gevraagd: geen wachtwoord en geen geheim. De sleutel wordt in Home Assistant
 bij de integratie bewaard en nooit in het logboek geschreven. Als de spoorweg
 hem blijft weigeren, vraagt Home Assistant je om een nieuwe.
+
+De twee Deense spoorwegen vragen om een account in plaats van een sleutel:
+[Dataudveksleren, hieronder](#dataudveksleren-denemarken-dsb-s-tog-en-lokaltog).
 
 ### Metra (omgeving Chicago, Verenigde Staten)
 
@@ -298,6 +311,57 @@ hem blijft weigeren, vraagt Home Assistant je om een nieuwe.
 4. Kies **My Account** → **Profile** → **API tokens**. Je sleutel staat er
    al. Plak hem in **API-sleutel** als je V/Line commuter toevoegt.
 
+### Dataudveksleren (Denemarken: DSB S-tog en Lokaltog)
+
+Dataudveksleren is het nationale toegangspunt van Denemarken voor
+verkeersgegevens, beheerd door de Deense wegbeheerder (Vejdirektoratet). De
+livetijden van elke spoorweg zijn daar één **dataset**. Je maakt een
+**serviceaccount** (service account), een aanmelding voor een programma, en
+abonneert dat op de dataset van elke spoorweg die je wilt. Reken op hoogstens een
+week als je geen Europese eID hebt.
+
+1. **Vraag een profiel aan.**
+   * Met een Deense MitID Erhverv of de eID van een ander Europees land: open
+     <https://du-portal-ui.dataudveksler.app.vd.dk> en meld je ermee aan.
+   * Zonder eID: vul het formulier in op
+     <https://www.vejdirektoratet.dk/side/profile-creation-foreign-users>. Je
+     aanmeldgegevens komen binnen 5 werkdagen per e-mail. Meld je daarna aan op
+     het adres hierboven en kies **User Catalog**.
+2. **Eerste aanmelding.** Vul je telefoonnummer in (eerst de landcode) en je
+   naam, lees de voorwaarden en accepteer de twee verplichte. De derde, voor wie
+   gegevens publiceert, is optioneel en hier niet nodig. Kies **Save**.
+3. **Maak een serviceaccount**: open je profiel en dan **Service accounts**.
+   ⚠ **Het wachtwoord wordt één keer getoond.** Bewaar het meteen: het kan niet
+   opnieuw worden getoond of hersteld. Raak je het kwijt, maak dan een nieuw
+   serviceaccount en abonneer opnieuw. Heb je er al een voor Live Track Intercity
+   Rail, gebruik dan hetzelfde.
+4. **Abonneer** het serviceaccount op de dataset van elke spoorweg die je wilt.
+   Zoek op het nummer:
+
+   | Spoorweg | Dataset |
+   |---|---|
+   | DSB S-tog | 801 |
+   | Lokaltog | 799 |
+
+   Kies **Subscribe**, kies je serviceaccount en zeg in een paar woorden waarvoor
+   het is, bijvoorbeeld "personal use: train times in my own Home Assistant".
+5. Open je profiel en dan **My subscriptions**. Het portaal toont voor elk drie
+   waarden: de ID van het serviceaccount (**service account ID**), de **tenant
+   ID** en de **AMQP URL**.
+6. Voeg de spoorweg toe in Home Assistant en vul de vier velden in. Plak in
+   **Abonnement (AMQP-URL)** het hele adres, dat begint met `amqps://`. Voor de
+   tweede Deense spoorweg zijn de eerste drie al ingevuld: plak alleen zijn eigen
+   AMQP-URL.
+
+⚠ **Eén abonnement voor elke Home Assistant.** Een bericht is weg zodra het is
+gelezen, dus twee Home Assistants op één abonnement krijgen elk maar een deel van
+de livetijden.
+
+De vier waarden worden in Home Assistant bij de integratie bewaard, gaan alleen
+naar de aanmelddienst van Microsoft, die Dataudveksleren gebruikt, en naar
+Dataudveksleren zelf, en worden nooit in het logboek of in een
+diagnosedownload geschreven.
+
 ---
 
 ## De kaart op een dashboard zetten
@@ -323,6 +387,7 @@ entity_filter:
         display: attribute
         attribute: marker_label
         position_transition: auto
+        arrow_attribute: icon_rotation_deg
   exclude:
     - state: unavailable
 ```
@@ -332,9 +397,10 @@ regel `- domain: geo_location` voor elke bron.
 
 **Op de kaart:**
 
-* Elke trein is een schijf in de kleuren van zijn lijn of spoorweg, met zijn
-  treinnummer of lijn. Bij de meeste spoorwegen wisselen de kleuren met de
-  richting: gevuld bij vertrek uit de hoofdstad of grootste stad, wit ernaartoe.
+* Elke trein is een schijf (bij Lokaltog een langere, afgeronde marker) in de
+  kleuren van zijn lijn of spoorweg, met zijn treinnummer of lijn. Bij de
+  meeste spoorwegen wisselen de kleuren met de richting: gevuld bij vertrek
+  uit de hoofdstad of grootste stad, wit ernaartoe.
 * Een pijl toont de richting waarin de trein rijdt. Een stilstaande trein
   houdt zijn laatste richting.
 * **Wijs** een trein **aan** om zijn spoorweg, nummer of lijn te zien, en
@@ -510,6 +576,31 @@ positie van meer dan 5 minuten oud, of meer dan 1 km van elke spoorroute van
 Adelaide, wordt geweigerd. Vertraagd vanaf 5 minuten (de eigen regel van
 Adelaide Metro), sterk vertraagd vanaf 10.
 
+### DSB S-tog en Lokaltog (Denemarken)
+
+⚠ **Denemarken publiceert geen treinposities.** Het publiceert de
+dienstregeling, de lijn van elke trein en livetijden. Daarom wordt elke trein
+volgens de dienstregeling op zijn eigen lijn geplaatst, met zijn livetijden
+gecorrigeerd en als schatting gemarkeerd. Voor de livetijden heb je een eigen
+[Dataudveksleren-account](#dataudveksleren-denemarken-dsb-s-tog-en-lokaltog)
+nodig.
+
+* **DSB S-tog**: de lijnen A, B, Bx, C, E, F en H, elk in zijn eigen kleur, met
+  de lijn als label. De lijnen A, B, Bx, C, E en H rijden allemaal door
+  København H: een trein is wit ernaartoe en gevuld zodra hij er vertrokken is.
+  Lijn F stopt daar nooit en is altijd gevuld.
+* **Lokaltog**: het label is de lijn (910, 930R), in de kleuren van de
+  dienstregeling, blauw voor de R-net-lijnen en geel voor de andere, in beide
+  richtingen gelijk.
+
+Het infovak geeft de lijn, het treinnummer en de eindpunten ("S-tog A 614557 ·
+Hillerød–Hundige"). Een trein staat er vanaf 5 minuten voor vertrek. Vallen de
+livetijden weg, dan rijden de treinen verder volgens de dienstregeling en de
+laatst bekende vertraging. Na een herstart gaat de integratie verder met de
+livetijden die ze had bewaard. Vertraagd vanaf 3 minuten. De andere treinen van
+DSB, en de andere spoorwegen van Denemarken, staan in
+[Live Track Intercity Rail](https://github.com/StrausbergAutomationWorks/LiveTrackIntercityRail).
+
 ### Forensentreinen van VR en HSL (Finland)
 
 Uit Digitraffic van Fintraffic. Een trein is een rit: zijn treinnummer en de
@@ -681,6 +772,7 @@ van 02:20 tot 02:40 UTC:
 | V/Line commuter (Australië) | 14 KB | 59 MB, als die verandert, dagelijks gecontroleerd |
 | Treinen van Perth (Australië) | geen: Perth publiceert geen livefeed | 28 MB, als die verandert, dagelijks gecontroleerd |
 | Adelaide Metro (Australië) | 298 KB | 20 MB, als Adelaide Metro een nieuwe versie publiceert |
+| DSB S-tog, Lokaltog (Denemarken), gemeten op 21 december 2026 | niets bij een ophaalbeurt: de livetijden komen binnen als ze veranderen, ongeveer 1 KB per seconde voor elke spoorweg in de middagspits | 52 MB, één bestand voor heel Denemarken, als die verandert, dagelijks gecontroleerd; de download wordt verwijderd en 15 MB met de treinen blijft bewaard |
 | Forensentreinen van VR en HSL (Finland) | 1,1 KB gecomprimeerd voor de posities, plus de wijzigingen in de treinen van de dag één keer per minuut | geen bestand: de treinen van de dag komen met de livegegevens mee |
 | Irish Rail (Ierland) | 0,2 KB, hoogstens één keer per 55 seconden | 6,6 MB, als die verandert, dagelijks gecontroleerd; de stationslijst, 18 KB, één keer per week |
 | NS Sprinter (Nederland) | 1,2 KB; vertragingen van OVapi, 1,6 MB, elke 5 minuten en alleen als ze veranderen | de dienstregeling van OVapi, 274 MB, hoogstens één keer per week en alleen als die verandert; de spoorkaart van NS, 1,3 MB, elke dag |
@@ -760,7 +852,7 @@ en we antwoorden met de volgende stappen.
 
 ## Talen
 
-Deze README: [English](README.md), [Suomi](README.fi.md),
+Deze README: [English](README.md), [Dansk](README.da.md), [Suomi](README.fi.md),
 [Svenska](README.sv.md), [Norsk bokmål](README.nb.md),
 [Español](README.es.md), **Nederlands**, [Gaeilge](README.ga.md). Elke
 vertaalde README is volledig. Geen enkele is nog door een moedertaalspreker
@@ -768,7 +860,7 @@ gelezen. Is Nederlands je moedertaal, laat ons dan weten of deze README goed
 leest: zie [Help het groeien](#help-het-groeien).
 
 De instellingsdialoog en de opties verschijnen in de taal van je Home
-Assistant als die een van deze is: English, Suomi, Svenska, Norsk bokmål,
+Assistant als die een van deze is: English, Dansk, Suomi, Svenska, Norsk bokmål,
 Español, Nederlands, Gaeilge. Elke andere taal toont Engels.
 
 Een fout in een vertaling gevonden, of een andere taal nodig? Laat het ons
@@ -806,6 +898,12 @@ voorwaarden van elke spoorweg binden jou, als ontvanger van zijn gegevens.
 * **NS** (Nederland): voertuiggegevens, met je eigen sleutel, uit het
   [NS API-portaal](https://apiportal.ns.nl/). Dienstregeling en vertragingen
   van [OVapi](https://gtfs.ovapi.nl), CC0.
+* **Rejseplanen** (Denemarken): dienstregeling, lijnen en livetijden. Gegevens:
+  Rejseplanen ([rejseplanen.dk](https://www.rejseplanen.dk/)),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), hier gewijzigd:
+  teruggebracht tot de treinen, en posities geschat uit de tijden. De livetijden
+  komen via [Dataudveksleren](https://du-portal-ui.dataudveksler.app.vd.dk), van
+  de Deense wegbeheerder (Vejdirektoratet), met je eigen account.
 * **Transport for NSW** (Australië): gegevens onder CC BY 4.0
   ([gegevenslicentie](https://opendata.transport.nsw.gov.au/datalicence)).
 * **Transport Victoria** (Australië): gegevens onder CC BY 4.0
@@ -843,10 +941,10 @@ draaien met `python -m unittest discover -s tests`.
 Home Assistant treinen · treinen live volgen · live treinkaart ·
 forensentreinen · NS treinen live · Sprinter · treinkaart · treinposities ·
 GTFS-Realtime · Metra · South Shore Line · Renfe Cercanías · Rodalies ·
-lähijunat · HSL · VR · pendeltåg · Vy · Flytoget · Irish Rail · Queensland
-Rail · Translink · NSW TrainLink · V/Line · Adelaide Metro · treinen Perth ·
-geo_location · map card · Lovelace · HACS · Marktplaats · Live Track ·
-LiveTrack · StrausbergAutomationWorks
+lähijunat · HSL · VR · pendeltåg · S-tog · Lokaltog · DSB · Vy · Flytoget ·
+Irish Rail · Queensland Rail · Translink · NSW TrainLink · V/Line · Adelaide
+Metro · treinen Perth · geo_location · map card · Lovelace · HACS ·
+Marktplaats · Live Track · LiveTrack · StrausbergAutomationWorks
 
 ---
 

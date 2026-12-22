@@ -1,6 +1,6 @@
 # Live Track Commuter Rail
 
-[English](README.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Norsk bokmål](README.nb.md) · [Español](README.es.md) · [Nederlands](README.nl.md) · **Gaeilge** · [Gach teanga](#teangacha)
+[English](README.md) · [Dansk](README.da.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · [Norsk bokmål](README.nb.md) · [Español](README.es.md) · [Nederlands](README.nl.md) · **Gaeilge** · [Gach teanga](#teangacha)
 
 **Traenacha comaitéara do Home Assistant, ar léarscáil amháin.** Cuireann Live
 Track Commuter Rail gach traein de na hiarnróid chomaitéara a roghnaíonn tú ar
@@ -14,20 +14,21 @@ leith, óna shonraí oscailte féin.
 > aerárthaí, longa, traenacha agus aimsir. Suiteáil leis féin é, nó in éineacht
 > leis na modúil eile ([liosta thíos](#cuid-de-live-track-na-modúil-eile)).
 
-> **Ag fás, agus oscailte do smaointe.** Clúdaíonn Live Track Commuter Rail 31
-> iarnród in 8 dtír ar 3 mhór-roinn inniu, agus táimid ag cur tuilleadh
+> **Ag fás, agus oscailte do smaointe.** Clúdaíonn Live Track Commuter Rail 33
+> iarnród in 9 dtír ar 3 mhór-roinn inniu, agus táimid ag cur tuilleadh
 > iarnród agus tíortha leis. An bhfuil d'iarnród féin in easnamh?
 > [Mol é](#cuidigh-leis-fás), nó cuir leis tú féin é: cabhróimid leat.
 
-**Stádas: 0.1.9, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
+**Stádas: 0.1.10, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
 é](#suiteáil-é-céim-ar-chéim)).
 
 Saothar bunaidh le StrausbergAutomationWorks. Níl baint aige le Metra,
 Northern Indiana Commuter Transportation District (NICTD), ETA SPOT, Renfe,
 Fintraffic, HSL, VR, Entur, Vy, Go-Ahead Norge, Flytoget, Trafikverket, SL,
 Västtågen, Arlanda Express, Iarnród Éireann (Irish Rail), an tÚdarás
-Náisiúnta Iompair (Éire), NS, OVapi, Translink, Queensland Rail, Transport
-for NSW, Transport Victoria, V/Line, Adelaide Metro, Public Transport
+Náisiúnta Iompair (Éire), NS, OVapi, DSB, Lokaltog, Rejseplanen,
+Údarás Bóithre na Danmhairge (Vejdirektoratet), Translink, Queensland Rail,
+Transport for NSW, Transport Victoria, V/Line, Adelaide Metro, Public Transport
 Authority Iarthar na hAstráile, ná le haon iarnród eile, agus níor fhormhuinigh
 siad é.
 
@@ -67,7 +68,7 @@ an comhtháthú leis arís do gach iarnród eile atá uait.
 | **Traenacha i seirbhís**: marcóir amháin in aghaidh na traenach, lena huimhir traenach nó a líne, i ndathanna an iarnróid féin, casta sa treo ina bhfuil sí ag dul | gach iarnród | foinse bheo gach iarnróid |
 | **Moill**: taispeántar traein mar mhoillithe nó an-mhoillithe de réir riail an iarnróid féin, nuair a fhoilsíonn an t-iarnród riail | gach iarnród a thuairiscíonn moill | foinse agus clár ama gach iarnróid |
 | **An chéad stad eile agus a am**: an stáisiún ag a stopfaidh an traein ina dhiaidh seo, agus cathain a bheidh sí ann | gach iarnród a luann a fhoinse nó a chlár ama é | foinse agus clár ama gach iarnróid |
-| **Traenacha a leanann an rian**: idir dhá shuíomh sleamhnaíonn traein feadh na líne, ní díreach trasna | An Fhionlainn, An Ísiltír, An tSualainn | comhaid riain a thagann leis an gcomhtháthú nó a íoslódálann sé |
+| **Traenacha a leanann an rian**: idir dhá shuíomh sleamhnaíonn traein feadh na líne, ní díreach trasna | An Danmhairg, An Fhionlainn, An Ísiltír, An tSualainn | comhaid riain a thagann leis an gcomhtháthú nó a íoslódálann sé |
 | **Feithiclí nach bhfuil i seirbhís**: traenacha folmha ag dul idir clóis, a thaispeántar fad atá siad ag gluaiseacht | iarnróid a dtuairiscíonn a bhfoinsí iad | foinse gach iarnróid |
 | **Dhá chomhaireamh in aghaidh an iarnróid**: traenacha i seirbhís, agus feithiclí nach bhfuil i seirbhís | gach iarnród | an fhoinse chéanna |
 
@@ -80,9 +81,11 @@ an comhtháthú leis arís do gach iarnród eile atá uait.
 | Eochair **thairseach API NS** | traenacha NS Sprinter (An Ísiltír) |
 | Eochair **Transport for NSW Open Data** | traenacha NSW TrainLink Intercity (New South Wales, An Astráil) |
 | Eochair **Transport Victoria Open Data** | traenacha comaitéara V/Line (Victoria, An Astráil) |
+| Cuntas **Dataudveksleren** | DSB S-tog agus Lokaltog (An Danmhairg) |
 
-Tógann gach ceann acu cúpla nóiméad le fáil: [céim ar chéim thíos](#eochracha-saor-in-aisce-a-chuireann-tuilleadh-ar-siúl-céim-ar-chéim).
-Níl eochair de dhíth ar an 26 iarnród eile.
+Tógann gach eochair cúpla nóiméad le fáil: [céim ar chéim thíos](#eochracha-saor-in-aisce-a-chuireann-tuilleadh-ar-siúl-céim-ar-chéim).
+Féadfaidh suas le seachtain a bheith i gceist leis an gcuntas Dataudveksleren.
+Níl ceachtar acu de dhíth ar an 26 iarnród eile.
 
 ---
 
@@ -95,6 +98,7 @@ Níl eochair de dhíth ar an 26 iarnród eile.
 | **An Astráil**: New South Wales | NSW TrainLink Intercity: na línte Blue Mountains, Central Coast and Newcastle, Hunter, South Coast agus Southern Highlands ó Sydney | Transport for NSW | eochair saor in aisce |
 | **An Astráil**: Queensland | Queensland Rail Citytrain, oirdheisceart Queensland (Brisbane) | Translink | faic |
 | **An Astráil**: Victoria | traenacha comaitéara V/Line: na línte Geelong, Ballarat, Bendigo, Seymour agus Traralgon | Transport Victoria | eochair saor in aisce |
+| **An Eoraip**: An Danmhairg | DSB S-tog (Cóbanhávan), na seacht líne ar fad; Lokaltog, a línte áitiúla ar an tSéalainn, Lolland agus Falster | Rejseplanen, trí Dataudveksleren | cuntas saor in aisce |
 | **An Eoraip**: Éire | traenacha comaitéara Iarnród Éireann timpeall Bhaile Átha Cliath agus Chorcaí | Iarnród Éireann, an tÚdarás Náisiúnta Iompair | faic |
 | **An Eoraip**: An Fhionlainn | traenacha comaitéara VR agus HSL timpeall Heilsincí | Fintraffic Digitraffic | faic |
 | **An Eoraip**: An Iorua | L1, L2 agus L4 Vy (ceantar Oslo, Bergen), L5 Go-Ahead Norge (Stavanger), Flytoget (aerfort Oslo) | Entur | faic |
@@ -158,8 +162,9 @@ lucht urraíochta.
   de láimh.
 * **Rochtain ar an idirlíon** do Home Assistant: tagann gach traein ó fhoinse
   phoiblí a hiarnróid féin.
-* Faic le híoc. Níl cuntas de dhíth ar 26
-  den 31 iarnród; teastaíonn eochair saor in aisce dá gcuid féin ón gcúig cinn eile
+* Faic le híoc. Níl cuntas de dhíth ar 26 den 33 iarnród; teastaíonn eochair
+  saor in aisce de do chuid féin do chúig cinn, agus cuntas saor in aisce don dá
+  iarnród Danmhargacha
   ([thuas](#le-heochair-nó-cuntas-saor-in-aisce-de-do-chuid-féin)).
 * Suiteálann Home Assistant féin na pacáistí Python atá de dhíth air
   (`saw-livetrack`, `gtfs-realtime-bindings` agus `tzdata`) an chéad uair a
@@ -211,10 +216,15 @@ agus atosaigh.
    do NSW TrainLink Intercity agus do V/Line commuter amháin. Greamaigh
    d'eochair ([conas ceann a fháil](#eochracha-saor-in-aisce-a-chuireann-tuilleadh-ar-siúl-céim-ar-chéim))
    agus roghnaigh **Cuir isteach**. Scipeálann na hiarnróid eile an chéim seo.
+6. **Do chuntas Dataudveksleren**: do DSB S-tog agus do Lokaltog amháin. Líon na
+   ceithre réimse ([conas iad a fháil](#dataudveksleren-an-danmhairg-dsb-s-tog-agus-lokaltog))
+   agus roghnaigh **Cuir isteach**.
 
 Sin é. Feictear na traenacha laistigh de nóiméad. Nuair a thagann na chéad
 stadanna eile ó chlár ama an iarnróid, líontar iad sna chéad nóiméid, a luaithe
-a bhíonn an clár ama íoslódáilte. Chun iarnród eile a leanúint, cuir an
+a bhíonn an clár ama íoslódáilte. Feictear traenacha na Danmhairge nuair a bhíonn
+a gclár ama ann, cúpla nóiméad tar éis duit an chéad iarnród Danmhargach a chur
+leis. Chun iarnród eile a leanúint, cuir an
 comhtháthú leis arís. Diúltaítear don iarnród céanna faoi dhó.
 
 ### Athraigh a dtaispeánann sé: na roghanna
@@ -239,6 +249,9 @@ an dialóg socraithe í ([céim 5 thuas](#socraigh-é-céim-ar-chéim)). Ní iar
 ach an eochair: gan pasfhocal ná rún. Stóráiltear an eochair i Home Assistant
 leis an gcomhtháthú agus ní scríobhtar sa loga í choíche. Má leanann an
 t-iarnród ag diúltú di, iarrann Home Assistant ceann nua ort.
+
+Iarrann an dá iarnród Danmhargacha cuntas in áit eochrach:
+[Dataudveksleren, thíos](#dataudveksleren-an-danmhairg-dsb-s-tog-agus-lokaltog).
 
 ### Metra (ceantar Chicago, Stáit Aontaithe Mheiriceá)
 
@@ -304,6 +317,59 @@ t-iarnród ag diúltú di, iarrann Home Assistant ceann nua ort.
    cheana. Greamaigh in **Eochair API** í nuair a chuireann tú V/Line commuter
    leis.
 
+### Dataudveksleren (An Danmhairg: DSB S-tog agus Lokaltog)
+
+Is é Dataudveksleren pointe rochtana náisiúnta na Danmhairge do shonraí tráchta,
+á reáchtáil ag Údarás Bóithre na Danmhairge (Vejdirektoratet). Is **tacar
+sonraí** amháin ann amanna beo gach iarnróid. Cruthaíonn tú **cuntas seirbhíse**
+(service account), síniú isteach do ríomhchlár, agus cuireann tú síntiús leis do
+thacar sonraí gach iarnróid atá uait. Ceadaigh suas le seachtain mura bhfuil
+ríomhaitheantas Eorpach agat.
+
+1. **Faigh próifíl.**
+   * Le MitID Erhverv na Danmhairge nó ríomhaitheantas tíre Eorpaí eile, oscail
+     <https://du-portal-ui.dataudveksler.app.vd.dk> agus sínigh isteach leis.
+   * Gan ceann, líon an fhoirm ag
+     <https://www.vejdirektoratet.dk/side/profile-creation-foreign-users>. Tagann
+     do shonraí sínithe isteach trí ríomhphost laistigh de 5 lá oibre. Ansin
+     sínigh isteach ag an seoladh thuas agus roghnaigh **User Catalog**.
+2. **An chéad síniú isteach.** Cuir isteach d'uimhir theileafóin (cód na tíre ar
+   dtús) agus d'ainm, léigh na téarmaí, agus glac leis an dá cheann éigeantacha.
+   Tá an tríú ceann, dóibh siúd a fhoilsíonn sonraí, roghnach agus níl gá leis
+   anseo. Roghnaigh **Save**.
+3. **Cruthaigh cuntas seirbhíse**: oscail do phróifíl, ansin **Service
+   accounts**. ⚠ **Taispeántar a phasfhocal uair amháin.** Sábháil láithreach é:
+   ní féidir é a thaispeáint arís ná a athshocrú. Má chailleann tú é, cruthaigh
+   cuntas seirbhíse nua agus cuir na síntiúis leis arís. Má tá ceann agat cheana
+   do Live Track Intercity Rail, bain úsáid as an gceann céanna.
+4. **Cuir síntiús** leis an gcuntas seirbhíse do thacar sonraí gach iarnróid atá
+   uait. Cuardaigh a uimhir:
+
+   | Iarnród | Tacar sonraí |
+   |---|---|
+   | DSB S-tog | 801 |
+   | Lokaltog | 799 |
+
+   Roghnaigh **Subscribe**, roghnaigh do chuntas seirbhíse, agus abair i mbeagán
+   focal cad chuige é, mar shampla "personal use: train times in my own Home
+   Assistant".
+5. Oscail do phróifíl, ansin **My subscriptions**. Taispeánann an tairseach trí
+   luach do gach ceann: aitheantas an chuntais seirbhíse (**service account
+   ID**), an **tenant ID** agus an **AMQP URL**.
+6. Cuir an t-iarnród leis i Home Assistant agus líon na ceithre réimse. In
+   **Síntiús (URL AMQP)**, greamaigh an seoladh iomlán, a thosaíonn le
+   `amqps://`. Don dara hiarnród Danmhargach bíonn na chéad trí cinn líonta duit:
+   ná greamaigh ach a URL AMQP féin.
+
+⚠ **Síntiús amháin do gach Home Assistant.** Bíonn teachtaireacht imithe chomh
+luath agus a léitear í, mar sin ní fhaigheann dhá Home Assistant ar an síntiús
+céanna ach cuid de na hamanna beo an ceann.
+
+Stóráiltear na ceithre luach i Home Assistant leis an gcomhtháthú, ní sheoltar
+iad ach chuig seirbhís sínithe isteach Microsoft, a úsáideann Dataudveksleren,
+agus chuig Dataudveksleren féin, agus ní scríobhtar sa loga ná in íoslódáil
+diagnóisice iad choíche.
+
 ---
 
 ## Cuir an léarscáil ar phainéal
@@ -329,6 +395,7 @@ entity_filter:
         display: attribute
         attribute: marker_label
         position_transition: auto
+        arrow_attribute: icon_rotation_deg
   exclude:
     - state: unavailable
 ```
@@ -338,9 +405,10 @@ Téann modúil eile Live Track in `entity_filter` ar an mbealach céanna: riail
 
 **Ar an léarscáil:**
 
-* Is diosca gach traein i ndathanna a líne nó a hiarnróid, lena huimhir
-  traenach nó a líne. Ar fhormhór na n-iarnród athraíonn na dathanna leis an
-  treo: líonta ag fágáil na príomhchathrach, bán ag dul ina treo.
+* Is diosca gach traein (marcóir níos faide, cruinn ag na cinn, do Lokaltog) i
+  ndathanna a líne nó a hiarnróid, lena huimhir traenach nó a líne. Ar
+  fhormhór na n-iarnród athraíonn na dathanna leis an treo: líonta ag fágáil
+  na príomhchathrach, bán ag dul ina treo.
 * Taispeánann saighead an treo ina bhfuil an traein ag dul. Coinníonn traein
   atá ina stad a treo deireanach.
 * **Dírigh** ar thraein chun a hiarnród, a huimhir nó a líne a fheiceáil, agus
@@ -519,6 +587,30 @@ feadh 10 nóiméad ar a mhéad agus fágann sí an léarscáil ansin, agus is f�
 le traein mhoillithe imeacht roimh a stáisiún deireanach. Moillithe ó 6
 nóiméad (riail V/Line do sheirbhísí comaitéara), an-mhoillithe ó 12.
 
+### DSB S-tog agus Lokaltog (An Danmhairg)
+
+⚠ **Ní fhoilsíonn an Danmhairg suíomhanna traenacha.** Foilsíonn sí an clár ama,
+líne gach traenach, agus amanna beo. Mar sin cuirtear gach traein ar a líne féin
+de réir an chláir ama, ceartaítear í lena hamanna beo, agus marcáiltear mar
+mheastachán í. Teastaíonn do
+[chuntas Dataudveksleren](#dataudveksleren-an-danmhairg-dsb-s-tog-agus-lokaltog)
+féin do na hamanna beo.
+
+* **DSB S-tog**: na línte A, B, Bx, C, E, F agus H, gach ceann ina dath féin,
+  agus an líne mar lipéad. Téann línte A, B, Bx, C, E agus H ar fad trí
+  København H: bíonn traein bán ag dul ina treo agus líonta nuair atá sí fágtha
+  aici. Ní stopann líne F ann riamh agus bíonn sí líonta i gcónaí.
+* **Lokaltog**: is í an líne an lipéad (910, 930R), i ndathanna an chláir ama,
+  gorm do línte R-net agus buí do na cinn eile, mar an gcéanna sa dá threo.
+
+Tugann an bosca eolais an líne, uimhir na traenach agus na cinn scríbe
+("S-tog A 614557 · Hillerød–Hundige"). Taispeántar traein ó 5 nóiméad sula
+n-imíonn sí. Má stopann na hamanna beo, leanann na traenacha ar aghaidh de réir
+an chláir ama agus na moille deireanaí is eol. Tar éis atosaithe, leanann an
+comhtháthú ar aghaidh ó na hamanna beo a bhí sábháilte aige. Moillithe ó 3
+nóiméad. Tá traenacha eile DSB, agus iarnróid eile na Danmhairge, in
+[Live Track Intercity Rail](https://github.com/StrausbergAutomationWorks/LiveTrackIntercityRail).
+
 ### Iarnród Éireann (Éire)
 
 Ó sheirbhís bheo Iarnród Éireann, le clár ama an Údaráis Náisiúnta Iompair do
@@ -688,6 +780,7 @@ ar 19 Samhain 2026, 02:20 go 02:40 UTC:
 | NSW TrainLink Intercity (An Astráil) | 402 KB ó cheithre fhoinse, uair amháin gach 55 soicind ar a mhéad | 51 MB (dhá chlár ama), nuair a athraíonn sé, seiceáilte gach lá |
 | Queensland Rail Citytrain (An Astráil) | 141 KB | 42 MB, gach lá |
 | V/Line commuter (An Astráil) | 14 KB | 59 MB, nuair a athraíonn sé, seiceáilte gach lá |
+| DSB S-tog, Lokaltog (An Danmhairg), tomhaiste ar 21 Nollaig 2026 | faic ag léamh: tagann na hamanna beo de réir mar a athraíonn siad, thart ar 1 KB sa soicind do gach iarnród ag buaicthráth an tráthnóna | 52 MB, comhad amháin don Danmhairg ar fad, nuair a athraíonn sé, seiceáilte gach lá; scriostar an íoslódáil agus coinnítear 15 MB de thraenacha |
 | Iarnród Éireann (Éire) | 0.2 KB, uair amháin gach 55 soicind ar a mhéad | 6.6 MB, nuair a athraíonn sé, seiceáilte gach lá; liosta na stáisiún, 18 KB, uair sa tseachtain |
 | Traenacha comaitéara VR agus HSL (An Fhionlainn) | 1.1 KB comhbhrúite do na suíomhanna, móide na hathruithe ar thraenacha an lae uair sa nóiméad | ní comhad é: tagann traenacha an lae leis na sonraí beo |
 | Vy, Go-Ahead Norge, Flytoget (An Iorua) | Vy 497 KB, Go-Ahead Norge 7 KB, Flytoget 233 KB | Vy 67 MB, Go-Ahead Norge 20 MB, Flytoget 0.6 MB, nuair a athraíonn sé, seiceáilte gach lá |
@@ -769,7 +862,7 @@ agus freagróimid leis na chéad chéimeanna eile.
 
 ## Teangacha
 
-An README seo: [English](README.md), [Suomi](README.fi.md),
+An README seo: [English](README.md), [Dansk](README.da.md), [Suomi](README.fi.md),
 [Svenska](README.sv.md), [Norsk bokmål](README.nb.md),
 [Español](README.es.md), [Nederlands](README.nl.md), **Gaeilge**. Tá gach
 README aistrithe iomlán. Níor léigh cainteoir dúchais aon cheann acu fós. Más í
@@ -777,7 +870,7 @@ an Ghaeilge do theanga dhúchais, inis dúinn an léann an README seo go maith:
 féach [Cuidigh leis fás](#cuidigh-leis-fás).
 
 Feictear an dialóg socraithe agus na roghanna i dteanga do Home Assistant
-nuair is ceann díobh seo í: English, Suomi, Svenska, Norsk bokmål, Español,
+nuair is ceann díobh seo í: English, Dansk, Suomi, Svenska, Norsk bokmål, Español,
 Nederlands, Gaeilge. Taispeánann aon teanga eile Béarla.
 
 Ar aimsigh tú botún in aistriúchán, nó an bhfuil teanga eile de dhíth ort?
@@ -814,6 +907,13 @@ duine a fhaigheann a shonraí.
 * **NS** (An Ísiltír): sonraí feithiclí, le d'eochair féin, ó
   [thairseach API NS](https://apiportal.ns.nl/). Clár ama agus moilleanna ó
   [OVapi](https://gtfs.ovapi.nl), CC0.
+* **Rejseplanen** (An Danmhairg): clár ama, línte agus amanna beo. Sonraí:
+  Rejseplanen ([rejseplanen.dk](https://www.rejseplanen.dk/)),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), athraithe anseo:
+  gearrtha síos go dtí na traenacha, agus suíomhanna measta ó na hamanna. Tagann
+  na hamanna beo trí
+  [Dataudveksleren](https://du-portal-ui.dataudveksler.app.vd.dk), de chuid
+  Údarás Bóithre na Danmhairge (Vejdirektoratet), le do chuntas féin.
 * **Transport for NSW** (An Astráil): sonraí faoi CC BY 4.0
   ([ceadúnas sonraí](https://opendata.transport.nsw.gov.au/datalicence)).
 * **Transport Victoria** (An Astráil): sonraí faoi CC BY 4.0
@@ -850,10 +950,10 @@ tástálacha le `python -m unittest discover -s tests`.
 
 Home Assistant traenacha · traenacha beo · traenacha ar an léarscáil ·
 Iarnród Éireann · Irish Rail live trains · traein chomaitéara · Metra · South Shore Line · Renfe Cercanías · Rodalies ·
-lähijunat · HSL · VR · pendeltåg · Vy · Flytoget · NS · Sprinter · Queensland
-Rail · Translink · NSW TrainLink · V/Line · Adelaide Metro · traenacha Perth ·
-GTFS-Realtime · geo_location · cárta léarscáile · Lovelace · HACS · Margadh ·
-Live Track · LiveTrack · StrausbergAutomationWorks
+lähijunat · HSL · VR · pendeltåg · S-tog · Lokaltog · DSB · Vy · Flytoget · NS
+· Sprinter · Queensland Rail · Translink · NSW TrainLink · V/Line · Adelaide
+Metro · traenacha Perth · GTFS-Realtime · geo_location · cárta léarscáile ·
+Lovelace · HACS · Margadh · Live Track · LiveTrack · StrausbergAutomationWorks
 
 ---
 

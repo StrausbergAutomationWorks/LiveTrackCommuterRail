@@ -22,17 +22,46 @@
           "api_key": "API-sleutel"
         }
       },
+      "account": {
+        "title": "{operator}: je Dataudveksleren-account",
+        "description": "De actuele tijden van {operator} komen via je eigen gratis account bij het nationale toegangspunt van Denemarken, {url}. Maak daar een serviceaccount, abonneer het op dataset {dataset} en kopieer de vier waarden hierheen. De README leidt je er stap voor stap doorheen. De waarden worden met deze integratie in Home Assistant opgeslagen en nooit naar het logboek geschreven.",
+        "data": {
+          "tenant_id": "Tenant-ID",
+          "service_account_id": "ID van het serviceaccount",
+          "service_account_password": "Wachtwoord van het serviceaccount",
+          "subscription": "Abonnement (AMQP-URL)"
+        },
+        "data_description": {
+          "subscription": "Plak het hele adres dat het portaal voor deze dataset toont. Elke Home Assistant heeft een eigen abonnement nodig: twee lezers op één abonnement krijgen elk maar een deel van de berichten."
+        }
+      },
       "reauth_confirm": {
         "title": "{operator}: nieuwe API-sleutel",
         "description": "{operator} heeft de opgeslagen sleutel geweigerd. Vul een nieuwe in; sleutels worden uitgegeven op {key_url}.",
         "data": {
           "api_key": "API-sleutel"
         }
+      },
+      "reauth_account": {
+        "title": "{operator}: nieuwe Dataudveksleren-waarden",
+        "description": "Dataudveksleren weigert dit account al tien minuten. De treinen rijden intussen volgens de dienstregeling. Controleer het serviceaccount en het abonnement op dataset {dataset} op {url}, en vul de waarden opnieuw in.",
+        "data": {
+          "tenant_id": "Tenant-ID",
+          "service_account_id": "ID van het serviceaccount",
+          "service_account_password": "Wachtwoord van het serviceaccount",
+          "subscription": "Abonnement (AMQP-URL)"
+        },
+        "data_description": {
+          "subscription": "Plak het hele adres dat het portaal voor deze dataset toont. Elke Home Assistant heeft een eigen abonnement nodig: twee lezers op één abonnement krijgen elk maar een deel van de berichten."
+        }
       }
     },
     "error": {
       "invalid_auth": "De spoorweg heeft deze sleutel geweigerd.",
-      "cannot_connect": "De databron van de spoorweg kon niet worden bereikt of gelezen. Probeer het over een minuut opnieuw."
+      "cannot_connect": "De databron van de spoorweg kon niet worden bereikt of gelezen. Probeer het over een minuut opnieuw.",
+      "invalid_account": "De aanmelding is geweigerd. Controleer de tenant-ID, de ID van het serviceaccount en het wachtwoord.",
+      "invalid_subscription": "De aanmelding is gelukt, maar dit abonnement gaf geen toegang tot de dataset die hierboven staat. Controleer de AMQP-URL.",
+      "account_unreachable": "Dataudveksleren antwoordde niet. Probeer het over een minuut opnieuw."
     },
     "abort": {
       "already_configured": "Deze spoorweg is al ingesteld.",
@@ -77,6 +106,7 @@
         "au-sa": "Australië — Zuid-Australië",
         "au-vic": "Australië — Victoria",
         "au-wa": "Australië — West-Australië",
+        "dk": "Denemarken",
         "fi": "Finland",
         "ie": "Ierland",
         "es-an": "Spanje — Andalusië",

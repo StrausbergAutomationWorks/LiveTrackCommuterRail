@@ -22,17 +22,46 @@
           "api_key": "API-nyckel"
         }
       },
+      "account": {
+        "title": "{operator}: ditt konto hos Dataudveksleren",
+        "description": "Realtidsuppgifterna för {operator} kommer via ditt eget kostnadsfria konto hos Danmarks nationella åtkomstpunkt, {url}. Skapa ett tjänstkonto där, låt det prenumerera på datamängd {dataset} och kopiera de fyra värdena hit. README-filen visar hur du gör. Värdena sparas i Home Assistant med den här integrationen och skrivs aldrig till loggen.",
+        "data": {
+          "tenant_id": "Tenant-ID",
+          "service_account_id": "Tjänstkontots ID",
+          "service_account_password": "Tjänstkontots lösenord",
+          "subscription": "Prenumeration (AMQP-URL)"
+        },
+        "data_description": {
+          "subscription": "Klistra in hela adressen som portalen visar för datamängden. Varje Home Assistant behöver en egen prenumeration: två som läser samma prenumeration får bara en del av meddelandena var."
+        }
+      },
       "reauth_confirm": {
         "title": "{operator}: ny API-nyckel",
         "description": "{operator} avvisade den sparade nyckeln. Ange en ny; nycklar utfärdas på {key_url}.",
         "data": {
           "api_key": "API-nyckel"
         }
+      },
+      "reauth_account": {
+        "title": "{operator}: nya värden från Dataudveksleren",
+        "description": "Dataudveksleren har avvisat kontot i tio minuter. Under tiden går tågen enligt tidtabellen. Kontrollera tjänstkontot och dess prenumeration på datamängd {dataset} på {url} och ange värdena igen.",
+        "data": {
+          "tenant_id": "Tenant-ID",
+          "service_account_id": "Tjänstkontots ID",
+          "service_account_password": "Tjänstkontots lösenord",
+          "subscription": "Prenumeration (AMQP-URL)"
+        },
+        "data_description": {
+          "subscription": "Klistra in hela adressen som portalen visar för datamängden. Varje Home Assistant behöver en egen prenumeration: två som läser samma prenumeration får bara en del av meddelandena var."
+        }
       }
     },
     "error": {
       "invalid_auth": "Banan avvisade den här nyckeln.",
-      "cannot_connect": "Banans datakälla gick inte att nå eller läsa. Försök igen om en minut."
+      "cannot_connect": "Banans datakälla gick inte att nå eller läsa. Försök igen om en minut.",
+      "invalid_account": "Inloggningen avvisades. Kontrollera tenant-ID, tjänstkontots ID och dess lösenord.",
+      "invalid_subscription": "Inloggningen fungerade, men prenumerationen gav inte åtkomst till datamängden som nämns ovan. Kontrollera AMQP-URL:en.",
+      "account_unreachable": "Dataudveksleren svarade inte. Försök igen om en minut."
     },
     "abort": {
       "already_configured": "Den här banan är redan konfigurerad.",
@@ -77,6 +106,7 @@
         "au-sa": "Australien — South Australia",
         "au-vic": "Australien — Victoria",
         "au-wa": "Australien — Västaustralien",
+        "dk": "Danmark",
         "fi": "Finland",
         "ie": "Irland",
         "es-an": "Spanien — Andalusien",

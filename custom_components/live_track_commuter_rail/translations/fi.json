@@ -22,17 +22,46 @@
           "api_key": "API-avain"
         }
       },
+      "account": {
+        "title": "{operator}: Dataudveksleren-tilisi",
+        "description": "Rautatien {operator} reaaliaikaiset ajat tulevat oman maksuttoman tilisi kautta Tanskan kansallisesta yhteyspisteestä, {url}. Luo siellä palvelutili, tilaa sille tietoaineisto {dataset} ja kopioi neljä arvoa tähän. README-tiedosto neuvoo vaihe vaiheelta. Arvot tallennetaan Home Assistantiin tämän integraation kanssa, eikä niitä koskaan kirjoiteta lokiin.",
+        "data": {
+          "tenant_id": "Tenant ID",
+          "service_account_id": "Palvelutilin tunnus",
+          "service_account_password": "Palvelutilin salasana",
+          "subscription": "Tilaus (AMQP-osoite)"
+        },
+        "data_description": {
+          "subscription": "Liitä koko osoite, jonka portaali näyttää tälle tietoaineistolle. Jokainen Home Assistant tarvitsee oman tilauksen: jos kaksi lukee samaa tilausta, kumpikin saa vain osan viesteistä."
+        }
+      },
       "reauth_confirm": {
         "title": "{operator}: uusi API-avain",
         "description": "{operator} hylkäsi tallennetun avaimen. Anna uusi; avaimia myönnetään osoitteessa {key_url}.",
         "data": {
           "api_key": "API-avain"
         }
+      },
+      "reauth_account": {
+        "title": "{operator}: uudet Dataudveksleren-arvot",
+        "description": "Dataudveksleren on hylännyt tämän tilin kymmenen minuutin ajan. Sillä välin junat kulkevat aikataulun mukaan. Tarkista palvelutili ja sen tilaus tietoaineistoon {dataset} osoitteessa {url} ja anna arvot uudelleen.",
+        "data": {
+          "tenant_id": "Tenant ID",
+          "service_account_id": "Palvelutilin tunnus",
+          "service_account_password": "Palvelutilin salasana",
+          "subscription": "Tilaus (AMQP-osoite)"
+        },
+        "data_description": {
+          "subscription": "Liitä koko osoite, jonka portaali näyttää tälle tietoaineistolle. Jokainen Home Assistant tarvitsee oman tilauksen: jos kaksi lukee samaa tilausta, kumpikin saa vain osan viesteistä."
+        }
       }
     },
     "error": {
       "invalid_auth": "Rautatie hylkäsi tämän avaimen.",
-      "cannot_connect": "Rautatien syötteeseen ei saatu yhteyttä tai sitä ei voitu lukea. Yritä uudelleen minuutin kuluttua."
+      "cannot_connect": "Rautatien syötteeseen ei saatu yhteyttä tai sitä ei voitu lukea. Yritä uudelleen minuutin kuluttua.",
+      "invalid_account": "Kirjautuminen hylättiin. Tarkista tenant ID, palvelutilin tunnus ja sen salasana.",
+      "invalid_subscription": "Kirjautuminen onnistui, mutta tilaus ei avannut yllä mainittua tietoaineistoa. Tarkista AMQP-osoite.",
+      "account_unreachable": "Dataudveksleren ei vastannut. Yritä uudelleen minuutin kuluttua."
     },
     "abort": {
       "already_configured": "Tämä rautatie on jo määritetty.",
@@ -77,6 +106,7 @@
         "au-sa": "Australia — Etelä-Australia",
         "au-vic": "Australia — Victoria",
         "au-wa": "Australia — Länsi-Australia",
+        "dk": "Tanska",
         "fi": "Suomi",
         "ie": "Irlanti",
         "es-an": "Espanja — Andalusia",

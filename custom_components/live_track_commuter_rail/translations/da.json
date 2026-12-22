@@ -1,0 +1,129 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Live Track Commuter Rail",
+        "description": "Hvor ligger den bane, du vil følge? Kun områder med mindst én understøttet bane vises.",
+        "data": {
+          "region": "Område"
+        }
+      },
+      "operator": {
+        "title": "Vælg bane",
+        "description": "Hver bane tilføjes for sig. Tilføj en til senere for at følge flere.",
+        "data": {
+          "operator": "Bane"
+        }
+      },
+      "credentials": {
+        "title": "{operator}: API-nøgle",
+        "description": "{operator} kræver, at hver bruger har sin egen nøgle. Få en på {key_url}. Vilkårene står på {terms_url}. Nøglen gemmes i Home Assistant sammen med denne integration og skrives aldrig i loggen.",
+        "data": {
+          "api_key": "API-nøgle"
+        }
+      },
+      "account": {
+        "title": "{operator}: din konto hos Dataudveksleren",
+        "description": "Realtidsoplysningerne for {operator} kommer gennem din egen gratis konto hos Dataudveksleren, Danmarks nationale adgangspunkt for trafikdata: {url}. Opret en servicekonto dér, abonnér på datasæt {dataset} med den, og kopiér de fire værdier hertil. README-filen fører dig igennem det trin for trin. Værdierne gemmes i Home Assistant sammen med denne integration og skrives aldrig i loggen.",
+        "data": {
+          "tenant_id": "Tenant-ID",
+          "service_account_id": "Servicekontoens ID",
+          "service_account_password": "Servicekontoens adgangskode",
+          "subscription": "Abonnement (AMQP-URL)"
+        },
+        "data_description": {
+          "subscription": "Indsæt hele den adresse, som portalen viser for dette datasæt. Hver Home Assistant skal have sit eget abonnement: To, der læser det samme abonnement, får hver kun en del af beskederne."
+        }
+      },
+      "reauth_confirm": {
+        "title": "{operator}: ny API-nøgle",
+        "description": "{operator} afviste den gemte nøgle. Indtast en ny; nøgler udstedes på {key_url}.",
+        "data": {
+          "api_key": "API-nøgle"
+        }
+      },
+      "reauth_account": {
+        "title": "{operator}: nye værdier fra Dataudveksleren",
+        "description": "Dataudveksleren har afvist denne konto i ti minutter. Imens kører togene efter køreplanen. Kontrollér servicekontoen og dens abonnement på datasæt {dataset} på {url}, og indtast værdierne igen.",
+        "data": {
+          "tenant_id": "Tenant-ID",
+          "service_account_id": "Servicekontoens ID",
+          "service_account_password": "Servicekontoens adgangskode",
+          "subscription": "Abonnement (AMQP-URL)"
+        },
+        "data_description": {
+          "subscription": "Indsæt hele den adresse, som portalen viser for dette datasæt. Hver Home Assistant skal have sit eget abonnement: To, der læser det samme abonnement, får hver kun en del af beskederne."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Banen afviste denne nøgle.",
+      "cannot_connect": "Banens datakilde kunne ikke nås eller læses. Prøv igen om et minut.",
+      "invalid_account": "Login blev afvist. Kontrollér tenant-ID, servicekontoens ID og dens adgangskode.",
+      "invalid_subscription": "Login lykkedes, men abonnementet gav ikke adgang til det datasæt, der er nævnt ovenfor. Kontrollér AMQP-URL'en.",
+      "account_unreachable": "Dataudveksleren svarede ikke. Prøv igen om et minut."
+    },
+    "abort": {
+      "already_configured": "Denne bane er allerede sat op.",
+      "all_configured": "Alle understøttede baner er allerede sat op.",
+      "cannot_connect": "Banens datakilde kunne ikke nås eller læses. Prøv igen om et minut.",
+      "reauth_successful": "Den nye nøgle virker."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Live Track Commuter Rail",
+        "data": {
+          "scan_interval": "Opdateringsinterval",
+          "show_parked_equipment": "Vis henstillet materiel"
+        },
+        "data_description": {
+          "scan_interval": "Hvor ofte banens datakilde læses. De fleste kilder opdateres cirka hvert 30. sekund.",
+          "show_parked_equipment": "Fra: Materiel, der ikke er i drift, vises kun, mens det kører, og forsvinder fra kortet, når det har holdt stille i 10 minutter. Til: Alt materiel i datakilden vises, også henstillede togsæt."
+        }
+      }
+    }
+  },
+  "issues": {
+    "map_card_yaml_resource": {
+      "title": "Tilføj Live Tracks kortkort til dine ressourcer",
+      "description": "Ressourcerne til dine betjeningspaneler er angivet i YAML, så kortkortet kan ikke registreres automatisk. Tilføj dette under lovelace: resources: i configuration.yaml, og genstart:\n\n- url: {url}\n  type: module"
+    },
+    "map_card_duplicate_resources": {
+      "title": "Live Tracks kortkort er registreret mere end én gang",
+      "description": "Disse ressourcer indlæser også kortkortet: {urls}. Kun én bruges, og de andre gør ingenting. Fjern dem under Indstillinger > Betjeningspaneler > Ressourcer (Settings > Dashboards > Resources)."
+    }
+  },
+  "selector": {
+    "region": {
+      "options": {
+        "us-il": "USA — Illinois",
+        "us-in": "USA — Indiana",
+        "us-wi": "USA — Wisconsin",
+        "au-nsw": "Australien — New South Wales",
+        "au-qld": "Australien — Queensland",
+        "au-sa": "Australien — South Australia",
+        "au-vic": "Australien — Victoria",
+        "au-wa": "Australien — Western Australia",
+        "dk": "Danmark",
+        "fi": "Finland",
+        "ie": "Irland",
+        "es-an": "Spanien — Andalusien",
+        "es-ar": "Spanien — Aragonien",
+        "es-as": "Spanien — Asturien",
+        "es-cb": "Spanien — Cantabrien",
+        "es-cl": "Spanien — Castilla y León",
+        "es-ct": "Spanien — Catalonien",
+        "es-ga": "Spanien — Galicien",
+        "es-mc": "Spanien — Murcia",
+        "es-md": "Spanien — Madrid",
+        "es-pv": "Spanien — Baskerlandet",
+        "es-vc": "Spanien — Valencia",
+        "nl": "Nederlandene",
+        "no": "Norge",
+        "se": "Sverige"
+      }
+    }
+  }
+}

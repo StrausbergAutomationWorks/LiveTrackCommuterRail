@@ -8,6 +8,15 @@ DOMAIN = "live_track_commuter_rail"
 CONF_OPERATOR = "operator"
 CONF_REGION = "region"
 CONF_API_KEY = "api_key"
+# Denmark (SSOT 28): the user's Dataudveksleren service account and this railroad's subscription. Live Track Intercity
+# Rail uses the same names, but neither integration reads the other's entries.
+CONF_TENANT = "tenant_id"
+CONF_CLIENT_ID = "service_account_id"
+CONF_CLIENT_SECRET = "service_account_password"
+CONF_SUBSCRIPTION = "subscription"
+ACCOUNT_KEYS = (CONF_TENANT, CONF_CLIENT_ID, CONF_CLIENT_SECRET, CONF_SUBSCRIPTION)
+# Refused this long, the user is asked for new values (saw_livetrack._keyed's rule for keys).
+ACCOUNT_REFUSED_S = 600.0
 CONF_SCAN_INTERVAL = "scan_interval"
 CONF_SHOW_PARKED = "show_parked_equipment"
 

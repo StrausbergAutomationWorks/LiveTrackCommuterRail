@@ -9,7 +9,7 @@ import unittest
 from _load import load
 
 COMP = pathlib.Path(__file__).resolve().parents[1] / "custom_components" / "live_track_commuter_rail"
-LANGS = ("fi", "sv", "nb", "es", "nl", "ga")
+LANGS = ("da", "fi", "sv", "nb", "es", "nl", "ga")
 PH = re.compile(r"\{[a-z_]+\}")
 
 

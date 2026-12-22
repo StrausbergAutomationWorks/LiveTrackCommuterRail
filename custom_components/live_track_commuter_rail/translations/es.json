@@ -22,17 +22,46 @@
           "api_key": "Clave de API"
         }
       },
+      "account": {
+        "title": "{operator}: tu cuenta de Dataudveksleren",
+        "description": "Los horarios en tiempo real de {operator} llegan a través de tu propia cuenta gratuita en el punto de acceso nacional de Dinamarca, {url}. Crea allí una cuenta de servicio, suscríbela al conjunto de datos {dataset} y copia aquí los cuatro valores. El README te guía paso a paso. Los valores se guardan en Home Assistant con esta integración y nunca se escriben en el registro.",
+        "data": {
+          "tenant_id": "ID de inquilino (Tenant ID)",
+          "service_account_id": "ID de la cuenta de servicio",
+          "service_account_password": "Contraseña de la cuenta de servicio",
+          "subscription": "Suscripción (URL AMQP)"
+        },
+        "data_description": {
+          "subscription": "Pega la dirección completa que muestra el portal para este conjunto de datos. Cada Home Assistant necesita su propia suscripción: si dos leen la misma, cada uno recibe solo una parte de los mensajes."
+        }
+      },
       "reauth_confirm": {
         "title": "{operator}: nueva clave de API",
         "description": "{operator} rechazó la clave guardada. Introduce una nueva; las claves se emiten en {key_url}.",
         "data": {
           "api_key": "Clave de API"
         }
+      },
+      "reauth_account": {
+        "title": "{operator}: nuevos valores de Dataudveksleren",
+        "description": "Dataudveksleren lleva diez minutos rechazando esta cuenta. Mientras tanto, los trenes siguen el horario. Comprueba la cuenta de servicio y su suscripción al conjunto de datos {dataset} en {url}, e introduce los valores de nuevo.",
+        "data": {
+          "tenant_id": "ID de inquilino (Tenant ID)",
+          "service_account_id": "ID de la cuenta de servicio",
+          "service_account_password": "Contraseña de la cuenta de servicio",
+          "subscription": "Suscripción (URL AMQP)"
+        },
+        "data_description": {
+          "subscription": "Pega la dirección completa que muestra el portal para este conjunto de datos. Cada Home Assistant necesita su propia suscripción: si dos leen la misma, cada uno recibe solo una parte de los mensajes."
+        }
       }
     },
     "error": {
       "invalid_auth": "La red rechazó esta clave.",
-      "cannot_connect": "No se pudo acceder a la fuente de datos de la red o leerla. Inténtalo de nuevo dentro de un minuto."
+      "cannot_connect": "No se pudo acceder a la fuente de datos de la red o leerla. Inténtalo de nuevo dentro de un minuto.",
+      "invalid_account": "Se rechazó el inicio de sesión. Comprueba el ID de inquilino, el ID de la cuenta de servicio y su contraseña.",
+      "invalid_subscription": "El inicio de sesión funcionó, pero esta suscripción no dio acceso al conjunto de datos indicado arriba. Comprueba la URL AMQP.",
+      "account_unreachable": "Dataudveksleren no respondió. Inténtalo de nuevo dentro de un minuto."
     },
     "abort": {
       "already_configured": "Esta red ya está configurada.",
@@ -77,6 +106,7 @@
         "au-sa": "Australia — Australia Meridional",
         "au-vic": "Australia — Victoria",
         "au-wa": "Australia — Australia Occidental",
+        "dk": "Dinamarca",
         "fi": "Finlandia",
         "ie": "Irlanda",
         "es-an": "España — Andalucía",

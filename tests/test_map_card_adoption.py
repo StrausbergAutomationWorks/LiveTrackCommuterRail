@@ -33,6 +33,11 @@ class _Coordinator:
     def release(self):
         CALLS.append(("release",))
 
+    live_feed_status = None
+
+    async def async_save_live(self):
+        pass
+
 
 async def _offer(hass, domain, folder):
     CALLS.append(("offer", domain, folder))
@@ -52,6 +57,7 @@ def _load_init():
     ce.ConfigEntry = object
     hc = types.ModuleType("homeassistant.const")
     hc.Platform = types.SimpleNamespace(GEO_LOCATION="geo_location", SENSOR="sensor")
+    hc.EVENT_HOMEASSISTANT_STOP = "homeassistant_stop"
     core = types.ModuleType("homeassistant.core")
     core.HomeAssistant = object
     coord = types.ModuleType("ltcr.coordinator")

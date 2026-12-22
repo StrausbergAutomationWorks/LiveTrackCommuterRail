@@ -1,6 +1,6 @@
 # Live Track Commuter Rail
 
-[English](README.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · **Norsk bokmål** · [Español](README.es.md) · [Nederlands](README.nl.md) · [Gaeilge](README.ga.md) · [Alle språk](#språk)
+[English](README.md) · [Dansk](README.da.md) · [Suomi](README.fi.md) · [Svenska](README.sv.md) · **Norsk bokmål** · [Español](README.es.md) · [Nederlands](README.nl.md) · [Gaeilge](README.ga.md) · [Alle språk](#språk)
 
 **Lokaltog for Home Assistant, på ett kart.** Live Track Commuter Rail viser
 hvert tog på lokaltogbanene du velger på Home Assistant-kartet ditt, i sanntid:
@@ -13,18 +13,19 @@ Hver bane legges til for seg, fra banens egne åpne data.
 > eller ved siden av de andre modulene
 > ([liste nedenfor](#en-del-av-live-track-de-andre-modulene)).
 
-> **Vokser, og åpen for ideer.** Live Track Commuter Rail dekker i dag 31 baner
-> i 8 land på 3 kontinenter, og vi legger til flere baner og land. Mangler din?
+> **Vokser, og åpen for ideer.** Live Track Commuter Rail dekker i dag 33 baner
+> i 9 land på 3 kontinenter, og vi legger til flere baner og land. Mangler din?
 > [Foreslå den](#hjelp-den-å-vokse), eller legg den til selv: vi hjelper deg.
 
-**Status: 0.1.9, utgitt.** I katalogen til Marketplace ([installer den
+**Status: 0.1.10, utgitt.** I katalogen til Marketplace ([installer den
 nedenfor](#installer-den-trinn-for-trinn)).
 
 Originalt arbeid av StrausbergAutomationWorks. Ikke tilknyttet, eller
 godkjent av, Metra, Northern Indiana Commuter Transportation District
 (NICTD), ETA SPOT, Renfe, Fintraffic, HSL, VR, Entur, Vy, Go-Ahead Norge,
 Flytoget, Trafikverket, SL, Västtågen, Arlanda Express, Irish Rail, National
-Transport Authority (Irland), NS, OVapi, Translink, Queensland Rail,
+Transport Authority (Irland), NS, OVapi, DSB, Lokaltog, Rejseplanen, danske
+Vejdirektoratet, Translink, Queensland Rail,
 Transport for NSW, Transport Victoria, V/Line, Adelaide Metro, Public
 Transport Authority i Vest-Australia eller noen annen bane.
 
@@ -64,7 +65,7 @@ integrasjonen på nytt for hver annen bane du vil ha.
 | **Tog i trafikk**: én markør per tog, med tognummer eller linje, i banens egne farger, vendt i retningen toget kjører | alle baner | hver banes egen sanntidsstrøm |
 | **Forsinkelse**: et tog vises som forsinket eller svært forsinket etter banens egen regel, der banen publiserer en | alle baner som melder forsinkelser | hver banes strøm og rutetabell |
 | **Neste stasjon og tid**: stasjonen toget stopper på neste gang, og når det ventes dit | alle baner der strømmen eller rutetabellen sier det | hver banes strøm og rutetabell |
-| **Tog som følger sporet**: mellom to posisjoner glir toget langs linjen, ikke rett over | Finland, Nederland, Sverige | sporfiler som følger med integrasjonen eller som den laster ned |
+| **Tog som følger sporet**: mellom to posisjoner glir toget langs linjen, ikke rett over | Danmark, Finland, Nederland, Sverige | sporfiler som følger med integrasjonen eller som den laster ned |
 | **Materiell som ikke er i trafikk**: tomme tog mellom hensettingsområder, vist mens de beveger seg | baner der strømmen melder dem | hver banes strøm |
 | **To tellere per bane**: tog i trafikk, og kjøretøy som ikke er i trafikk | alle baner | samme strøm |
 
@@ -77,9 +78,11 @@ integrasjonen på nytt for hver annen bane du vil ha.
 | Nøkkel fra **NS API-portal** | NS Sprinter-tog (Nederland) |
 | Nøkkel fra **Transport for NSW Open Data** | NSW TrainLink Intercity-tog (New South Wales, Australia) |
 | Nøkkel fra **Transport Victoria Open Data** | V/Lines lokaltog (Victoria, Australia) |
+| Konto hos **Dataudveksleren** | DSB S-tog og Lokaltog (Danmark) |
 
-Hver tar noen minutter å skaffe: [trinn for trinn nedenfor](#gratis-nøkler-som-slår-på-mer-trinn-for-trinn).
-De andre 26 banene trenger ingen nøkkel.
+Hver nøkkel tar noen minutter å skaffe: [trinn for trinn nedenfor](#gratis-nøkler-som-slår-på-mer-trinn-for-trinn).
+Kontoen hos Dataudveksleren kan ta opptil en uke. De andre 26 banene trenger
+ingen av delene.
 
 ---
 
@@ -92,6 +95,7 @@ De andre 26 banene trenger ingen nøkkel.
 | **Australia**: Sør-Australia | Adelaide Metros tog: linjene Belair, Gawler, Outer Harbor og Seaford | Adelaide Metro | ingenting |
 | **Australia**: Vest-Australia | Perths tog, alle ni linjer, bare fra rutetabellen ([hvorfor](#perths-tog-vest-australia-australia)) | Public Transport Authority i Vest-Australia | ingenting |
 | **Australia**: Victoria | V/Lines lokaltog: linjene Geelong, Ballarat, Bendigo, Seymour og Traralgon | Transport Victoria | en gratis nøkkel |
+| **Europa**: Danmark | DSB S-tog (København), alle sju linjer; Lokaltog, lokalbanene på Sjælland, Lolland og Falster | Rejseplanen, via Dataudveksleren | en gratis konto |
 | **Europa**: Finland | VRs og HSLs lokaltog rundt Helsingfors | Fintraffic Digitraffic | ingenting |
 | **Europa**: Irland | Irish Rails lokaltog rundt Dublin og Cork | Irish Rail, National Transport Authority | ingenting |
 | **Europa**: Nederland | NS Sprinter-tog, hele landet | NS, OVapi | en gratis nøkkel |
@@ -151,8 +155,8 @@ Alt er gratis og åpen kildekode. Ingenting holdes tilbake for sponsorer.
   på den enkle måten. Uten den kan du kopiere filene for hånd.
 * **Internettilgang** for Home Assistant: hvert tog kommer fra banens egen
   åpne strøm.
-* Ingenting å betale. 26 av de 31 banene trenger ingen
-  konto; de andre fem trenger en egen, gratis nøkkel
+* Ingenting å betale. 26 av de 33 banene trenger ingen konto; fem trenger en
+  egen, gratis nøkkel, og de to danske en gratis konto
   ([ovenfor](#slått-på-med-din-egen-gratis-nøkkel-eller-konto)).
 * Home Assistant installerer selv Python-pakkene den trenger (`saw-livetrack`,
   `gtfs-realtime-bindings` og `tzdata`) første gang integrasjonen lastes.
@@ -203,11 +207,17 @@ på nytt.
    TrainLink Intercity og V/Line commuter. Lim inn nøkkelen din
    ([slik får du en](#gratis-nøkler-som-slår-på-mer-trinn-for-trinn)) og velg
    **Send inn**. De andre banene hopper over dette trinnet.
+6. **Din Dataudveksleren-konto**: bare for DSB S-tog og Lokaltog. Fyll ut de
+   fire feltene
+   ([slik får du dem](#dataudveksleren-danmark-dsb-s-tog-og-lokaltog)) og velg
+   **Send inn**.
 
 Det er alt. Togene vises innen et minutt. Der en banes neste stasjoner kommer
 fra rutetabellen, fylles de inn i løpet av de første minuttene, når
-rutetabellen er lastet ned. For å følge én bane til legger du til
-integrasjonen på nytt. Samme bane to ganger blir avvist.
+rutetabellen er lastet ned. De danske togene vises når rutetabellen deres er på
+plass, noen minutter etter at du har lagt til den første danske banen. For å
+følge én bane til legger du til integrasjonen på nytt. Samme bane to ganger
+blir avvist.
 
 ### Endre hva den viser: alternativene
 
@@ -231,6 +241,9 @@ nøkkelen når oppsettdialogen ber om den
 etterspørres: ikke noe passord og ingen hemmelighet. Nøkkelen lagres i Home
 Assistant sammen med integrasjonen og skrives aldri til loggen. Hvis banen
 fortsetter å avvise den, ber Home Assistant deg om en ny.
+
+De to danske banene ber om en konto i stedet for en nøkkel:
+[Dataudveksleren, nedenfor](#dataudveksleren-danmark-dsb-s-tog-og-lokaltog).
 
 ### Metra (Chicago-området, USA)
 
@@ -293,6 +306,57 @@ fortsetter å avvise den, ber Home Assistant deg om en ny.
    der allerede. Lim den inn i **API-nøkkel** når du legger til V/Line
    commuter.
 
+### Dataudveksleren (Danmark: DSB S-tog og Lokaltog)
+
+Dataudveksleren er Danmarks nasjonale tilgangspunkt for trafikkdata og drives av
+danske Vejdirektoratet. Sanntidstidene til hver bane er ett eget **datasett**
+der. Du lager en **tjenestekonto** (service account), en innlogging for et
+program, og lar den abonnere på datasettet til hver bane du vil ha. Regn med
+opptil en uke hvis du ikke har en europeisk eID.
+
+1. **Skaff en profil.**
+   * Med dansk MitID Erhverv eller eID fra et annet europeisk land: åpne
+     <https://du-portal-ui.dataudveksler.app.vd.dk> og logg inn med den.
+   * Uten en slik: fyll ut skjemaet på
+     <https://www.vejdirektoratet.dk/side/profile-creation-foreign-users>.
+     Innloggingen kommer på e-post innen 5 virkedager. Logg så inn på adressen
+     ovenfor og velg **User Catalog**.
+2. **Første innlogging.** Skriv inn telefonnummeret ditt (landkoden først) og
+   navnet ditt, les vilkårene og godta de to obligatoriske. Det tredje, for den
+   som publiserer data, er valgfritt og trengs ikke her. Velg **Save**.
+3. **Lag en tjenestekonto**: åpne profilen din og så **Service accounts**.
+   ⚠ **Passordet vises bare én gang.** Lagre det med en gang: det kan ikke vises
+   igjen eller tilbakestilles. Mister du det, lager du en ny tjenestekonto og
+   abonnerer på nytt. Har du allerede en for Live Track Intercity Rail, bruk den
+   samme.
+4. **Abonner** med tjenestekontoen på datasettet til hver bane du vil ha. Søk på
+   nummeret:
+
+   | Bane | Datasett |
+   |---|---|
+   | DSB S-tog | 801 |
+   | Lokaltog | 799 |
+
+   Velg **Subscribe**, velg tjenestekontoen din, og skriv med noen få ord hva
+   den er til, for eksempel "personal use: train times in my own Home
+   Assistant".
+5. Åpne profilen din og så **My subscriptions**. Portalen viser tre verdier for
+   hver: tjenestekontoens ID (**service account ID**), tenant-ID (**tenant ID**)
+   og **AMQP URL**.
+6. Legg til banen i Home Assistant og fyll ut de fire feltene. I **Abonnement
+   (AMQP-URL)** limer du inn hele adressen, som begynner med `amqps://`. For den
+   andre danske banen er de tre første allerede fylt ut: lim bare inn dens egen
+   AMQP-URL.
+
+⚠ **Ett abonnement for hver Home Assistant.** En melding er borte når den er
+lest, så to Home Assistant på samme abonnement får bare hver sin del av
+sanntidstidene.
+
+De fire verdiene lagres i Home Assistant sammen med integrasjonen, sendes bare
+til Microsofts innloggingstjeneste, som Dataudveksleren bruker, og til
+Dataudveksleren selv, og skrives aldri til loggen eller til en nedlastet
+diagnosefil.
+
 ---
 
 ## Sett kartet på et dashbord
@@ -318,6 +382,7 @@ entity_filter:
         display: attribute
         attribute: marker_label
         position_transition: auto
+        arrow_attribute: icon_rotation_deg
   exclude:
     - state: unavailable
 ```
@@ -327,9 +392,9 @@ Andre Live Track-moduler legges i `entity_filter` på samme måte: én regel
 
 **På kartet:**
 
-* Hvert tog er en skive i linjens eller banens farger, med tognummer eller
-  linje. På de fleste baner bytter fargene plass med retningen: fylt ut fra
-  den største byen, hvit mot den.
+* Hvert tog er en skive (for Lokaltog en lengre, avrundet markør) i linjens
+  eller banens farger, med tognummer eller linje. På de fleste baner bytter
+  fargene plass med retningen: fylt ut fra den største byen, hvit mot den.
 * En pil viser retningen toget kjører. Et tog som står stille, beholder sin
   siste retning.
 * **Pek** på et tog for å se bane, nummer eller linje, og hvor det kjører.
@@ -495,6 +560,29 @@ i høyst 10 minutter og forlater så kartet, og et forsinket tog kan forsvinne
 før siste stasjon. Forsinket fra 6 minutter (V/Lines regel for lokaltog),
 svært forsinket fra 12.
 
+### DSB S-tog og Lokaltog (Danmark)
+
+⚠ **Danmark publiserer ingen togposisjoner.** Det publiserer rutetabellen, linjen
+til hvert tog og sanntidstider. Derfor plasseres hvert tog langs sin egen linje
+etter rutetabellen, rettet med sanntidstidene sine, og merkes som et anslag.
+Sanntidstidene krever din egen
+[konto hos Dataudveksleren](#dataudveksleren-danmark-dsb-s-tog-og-lokaltog).
+
+* **DSB S-tog**: linjene A, B, Bx, C, E, F og H, hver i sin egen farge, med
+  linjen som etikett. Linjene A, B, Bx, C, E og H går alle gjennom København H:
+  et tog er hvitt mot stasjonen og fylt ut når det har forlatt den. Linje F
+  stopper aldri der og er alltid fylt ut.
+* **Lokaltog**: etiketten er linjen (910, 930R), i rutetabellens farger, blått
+  for R-nettets linjer og gult for de andre, likt i begge retninger.
+
+Infoboksen gir linjen, tognummeret og endestasjonene ("S-tog A 614557 ·
+Hillerød–Hundige"). Et tog vises fra 5 minutter før avgang. Hvis sanntidstidene
+stopper, fortsetter togene etter rutetabellen og den siste kjente forsinkelsen.
+Etter en omstart fortsetter integrasjonen fra sanntidstidene den hadde lagret.
+Forsinket fra 3 minutter. De andre togene til DSB, og de andre banene i Danmark,
+er i
+[Live Track Intercity Rail](https://github.com/StrausbergAutomationWorks/LiveTrackIntercityRail).
+
 ### VRs og HSLs lokaltog (Finland)
 
 Fra Fintraffics Digitraffic. Et tog er en avgang: tognummeret og dagen det
@@ -654,6 +742,7 @@ der tabellen sier det. Der flere Live Track-moduler leser samme strøm, leser
 | Adelaide Metro (Australia) | 298 KB | 20 MB, når Adelaide Metro publiserer en ny versjon |
 | Perths tog (Australia) | ingen: Perth publiserer ingen sanntidsstrøm | 28 MB, når den endres, sjekket daglig |
 | V/Line commuter (Australia) | 14 KB | 59 MB, når den endres, sjekket daglig |
+| DSB S-tog, Lokaltog (Danmark), målt 21. desember 2026 | ingenting ved en oppdatering: sanntidstidene kommer når de endres, omtrent 1 KB i sekundet for hver bane i ettermiddagsrushet | 52 MB, én fil for hele Danmark, når den endres, sjekket daglig; den nedlastede filen slettes, og 15 MB med togene beholdes |
 | VRs og HSLs lokaltog (Finland) | 1,1 KB komprimert for posisjonene, pluss endringene i dagens tog én gang i minuttet | ingen fil: dagens tog kommer med sanntidsdataene |
 | Irish Rail (Irland) | 0,2 KB, høyst én gang per 55 sekunder | 6,6 MB, når den endres, sjekket daglig; stasjonslisten, 18 KB, én gang i uken |
 | NS Sprinter (Nederland) | 1,2 KB; forsinkelser fra OVapi, 1,6 MB, hvert 5. minutt og bare når de endres | rutetabellen til OVapi, 274 MB, høyst én gang i uken og bare når den endres; sporkartet til NS, 1,3 MB, hver dag |
@@ -731,15 +820,15 @@ så svarer vi med de neste trinnene.
 
 ## Språk
 
-Denne README-filen: [English](README.md), [Suomi](README.fi.md),
-[Svenska](README.sv.md), **Norsk bokmål**, [Español](README.es.md),
-[Nederlands](README.nl.md), [Gaeilge](README.ga.md). Hver oversatte
-README-fil er fullstendig. Ingen er ennå lest av noen med språket som
-morsmål. Er norsk morsmålet ditt, si gjerne fra om denne README-filen leses
-godt: se [Hjelp den å vokse](#hjelp-den-å-vokse).
+Denne README-filen: [English](README.md), [Dansk](README.da.md),
+[Suomi](README.fi.md), [Svenska](README.sv.md), **Norsk bokmål**,
+[Español](README.es.md), [Nederlands](README.nl.md), [Gaeilge](README.ga.md).
+Hver oversatte README-fil er fullstendig. Ingen er ennå lest av noen med
+språket som morsmål. Er norsk morsmålet ditt, si gjerne fra om denne
+README-filen leses godt: se [Hjelp den å vokse](#hjelp-den-å-vokse).
 
 Oppsettdialogen og alternativene vises på språket i Home Assistant når det er
-ett av disse: English, Suomi, Svenska, Norsk bokmål, Español, Nederlands,
+ett av disse: English, Dansk, Suomi, Svenska, Norsk bokmål, Español, Nederlands,
 Gaeilge. Alle andre språk viser engelsk.
 
 Funnet en feil i en oversettelse, eller trenger du et annet språk? Si fra på
@@ -774,6 +863,12 @@ gjelder deg, som den som mottar dataene.
 * **NS** (Nederland): kjøretøydata, med din egen nøkkel, fra
   [NS API-portal](https://apiportal.ns.nl/). Rutetabell og forsinkelser fra
   [OVapi](https://gtfs.ovapi.nl), CC0.
+* **Rejseplanen** (Danmark): rutetabell, linjer og sanntidstider. Data:
+  Rejseplanen ([rejseplanen.dk](https://www.rejseplanen.dk/)),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), endret her: skåret
+  ned til togene, og posisjoner anslått ut fra tidene. Sanntidstidene kommer via
+  [Dataudveksleren](https://du-portal-ui.dataudveksler.app.vd.dk), fra danske
+  Vejdirektoratet, med din egen konto.
 * **Transport for NSW** (Australia): data under CC BY 4.0
   ([datalisens](https://opendata.transport.nsw.gov.au/datalicence)).
 * **Transport Victoria** (Australia): data under CC BY 4.0
@@ -809,11 +904,11 @@ bygges på nytt med skriptene i `tools/` (`build_rail.py`, `build_tracks.py`,
 
 Home Assistant tog · tog i sanntid · togkart · lokaltog · Vy · Flytoget ·
 Go-Ahead Norge · Jærbanen · Entur · tog på kartet · pendeltåg · SL ·
-lähijunat · HSL · VR · NS · Sprinter · Renfe Cercanías · Rodalies · Irish
-Rail · Metra · South Shore Line · Queensland Rail · Translink · NSW
-TrainLink · V/Line · Adelaide Metro · Perths tog · GTFS-Realtime ·
-geo_location · kartkort · Lovelace · HACS · Marketplace · Live Track ·
-LiveTrack · StrausbergAutomationWorks
+lähijunat · HSL · VR · S-tog · Lokaltog · DSB · NS · Sprinter · Renfe
+Cercanías · Rodalies · Irish Rail · Metra · South Shore Line · Queensland Rail
+· Translink · NSW TrainLink · V/Line · Adelaide Metro · Perths tog ·
+GTFS-Realtime · geo_location · kartkort · Lovelace · HACS · Marketplace · Live
+Track · LiveTrack · StrausbergAutomationWorks
 
 ---
 

@@ -12,6 +12,7 @@ its TYPE. Never log `err`, `str(err)` or `resp.url` here.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
 from datetime import timedelta
@@ -27,9 +28,14 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import (
+    ACCOUNT_REFUSED_S,
     CONF_API_KEY,
+    CONF_CLIENT_ID,
+    CONF_CLIENT_SECRET,
     CONF_SCAN_INTERVAL,
     CONF_SHOW_PARKED,
+    CONF_SUBSCRIPTION,
+    CONF_TENANT,
     DEFAULT_SCAN_INTERVAL,
     DEFAULT_SHOW_PARKED,
     MAX_TRANSIENT_FAILURES,
@@ -62,6 +68,11 @@ from .operators.base import SOURCE_TRANSPERTH
 from .shared_transperth import get_shared_transperth_client, release_shared_transperth_client
 from . import perth_runs
 from saw_livetrack.transperth import TransperthError
+from .operators.base import SOURCE_REJSEPLAN
+from .shared_rejseplan import get_shared_rejseplan_client, release_shared_rejseplan_client
+from . import danish_runs
+from saw_livetrack.dataudveksleren import FeedReader, parse_subscription
+from saw_livetrack.rejseplan import LiveFeed
 from .shared_entur import get_shared_entur_client, release_shared_entur_client
 from .shared_trafikverket import get_shared_trafikverket_client, release_shared_trafikverket_client
 from .shared_tfnsw import get_shared_tfnsw_client, release_shared_tfnsw_client
@@ -167,6 +178,22 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if op.source == SOURCE_TRANSPERTH:
             self._perth = get_shared_transperth_client(hass, op.transperth_consumer)
             self._perth_runs = perth_runs.PerthRuns()
+        # Denmark (SSOT 28): no positions. The ONE shared client per Home Assistant keeps the timetable's trains on disk;
+        # the live times are this entry's own subscription, read by a background task (_watch_live_feed) that never fails
+        # a poll: without it the trains run on the timetable.
+        self._rp_client = None
+        self._dk_runs: danish_runs.DanishRuns | None = None
+        self._dk_timetable: danish_runs.Timetable | None = None
+        self._dk_live: LiveFeed | None = None
+        self._dk_reader: FeedReader | None = None
+        self._dk_task: asyncio.Task | None = None
+        self._dk_stopped = False
+        self._dk_reauth = False
+        if op.source == SOURCE_REJSEPLAN:
+            self._rp_client = get_shared_rejseplan_client(hass)
+            self._dk_timetable = danish_runs.Timetable(self._rp_client, op.rejseplan_feed)
+            self._make_live_feed(op.dataset, dict(entry.data))
+            self._dk_runs = danish_runs.DanishRuns(self._dk_live)
         # Transport for NSW (SSOT 16): the ONE shared client per Home Assistant, this operator's consumer registered with
         # the key stored in this entry; its copy of the timetable on disk is the one distilled here.
         self._tfnsw = None
@@ -276,6 +303,10 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._perth is not None:
             self._perth = None
             release_shared_transperth_client(self.hass, self.operator.transperth_consumer)
+        self._stop_live_feed()
+        if self._rp_client is not None:
+            client, self._rp_client = self._rp_client, None
+            release_shared_rejseplan_client(self.hass, client)
         if self._ns is not None:
             self._ns = None
             release_shared_ns_client(self.hass, self.operator.ns_consumer)
@@ -493,6 +524,74 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return {**self._perth.stats(), "drawn": len(runs.rows), "unplaced": runs.unplaced,
                 "skipped": dict(runs.skipped)}
 
+    def _make_live_feed(self, dataset: str, data: dict[str, Any]) -> None:
+        """The reader of this entry's subscription; started at the first poll. Values that are not ids (an entry edited by
+        hand) leave the trains on the timetable. Nothing logged here carries a value."""
+        live = LiveFeed(dataset, self.hass.config.path(".storage"))
+        try:
+            _, subscription = parse_subscription(data.get(CONF_SUBSCRIPTION))
+            self._dk_reader = FeedReader(self._session, data.get(CONF_TENANT), data.get(CONF_CLIENT_ID),
+                                         data.get(CONF_CLIENT_SECRET), dataset, subscription, on_message=live.inbox.append)
+        except ValueError as err:
+            _LOGGER.warning("%s: the Dataudveksleren account was not read (%s); the trains run on the timetable",
+                            self.operator.name, err)
+        self._dk_live = live
+
+    def _watch_live_feed(self) -> None:
+        """Start the reader once (again if it ever ended), and ask for new values, once, when the service has refused these
+        for ACCOUNT_REFUSED_S. On the event loop."""
+        if self._dk_reader is None or self._dk_stopped:
+            return
+        if self._dk_task is None or self._dk_task.done():
+            self._dk_task = self.config_entry.async_create_background_task(
+                self.hass, self._dk_reader.run(), f"{self.operator.id} live times")
+        if self._dk_reader.refused_for(time.time()) < ACCOUNT_REFUSED_S:
+            self._dk_reauth = False
+        elif not self._dk_reauth:
+            self._dk_reauth = True
+            self.config_entry.async_start_reauth(self.hass)
+
+    def _stop_live_feed(self) -> None:
+        """Stop reading for good. A message is gone from the subscription once read, so nothing may be read after the live
+        times are written down."""
+        self._dk_stopped = True
+        task, self._dk_task = self._dk_task, None
+        if task is not None:
+            task.cancel()
+
+    async def async_save_live(self) -> None:
+        """Unload and shutdown: stop the reader, then keep what it received for the next start (LiveFeed)."""
+        self._stop_live_feed()
+        if self._dk_live is not None:
+            await self.hass.async_add_executor_job(self._dk_live.save, time.time())
+
+    async def _fetch_rejseplan(self):
+        """(rows, the timetable they were drawn from). Nothing is asked for: the timetable is on disk and the live times
+        were pushed. Before the timetable's first download is cut there are no rows, and no failure."""
+        self._watch_live_feed()
+        return await self.hass.async_add_executor_job(
+            danish_runs.read, self._dk_timetable, self._dk_runs, time.time)
+
+    @property
+    def rejseplan_stats(self) -> dict[str, Any] | None:
+        """The timetable, this entry's runs and its live feed, for diagnostics; None for other sources. No secret and no
+        id in it."""
+        runs, client = self._dk_runs, self._rp_client
+        if runs is None:
+            return None
+        return {"timetable": self._dk_timetable.info, "downloads": client.downloads if client else None,
+                "timetable_error": client.last_error if client else None, "drawn": len(runs.rows),
+                "with_live_times": sum(1 for r in runs.rows.values() if r["live"]), "unplaced": runs.unplaced,
+                "waiting": runs.waiting, "skipped": dict(runs.skipped)}
+
+    @property
+    def live_feed_status(self) -> dict[str, Any] | None:
+        """How the live feed is doing (messages, journeys, errors), for diagnostics. No secret and no id in it."""
+        if self._dk_reader is None or self._dk_live is None:
+            return None
+        return {**self._dk_reader.status(), "unread": self._dk_live.bad, "waiting": len(self._dk_live.inbox),
+                "journeys": len(self._dk_live.times.journeys)}
+
     def _read_trafikverket(self) -> tuple[list, dict[str, Any]]:
         """(the runs kept, the geometry) for this operator's claim. Blocking: the executor. Raises the client's
         errors."""
@@ -602,6 +701,8 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._static2 is not None:
             # Both cuts, for diagnostics (NSW: nswtrains' and Sydney Trains').
             return {"first": info, "second": self._static2.info}
+        if self._dk_timetable is not None:
+            return self._dk_timetable.info
         return info
 
     @property
@@ -724,6 +825,10 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     if self._perth_version is not None:
                         self._static.request_refresh()
                     self._perth_version = version
+        elif op.source == SOURCE_REJSEPLAN:
+            # Denmark: the runs stand in for a feed (danish_runs.py), and the timetable they were drawn from for the
+            # zip-made one every other railroad reads.
+            feed, trv_static = await self._fetch_rejseplan()
         else:
             try:
                 feed = await fetch_feed(self._session, op.positions_url, self._params)
@@ -819,7 +924,7 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._rail_check is not None:
             self._rail_check.set_shapes(static)
         if (op.source not in (SOURCE_DIGITRAFFIC, SOURCE_TRAFIKVERKET, SOURCE_IRISH_RAIL, SOURCE_NS,
-                              SOURCE_TRANSPORT_VIC, SOURCE_TRANSPERTH)
+                              SOURCE_REJSEPLAN, SOURCE_TRANSPORT_VIC, SOURCE_TRANSPERTH)
                 and feed.header.HasField("timestamp")):
             self.feed_timestamp = int(feed.header.timestamp)
         # A fix older than the operator's limit is refused before Fleet sees it
@@ -877,5 +982,8 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._perth_runs is not None:
             # Perth: every train a no-fix estimate along its trip's shape, last of all (D3d, perth_runs.py).
             result["estimated"] = self._perth_runs.publish(result)
+        if self._dk_runs is not None:
+            # Denmark: every train a no-fix estimate along its trip's shape, last of all (D3d, danish_runs.py).
+            result["estimated"] = self._dk_runs.publish(result)
         self._last_good = result
         return result

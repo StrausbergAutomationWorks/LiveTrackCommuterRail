@@ -22,17 +22,46 @@
           "api_key": "API-nøkkel"
         }
       },
+      "account": {
+        "title": "{operator}: din Dataudveksleren-konto",
+        "description": "Sanntidene for {operator} kommer gjennom din egen gratis konto hos Danmarks nasjonale tilgangspunkt, {url}. Opprett en tjenestekonto der, la den abonnere på datasett {dataset}, og kopier de fire verdiene hit. README-filen viser deg hvordan. Verdiene lagres i Home Assistant med denne integrasjonen og skrives aldri til loggen.",
+        "data": {
+          "tenant_id": "Tenant-ID",
+          "service_account_id": "Tjenestekontoens ID",
+          "service_account_password": "Tjenestekontoens passord",
+          "subscription": "Abonnement (AMQP-URL)"
+        },
+        "data_description": {
+          "subscription": "Lim inn hele adressen portalen viser for dette datasettet. Hver Home Assistant trenger sitt eget abonnement: to som leser samme abonnement, får bare en del av meldingene hver."
+        }
+      },
       "reauth_confirm": {
         "title": "{operator}: ny API-nøkkel",
         "description": "{operator} avviste den lagrede nøkkelen. Skriv inn en ny; nøkler utstedes på {key_url}.",
         "data": {
           "api_key": "API-nøkkel"
         }
+      },
+      "reauth_account": {
+        "title": "{operator}: nye Dataudveksleren-verdier",
+        "description": "Dataudveksleren har avvist denne kontoen i ti minutter. Imens går togene etter rutetabellen. Kontroller tjenestekontoen og abonnementet på datasett {dataset} på {url}, og skriv inn verdiene på nytt.",
+        "data": {
+          "tenant_id": "Tenant-ID",
+          "service_account_id": "Tjenestekontoens ID",
+          "service_account_password": "Tjenestekontoens passord",
+          "subscription": "Abonnement (AMQP-URL)"
+        },
+        "data_description": {
+          "subscription": "Lim inn hele adressen portalen viser for dette datasettet. Hver Home Assistant trenger sitt eget abonnement: to som leser samme abonnement, får bare en del av meldingene hver."
+        }
       }
     },
     "error": {
       "invalid_auth": "Banen avviste denne nøkkelen.",
-      "cannot_connect": "Banens datakilde kunne ikke nås eller leses. Prøv igjen om et minutt."
+      "cannot_connect": "Banens datakilde kunne ikke nås eller leses. Prøv igjen om et minutt.",
+      "invalid_account": "Innloggingen ble avvist. Kontroller tenant-ID-en, tjenestekontoens ID og passordet.",
+      "invalid_subscription": "Innloggingen virket, men abonnementet ga ikke tilgang til datasettet som er nevnt over. Kontroller AMQP-URL-en.",
+      "account_unreachable": "Dataudveksleren svarte ikke. Prøv igjen om et minutt."
     },
     "abort": {
       "already_configured": "Denne banen er allerede satt opp.",
@@ -77,6 +106,7 @@
         "au-sa": "Australia — Sør-Australia",
         "au-vic": "Australia — Victoria",
         "au-wa": "Australia — Vest-Australia",
+        "dk": "Danmark",
         "fi": "Finland",
         "ie": "Irland",
         "es-an": "Spania — Andalucía",

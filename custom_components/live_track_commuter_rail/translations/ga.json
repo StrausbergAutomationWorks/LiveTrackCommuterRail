@@ -22,17 +22,46 @@
           "api_key": "Eochair API"
         }
       },
+      "account": {
+        "title": "{operator}: do chuntas Dataudveksleren",
+        "description": "Tagann amanna beo {operator} trí do chuntas saor in aisce féin ag pointe rochtana náisiúnta na Danmhairge, {url}. Cruthaigh cuntas seirbhíse ansin, cláraigh é le tacar sonraí {dataset}, agus cóipeáil na ceithre luach anseo. Treoraíonn an README thú céim ar chéim. Stóráiltear na luachanna in Home Assistant leis an gcomhtháthú seo, agus ní scríobhtar sa loga riamh iad.",
+        "data": {
+          "tenant_id": "Aitheantas an tionónta (Tenant ID)",
+          "service_account_id": "Aitheantas an chuntais seirbhíse",
+          "service_account_password": "Pasfhocal an chuntais seirbhíse",
+          "subscription": "Síntiús (URL AMQP)"
+        },
+        "data_description": {
+          "subscription": "Greamaigh an seoladh iomlán a thaispeánann an tairseach don tacar sonraí seo. Teastaíonn a shíntiús féin ó gach Home Assistant: má léann beirt an síntiús céanna, ní fhaigheann ceachtar acu ach cuid de na teachtaireachtaí."
+        }
+      },
       "reauth_confirm": {
         "title": "{operator}: eochair API nua",
         "description": "Dhiúltaigh {operator} don eochair stóráilte. Cuir isteach ceann nua; eisítear eochracha ag {key_url}.",
         "data": {
           "api_key": "Eochair API"
         }
+      },
+      "reauth_account": {
+        "title": "{operator}: luachanna nua Dataudveksleren",
+        "description": "Tá Dataudveksleren ag diúltú don chuntas seo le deich nóiméad. Idir an dá linn, leanann na traenacha an clár ama. Seiceáil an cuntas seirbhíse agus a shíntiús le tacar sonraí {dataset} ag {url}, agus cuir isteach na luachanna arís.",
+        "data": {
+          "tenant_id": "Aitheantas an tionónta (Tenant ID)",
+          "service_account_id": "Aitheantas an chuntais seirbhíse",
+          "service_account_password": "Pasfhocal an chuntais seirbhíse",
+          "subscription": "Síntiús (URL AMQP)"
+        },
+        "data_description": {
+          "subscription": "Greamaigh an seoladh iomlán a thaispeánann an tairseach don tacar sonraí seo. Teastaíonn a shíntiús féin ó gach Home Assistant: má léann beirt an síntiús céanna, ní fhaigheann ceachtar acu ach cuid de na teachtaireachtaí."
+        }
       }
     },
     "error": {
       "invalid_auth": "Dhiúltaigh an t-iarnród don eochair seo.",
-      "cannot_connect": "Níorbh fhéidir foinse sonraí an iarnróid a bhaint amach ná a léamh. Bain triail eile as i gceann nóiméid."
+      "cannot_connect": "Níorbh fhéidir foinse sonraí an iarnróid a bhaint amach ná a léamh. Bain triail eile as i gceann nóiméid.",
+      "invalid_account": "Diúltaíodh don síniú isteach. Seiceáil aitheantas an tionónta, aitheantas an chuntais seirbhíse agus a phasfhocal.",
+      "invalid_subscription": "D'éirigh leis an síniú isteach, ach níor oscail an síntiús seo an tacar sonraí atá luaite thuas. Seiceáil an URL AMQP.",
+      "account_unreachable": "Níor fhreagair Dataudveksleren. Bain triail eile as i gceann nóiméid."
     },
     "abort": {
       "already_configured": "Tá an t-iarnród seo socraithe cheana.",
@@ -77,6 +106,7 @@
         "au-sa": "An Astráil — An Astráil Theas",
         "au-vic": "An Astráil — Victoria",
         "au-wa": "An Astráil — Iarthar na hAstráile",
+        "dk": "An Danmhairg",
         "fi": "An Fhionlainn",
         "ie": "Éire",
         "es-an": "An Spáinn — Andalucía",

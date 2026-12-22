@@ -10,11 +10,15 @@ store for a UI-configured integration's credentials. Never logged (the
 coordinator logs exception TYPES only, because aiohttp puts the URL and its
 query in the message), redacted in diagnostics, and replaced through the
 re-authentication flow when the operator refuses it.
+
+! AN ACCOUNT IN PLACE OF A KEY (Denmark, SSOT 28): four values from the user's own Dataudveksleren account, kept and
+redacted the same way. Checked with the service before the entry is made. For the second Danish railroad the account's
+three are offered from this integration's own first one; Live Track Intercity Rail's entries are never read.
 """
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Mapping
 
 import aiohttp
 import voluptuous as vol
@@ -42,11 +46,16 @@ from homeassistant.helpers.selector import (
 )
 
 from .const import (
+    ACCOUNT_KEYS,
     CONF_API_KEY,
+    CONF_CLIENT_SECRET,
     CONF_OPERATOR,
     CONF_REGION,
     CONF_SCAN_INTERVAL,
     CONF_SHOW_PARKED,
+    CONF_SUBSCRIPTION,
+    CONF_CLIENT_ID,
+    CONF_TENANT,
     DEFAULT_SCAN_INTERVAL,
     DEFAULT_SHOW_PARKED,
     DOMAIN,
@@ -62,6 +71,7 @@ from .operators.base import (SOURCE_DIGITRAFFIC, SOURCE_ENTUR, SOURCE_IRISH_RAIL
 from .operators.nsw_trainlink import check_key as tfnsw_check_key
 from .operators.vline import check_key as vic_check_key
 from .shared_irish_rail import get_shared_irish_rail_client, release_shared_irish_rail_client
+from saw_livetrack import dataudveksleren
 from saw_livetrack.entur import CLIENT_NAME as ENTUR_CLIENT_NAME
 from saw_livetrack.irish_rail import KeyedError as IrishRailError
 from saw_livetrack.trafikverket import check_key as trafikverket_check_key
@@ -132,6 +142,27 @@ async def _check_transperth(hass, op: Operator) -> str | None:
         return "cannot_connect"
 
 
+def _account_schema() -> vol.Schema:
+    """The four values the Dataudveksleren portal shows."""
+    return vol.Schema({vol.Required(k): (_KEY_SELECTOR if k == CONF_CLIENT_SECRET else TextSelector())
+                       for k in ACCOUNT_KEYS})
+
+
+def _clean_account(user_input: Mapping[str, Any]) -> dict[str, str]:
+    """The four values, trimmed. The subscription is kept as pasted, the portal's whole AMQP address or the id alone:
+    saw_livetrack.dataudveksleren.parse_subscription reads either, and an address of another dataset is refused."""
+    return {k: str(user_input.get(k) or "").strip() for k in ACCOUNT_KEYS}
+
+
+async def _check_account(hass, op: Operator, values: Mapping[str, str]) -> str | None:
+    """None when the values open this railroad's feed, else the form's error. Uses up one message, which the next
+    replaces."""
+    error = await dataudveksleren.check(async_get_clientsession(hass), values[CONF_TENANT], values[CONF_CLIENT_ID],
+                                        values[CONF_CLIENT_SECRET], op.dataset, values[CONF_SUBSCRIPTION])
+    # The key form's words ("refused this key") do not fit four values.
+    return {"invalid_auth": "invalid_account", "cannot_connect": "account_unreachable"}.get(error, error)
+
+
 async def _check_key(hass, op: Operator, key: str) -> str | None:
     """None when the operator accepts the key, else an error code."""
     if op.source == SOURCE_IRISH_RAIL:
@@ -198,6 +229,8 @@ class CommuterRailConfigFlow(ConfigFlow, domain=DOMAIN):
             self._op = OPERATORS[user_input[CONF_OPERATOR]]
             await self.async_set_unique_id(self._op.id)
             self._abort_if_unique_id_configured()
+            if self._op.needs_account:
+                return await self.async_step_account()
             if self._op.needs_key:
                 return await self.async_step_credentials()
             if await _check_key(self.hass, self._op, "") == "cannot_connect":
@@ -229,8 +262,50 @@ class CommuterRailConfigFlow(ConfigFlow, domain=DOMAIN):
                                       "terms_url": op.terms_url or ""},
         )
 
+    def _account_in_use(self) -> dict[str, str]:
+        """The account this integration's other Danish railroad holds. Its subscription is its own, so never that."""
+        for entry in self._async_current_entries(include_ignore=False):
+            if all(entry.data.get(k) for k in ACCOUNT_KEYS):
+                return {k: entry.data[k] for k in ACCOUNT_KEYS if k != CONF_SUBSCRIPTION}
+        return {}
+
+    def _account_form(self, step: str, suggested: Mapping[str, str], errors: dict[str, str]) -> ConfigFlowResult:
+        op = self._op
+        assert op is not None
+        return self.async_show_form(
+            step_id=step, data_schema=self.add_suggested_values_to_schema(_account_schema(), suggested), errors=errors,
+            description_placeholders={"operator": op.name, "url": op.key_url or "", "dataset": op.dataset or ""})
+
+    async def async_step_account(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Denmark: the user's own service account and this railroad's subscription."""
+        op = self._op
+        assert op is not None
+        if user_input is None:
+            return self._account_form("account", self._account_in_use(), {})
+        values = _clean_account(user_input)
+        error = await _check_account(self.hass, op, values)
+        if error is None:
+            return self.async_create_entry(title=op.name, data={CONF_OPERATOR: op.id, **values})
+        return self._account_form("account", values, {"base": error})
+
+    async def async_step_reauth_account(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        op = self._op
+        assert op is not None
+        entry = self._get_reauth_entry()
+        if user_input is None:
+            # Everything but the password, which a new service account changes.
+            return self._account_form("reauth_account", {k: entry.data.get(k, "") for k in ACCOUNT_KEYS
+                                                         if k != CONF_CLIENT_SECRET}, {})
+        values = _clean_account(user_input)
+        error = await _check_account(self.hass, op, values)
+        if error is None:
+            return self.async_update_reload_and_abort(entry, data_updates=values)
+        return self._account_form("reauth_account", values, {"base": error})
+
     async def async_step_reauth(self, entry_data: dict[str, Any]) -> ConfigFlowResult:
         self._op = OPERATORS[entry_data[CONF_OPERATOR]]
+        if self._op.needs_account:
+            return await self.async_step_reauth_account()
         return await self.async_step_reauth_confirm()
 
     async def async_step_reauth_confirm(self, user_input: dict[str, Any] | None = None
