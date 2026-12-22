@@ -19,7 +19,7 @@ leith, óna shonraí oscailte féin.
 > iarnród agus tíortha leis. An bhfuil d'iarnród féin in easnamh?
 > [Mol é](#cuidigh-leis-fás), nó cuir leis tú féin é: cabhróimid leat.
 
-**Stádas: 0.1.10, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
+**Stádas: 0.1.11, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
 é](#suiteáil-é-céim-ar-chéim)).
 
 Saothar bunaidh le StrausbergAutomationWorks. Níl baint aige le Metra,
@@ -405,10 +405,9 @@ Téann modúil eile Live Track in `entity_filter` ar an mbealach céanna: riail
 
 **Ar an léarscáil:**
 
-* Is diosca gach traein (marcóir níos faide, cruinn ag na cinn, do Lokaltog) i
-  ndathanna a líne nó a hiarnróid, lena huimhir traenach nó a líne. Ar
-  fhormhór na n-iarnród athraíonn na dathanna leis an treo: líonta ag fágáil
-  na príomhchathrach, bán ag dul ina treo.
+* Is diosca gach traein i ndathanna a líne nó a hiarnróid, lena huimhir
+  traenach nó a líne. Ar fhormhór na n-iarnród athraíonn na dathanna leis an
+  treo: líonta ag fágáil na príomhchathrach, bán ag dul ina treo.
 * Taispeánann saighead an treo ina bhfuil an traein ag dul. Coinníonn traein
   atá ina stad a treo deireanach.
 * **Dírigh** ar thraein chun a hiarnród, a huimhir nó a líne a fheiceáil, agus
@@ -600,8 +599,9 @@ féin do na hamanna beo.
   agus an líne mar lipéad. Téann línte A, B, Bx, C, E agus H ar fad trí
   København H: bíonn traein bán ag dul ina treo agus líonta nuair atá sí fágtha
   aici. Ní stopann líne F ann riamh agus bíonn sí líonta i gcónaí.
-* **Lokaltog**: is í an líne an lipéad (910, 930R), i ndathanna an chláir ama,
-  gorm do línte R-net agus buí do na cinn eile, mar an gcéanna sa dá threo.
+* **Lokaltog**: is í uimhir na líne an lipéad (910, agus 930 do 930R), i
+  ndathanna an chláir ama, gorm do línte R-net agus buí do na cinn eile, mar
+  an gcéanna sa dá threo.
 
 Tugann an bosca eolais an líne, uimhir na traenach agus na cinn scríbe
 ("S-tog A 614557 · Hillerød–Hundige"). Taispeántar traein ó 5 nóiméad sula

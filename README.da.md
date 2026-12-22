@@ -18,7 +18,7 @@ Hver bane tilføjes for sig, ud fra dens egne åbne data.
 > Mangler din? [Foreslå den](#hjælp-den-med-at-vokse), eller tilføj den selv:
 > vi hjælper dig med det.
 
-**Status: 0.1.10, udgivet.** I Markedspladsens katalog ([installér den
+**Status: 0.1.11, udgivet.** I Markedspladsens katalog ([installér den
 nedenfor](#installation-trin-for-trin)).
 
 Originalt værk af StrausbergAutomationWorks. Ikke tilknyttet eller godkendt af
@@ -384,10 +384,9 @@ Andre Live Track-moduler kommer i `entity_filter` på samme måde: én regel
 
 **På kortet:**
 
-* Hvert tog er en skive (for Lokaltog en længere, afrundet markør) i sin linjes
-  eller banes farver, med sit tognummer eller sin linje som etiket. På de fleste
-  baner bytter farverne om med retningen: udfyldt ud fra den største by, hvid
-  ind mod den.
+* Hvert tog er en skive i sin linjes eller banes farver, med sit tognummer
+  eller sin linje som etiket. På de fleste baner bytter farverne om med
+  retningen: udfyldt ud fra den største by, hvid ind mod den.
 * En pil viser den retning, toget kører. Et tog, der holder stille, beholder sin
   seneste retning.
 * **Peg på** et tog for at se dets bane, nummer eller linje, og hvor det kører.
@@ -563,8 +562,9 @@ Realtidstiderne kræver din egen
   linjen som etiket. Linjerne A, B, Bx, C, E og H kører alle gennem København H:
   et tog er hvidt ind mod stationen og udfyldt, når det har forladt den. Linje F
   standser aldrig dér og er altid udfyldt.
-* **Lokaltog**: etiketten er linjen (910, 930R), i køreplanens farver, blå for
-  R-nettets linjer og gul for de øvrige, ens i begge retninger.
+* **Lokaltog**: etiketten er linjens nummer (910, og 930 for 930R), i
+  køreplanens farver, blå for R-nettets linjer og gul for de øvrige, ens i
+  begge retninger.
 
 Boksen, når du peger, giver linjen, tognummeret og endestationerne ("S-tog A
 614557 · Hillerød–Hundige"). Et tog vises fra 5 minutter før afgang. Hvis

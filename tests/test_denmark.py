@@ -146,17 +146,20 @@ class OnTheMap(unittest.TestCase):
             self.assertEqual(looks, {filled} if line == "F" else {filled, white}, line)
 
     def test_lokaltog_has_one_look_and_the_line_as_label(self):
+        lines = {dk.label("lokaltog", x): x for x in dk.COLOURS["lokaltog"]}
+        self.assertEqual(len(lines), len(dk.COLOURS["lokaltog"]))      # no two lines share a number
+        self.assertEqual((lines["930"], lines["910"], dk.label("s_tog", "Bx")), ("930R", "910", "Bx"))
         d = Drive("lokaltog")
         labels = set()
         for m in range(0, 180, 5):
             for a in d.poll(at(16, 0, day=MONDAY) + m * 60).values():
                 labels.add(a["marker_label"])
-                self.assertEqual(a["marker_shape"], "pill")
-                c = dk.COLOURS["lokaltog"][a["marker_label"]]
+                self.assertNotIn("marker_shape", a)
+                c = dk.COLOURS["lokaltog"][lines[a["marker_label"]]]
                 text = "#000000" if c == "#FDAE00" else "#FFFFFF"
                 self.assertEqual((a["marker_color"], a["marker_ring_color"], a["marker_label_color"]), (c, "#FFFFFF", text))
-                self.assertTrue(a["line_name"].startswith("Lokaltog %s %s · " % (a["marker_label"], a["train"])))
-        self.assertEqual(labels, set(dk.COLOURS["lokaltog"]))
+                self.assertTrue(a["line_name"].startswith("Lokaltog %s %s · " % (lines[a["marker_label"]], a["train"])))
+        self.assertEqual(labels, set(lines))
 
     def test_what_a_train_carries(self):
         d = Drive("s_tog")

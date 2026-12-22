@@ -54,8 +54,6 @@ PASSTHROUGH = (
     # D4a-inner-ring: Irish Rail's Western and South Western band (SSOT 13).
     "marker_inner_ring_color",
     "marker_inner_ring_width",
-    # D4a-pill: Lokaltog (SSOT 28), whose line numbers do not fit a disc.
-    "marker_shape",
     "marker_symbol",
     "marker_symbol_outline_color",
     "late_threshold_min",

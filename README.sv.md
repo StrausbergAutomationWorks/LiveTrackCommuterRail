@@ -18,7 +18,7 @@ nästa station. Varje bana läggs till för sig, från bananas egna öppna data.
 > Saknas din? [Föreslå den](#hjälp-den-att-växa), eller lägg till den själv:
 > vi hjälper dig.
 
-**Status: 0.1.10, utgiven.** I Marknadsplatsens katalog ([installera den
+**Status: 0.1.11, utgiven.** I Marknadsplatsens katalog ([installera den
 nedan](#installera-den-steg-för-steg)).
 
 Originalarbete av StrausbergAutomationWorks. Inte knuten till, eller godkänd
@@ -392,9 +392,9 @@ Andra Live Track-moduler läggs i `entity_filter` på samma sätt: en regel
 
 **På kartan:**
 
-* Varje tåg är en skiva (för Lokaltog en längre, rundad markör) i linjens
-  eller banans färger, med tågnummer eller linje. På de flesta banor byter
-  färgerna plats med riktningen: fylld från den största staden, vit mot den.
+* Varje tåg är en skiva i linjens eller banans färger, med tågnummer eller
+  linje. På de flesta banor byter färgerna plats med riktningen: fylld från
+  den största staden, vit mot den.
 * En pil visar åt vilket håll tåget går. Ett stillastående tåg behåller sin
   senaste riktning.
 * **Peka** på ett tåg för att se bana, nummer eller linje, och var det går.
@@ -572,8 +572,9 @@ uppskattning. Realtidstiderna kräver ditt eget
   med linjen som etikett. Linjerna A, B, Bx, C, E och H går alla genom
   København H: ett tåg är vitt mot stationen och fyllt när det har lämnat den.
   Linje F stannar aldrig där och är alltid fylld.
-* **Lokaltog**: etiketten är linjen (910, 930R), i tidtabellens färger, blått
-  för R-nettets linjer och gult för de andra, samma i båda riktningarna.
+* **Lokaltog**: etiketten är linjens nummer (910, och 930 för 930R), i
+  tidtabellens färger, blått för R-nettets linjer och gult för de andra, samma
+  i båda riktningarna.
 
 Inforutan ger linjen, tågnumret och ändstationerna ("S-tog A 614557 ·
 Hillerød–Hundige"). Ett tåg visas från 5 minuter före avgång. Om realtidstiderna

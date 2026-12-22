@@ -19,7 +19,7 @@ open data.
 > landen toe. Ontbreekt de jouwe? [Stel hem voor](#help-het-groeien), of voeg
 > hem zelf toe: we helpen je daarbij.
 
-**Status: 0.1.10, uitgebracht.** In de catalogus van de Marktplaats ([installeer
+**Status: 0.1.11, uitgebracht.** In de catalogus van de Marktplaats ([installeer
 het hieronder](#installeren-stap-voor-stap)).
 
 Origineel werk van StrausbergAutomationWorks. Niet verbonden aan, of
@@ -397,10 +397,10 @@ regel `- domain: geo_location` voor elke bron.
 
 **Op de kaart:**
 
-* Elke trein is een schijf (bij Lokaltog een langere, afgeronde marker) in de
-  kleuren van zijn lijn of spoorweg, met zijn treinnummer of lijn. Bij de
-  meeste spoorwegen wisselen de kleuren met de richting: gevuld bij vertrek
-  uit de hoofdstad of grootste stad, wit ernaartoe.
+* Elke trein is een schijf in de kleuren van zijn lijn of spoorweg, met zijn
+  treinnummer of lijn. Bij de meeste spoorwegen wisselen de kleuren met de
+  richting: gevuld bij vertrek uit de hoofdstad of grootste stad, wit
+  ernaartoe.
 * Een pijl toont de richting waarin de trein rijdt. Een stilstaande trein
   houdt zijn laatste richting.
 * **Wijs** een trein **aan** om zijn spoorweg, nummer of lijn te zien, en
@@ -589,9 +589,9 @@ nodig.
   de lijn als label. De lijnen A, B, Bx, C, E en H rijden allemaal door
   København H: een trein is wit ernaartoe en gevuld zodra hij er vertrokken is.
   Lijn F stopt daar nooit en is altijd gevuld.
-* **Lokaltog**: het label is de lijn (910, 930R), in de kleuren van de
-  dienstregeling, blauw voor de R-net-lijnen en geel voor de andere, in beide
-  richtingen gelijk.
+* **Lokaltog**: het label is het nummer van de lijn (910, en 930 voor 930R),
+  in de kleuren van de dienstregeling, blauw voor de R-net-lijnen en geel voor
+  de andere, in beide richtingen gelijk.
 
 Het infovak geeft de lijn, het treinnummer en de eindpunten ("S-tog A 614557 ·
 Hillerød–Hundige"). Een trein staat er vanaf 5 minuten voor vertrek. Vallen de

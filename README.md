@@ -18,7 +18,7 @@ next stop. Each railroad is added on its own, from its own open data.
 > countries. Is yours missing? [Suggest it](#help-it-grow), or add it
 > yourself: we will help you do it.
 
-**Status: 0.1.10, released.** In the Marketplace's catalog ([install it
+**Status: 0.1.11, released.** In the Marketplace's catalog ([install it
 below](#install-it-step-by-step)).
 
 Original work by StrausbergAutomationWorks. Not affiliated with, or endorsed
@@ -378,10 +378,9 @@ Other Live Track modules go in `entity_filter` the same way: one more
 
 **On the map:**
 
-* Each train is a disc (for Lokaltog a longer, rounded marker) in its line's
-  or railroad's colours, labelled with its train number or line. On most
-  railroads the colours swap with the direction: filled leaving the main city,
-  white toward it.
+* Each train is a disc in its line's or railroad's colours, labelled with its
+  train number or line. On most railroads the colours swap with the direction:
+  filled leaving the main city, white toward it.
 * An arrow shows the direction the train runs. A train standing still keeps
   its last direction.
 * **Point at** a train to see its railroad, number or line, and where it runs.
@@ -556,8 +555,9 @@ times need your own
   line as the label. Lines A, B, Bx, C, E and H all run through København H: a
   train is white toward it and filled once it has left it. Line F never calls
   there and is always filled.
-* **Lokaltog**: the label is the line (910, 930R), in the timetable's colours,
-  blue for the R-net lines and yellow for the others, the same both ways.
+* **Lokaltog**: the label is the line's number (910, and 930 for 930R), in the
+  timetable's colours, blue for the R-net lines and yellow for the others, the
+  same both ways.
 
 The hover box gives the line, the train number and the ends ("S-tog A 614557 ·
 Hillerød–Hundige"). A train is shown from 5 minutes before it leaves. If the

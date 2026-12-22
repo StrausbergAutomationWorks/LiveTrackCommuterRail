@@ -19,7 +19,7 @@ sus propios datos abiertos.
 > ¿Falta la tuya? [Sugiérela](#ayúdanos-a-hacerlo-crecer), o añádela tú mismo:
 > te ayudaremos a hacerlo.
 
-**Estado: 0.1.10, publicado.** En el catálogo del Marketplace ([instálalo más
+**Estado: 0.1.11, publicado.** En el catálogo del Marketplace ([instálalo más
 abajo](#instalarlo-paso-a-paso)).
 
 Obra original de StrausbergAutomationWorks. Sin relación con Metra, el
@@ -395,10 +395,9 @@ regla `- domain: geo_location` más por cada fuente.
 
 **En el mapa:**
 
-* Cada tren es un disco (en Lokaltog, un marcador más largo y redondeado) en
-  los colores de su línea o de su red, con su número de tren o su línea. En la
-  mayoría de las redes los colores cambian con el sentido: relleno al salir de
-  la ciudad principal, blanco hacia ella.
+* Cada tren es un disco en los colores de su línea o de su red, con su número
+  de tren o su línea. En la mayoría de las redes los colores cambian con el
+  sentido: relleno al salir de la ciudad principal, blanco hacia ella.
 * Una flecha muestra el sentido en que circula el tren. Un tren parado
   conserva su último sentido.
 * **Señala** un tren para ver su red, su número o su línea, y por dónde
@@ -585,9 +584,9 @@ Las horas en vivo necesitan tu propia
   con la línea como etiqueta. Las líneas A, B, Bx, C, E y H pasan todas por
   København H: un tren es blanco hacia ella y relleno cuando ya la ha dejado. La
   línea F nunca para allí y siempre va rellena.
-* **Lokaltog**: la etiqueta es la línea (910, 930R), en los colores del horario,
-  azul para las líneas de R-net y amarillo para las demás, igual en los dos
-  sentidos.
+* **Lokaltog**: la etiqueta es el número de la línea (910, y 930 para la
+  930R), en los colores del horario, azul para las líneas de R-net y amarillo
+  para las demás, igual en los dos sentidos.
 
 El cuadro de información da la línea, el número de tren y las estaciones
 extremas ("S-tog A 614557 · Hillerød–Hundige"). Un tren se muestra desde 5

@@ -14,8 +14,9 @@ DIRECTION (decided; 06_MAP_CONTRACT.md D4a-direction asks for a decision where n
 H run THROUGH København H: the swapped look toward it, the filled one once they have left it. MEASURED: on 2 February
 2027 every one of their 711 trains calls there. F never does, and Lokaltog has no hub: one look both ways.
 
-LABEL the line (A, Bx, 930R). Lokaltog's is drawn in a pill (D4a-pill): LOOKED AT on LiveTrackMapCard 0.1.21,
-2026-12-21, "930R" runs over both sides of the 28 px disc; an older card draws the disc.
+LABEL the line (A, Bx, 910), Lokaltog's without its R (930R reads 930): LOOKED AT, "930R" runs over the disc's ring,
+no two lines share a number, the colour marks the R lines and the hover keeps it. A DISC for both, as every commuter train here: the pill is
+Intercity Rail's (decided 2026-12-22; 0.1.10 drew Lokaltog in one).
 HOVER the line, the train number and the ends: "S-tog A 614557 · Hillerød–Hundige".
 LATE from 3 minutes, no second tier: DSB counts an S-tog on time within three minutes, and Movia's contract with Lokaltog
 the same. DELAY only where the railroad said a time for the next stop: a train with no live times has none.
@@ -44,8 +45,6 @@ COLOURS: dict[str, dict[str, str]] = {
 }
 HUB = "København H"
 LATE_MIN = 3
-# A marker's shape, where it is not the disc (LABEL).
-SHAPES = {LOKALTOG: "pill"}
 HOVER_NAMES = {S_TOG: "S-tog", LOKALTOG: "Lokaltog"}
 # A train is drawn on its own trip's shape, or at a call where a stretch cannot be placed on it; no stop is over 90 m from
 # its line (MEASURED). Perth's scale.
@@ -97,9 +96,13 @@ def parse(rows: list[Mapping[str, Any]]) -> list[Obs]:
                 train=r["train"] or None, line=None, reported_course=None, trip_id=r["key"]) for r in rows or ()]
 
 
+def label(feed: str, line: str) -> str:
+    """The line as the disc shows it: Lokaltog's without its R (LABEL)."""
+    return line.removesuffix("R") if feed == LOKALTOG else line
+
+
 def _stops(feed: str):
     colours = COLOURS[feed]
-    shape = {"marker_shape": SHAPES[feed]} if feed in SHAPES else {}
 
     def stops(rows: list[Mapping[str, Any]], static: dict[str, Any] | None, now: float
               ) -> tuple[dict[str, tuple[str, float | None]], dict[str, int], dict[str, dict[str, Any]]]:
@@ -115,7 +118,7 @@ def _stops(feed: str):
                 delays[key] = r["delay_s"]
             fill = colours.get(line, GREY)
             extras[key] = {"line_name": hover(feed, line, r["train"], r["calls"]), "late_threshold_min": LATE_MIN,
-                           "marker_label": line or r["train"], **shape,
+                           "marker_label": label(feed, line) or r["train"],
                            **look(fill, toward_hub(r["calls"], r["call"], r["state"]), black_text(fill))}
         return nxt, delays, extras
     return stops

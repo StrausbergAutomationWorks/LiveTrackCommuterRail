@@ -19,7 +19,7 @@ omista avoimista tiedoista.
 > Puuttuuko omasi? [Ehdota sitä](#auta-sitä-kasvamaan), tai lisää se itse:
 > autamme sinua.
 
-**Tila: 0.1.10, julkaistu.** Markkinapaikan luettelossa ([asenna se
+**Tila: 0.1.11, julkaistu.** Markkinapaikan luettelossa ([asenna se
 alempana](#asenna-se-vaihe-vaiheelta)).
 
 StrausbergAutomationWorksin alkuperäinen työ. Ei sidoksissa seuraaviin,
@@ -395,10 +395,9 @@ yksi `- domain: geo_location` -sääntö lisää kutakin lähdettä kohden.
 
 **Kartalla:**
 
-* Jokainen juna on kiekko (Lokaltogilla pidempi, pyöristetty merkki) linjansa
-  tai rautatiensä väreissä, junanumerolla tai linjalla. Useimmilla rautateillä
-  värit vaihtuvat suunnan mukaan: täytetty suurimmasta kaupungista poispäin,
-  valkoinen sitä kohti.
+* Jokainen juna on kiekko linjansa tai rautatiensä väreissä, junanumerolla tai
+  linjalla. Useimmilla rautateillä värit vaihtuvat suunnan mukaan: täytetty
+  suurimmasta kaupungista poispäin, valkoinen sitä kohti.
 * Nuoli näyttää junan kulkusuunnan. Paikallaan seisova juna säilyttää viimeisen
   suuntansa.
 * **Osoita** junaa nähdäksesi sen rautatien, numeron tai linjan ja missä se
@@ -670,8 +669,9 @@ arvioksi. Reaaliaikaiset ajat vaativat oman
   tunnuksena. Linjat A, B, Bx, C, E ja H kulkevat kaikki København H:n kautta:
   juna on valkoinen asemaa kohti ja täytetty, kun se on lähtenyt sieltä. Linja F
   ei pysähdy siellä koskaan ja on aina täytetty.
-* **Lokaltog**: tunnuksena on linja (910, 930R) aikataulun väreissä, sininen
-  R-net-linjoille ja keltainen muille, sama molempiin suuntiin.
+* **Lokaltog**: tunnuksena on linjan numero (910, ja 930 linjalle 930R)
+  aikataulun väreissä, sininen R-net-linjoille ja keltainen muille, sama
+  molempiin suuntiin.
 
 Tietoruudussa ovat linja, junanumero ja pääteasemat ("S-tog A 614557 ·
 Hillerød–Hundige"). Juna näkyy 5 minuuttia ennen lähtöään. Jos reaaliaikaiset
