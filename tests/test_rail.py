@@ -153,11 +153,11 @@ class OwnShapes(unittest.TestCase):
     def test_new_timetable_new_shapes_same_timetable_kept(self):
         c = rail.RailCheck(None)
         c.set_shapes({"fetched_at": 1, "rail_shapes": [[[41.60, -87.5185], [41.58, -87.5185]]]})
-        c.set_shapes({"fetched_at": 1, "rail_shapes": [[[42.0, -88.0], [42.1, -88.0]]]})
+        c.set_shapes({"fetched_at": 1, "rail_shapes": [[[42.0, -87.63], [42.1, -87.63]]]})
         self.assertTrue(c(41.59, -87.5185))                  # same fetch: not rebuilt
-        c.set_shapes({"fetched_at": 2, "rail_shapes": [[[42.0, -88.0], [42.1, -88.0]]]})
+        c.set_shapes({"fetched_at": 2, "rail_shapes": [[[42.0, -87.63], [42.1, -87.63]]]})
         self.assertFalse(c(41.59, -87.5185))
-        self.assertTrue(c(42.05, -88.0))
+        self.assertTrue(c(42.05, -87.63))
 
 
 if __name__ == "__main__":

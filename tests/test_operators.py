@@ -19,7 +19,7 @@ class MetraTests(unittest.TestCase):
                       trip="MD-N_MN2159_V2_C", bearing=346.0)
         feeds.vehicle(fm, "1", vid="8530", bearing=359.0)          # no trip block
         feeds.vehicle(fm, "2", vid="8531", position=False)         # no position
-        feeds.vehicle(fm, "3", vid=None, lat=41.9, lon=-87.9)      # no vehicle id
+        feeds.vehicle(fm, "3", vid=None, lat=41.88, lon=-87.63)      # no vehicle id
         feeds.vehicle(fm, "4", vid="8599", route="SWS", trip="SWS_SW841_V3_C")  # no label
         feeds.vehicle(fm, "5", vid="8600", ts=None, route="RI", label="517")
         self.obs = {o.vehicle_id: o for o in metra.parse(fm)}
@@ -80,7 +80,7 @@ class MetraStylingTests(unittest.TestCase):
                 "UP-NW": "#FFE600", "UP-W": "#FE8D81"}
 
     def obs(self, line, in_service=True):
-        return metra.Obs("8528", 41.9, -87.9, None, in_service,
+        return metra.Obs("8528", 41.88, -87.63, None, in_service,
                          train="47" if in_service else None, line=line)
 
     def test_every_line_fills_with_its_published_colour(self):

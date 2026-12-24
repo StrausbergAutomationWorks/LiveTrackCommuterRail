@@ -14,7 +14,7 @@ const = load("const")
 Obs = base.Obs
 
 T = datetime(2026, 10, 2, 7, 0, 0, tzinfo=timezone.utc)
-LAT, LON = 41.880, -87.950
+LAT, LON = 41.880, -87.630
 
 
 def ob(vid="8528", dlat=0.0, t=0, in_service=True, train="47", line="UP-W",

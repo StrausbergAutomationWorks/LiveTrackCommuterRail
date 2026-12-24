@@ -240,7 +240,7 @@ class LineName(unittest.TestCase):
 
 class ToTheMap(unittest.TestCase):
     def _obs(self, **kw):
-        base = dict(vehicle_id="8461", lat=41.88, lon=-87.95,
+        base = dict(vehicle_id="8461", lat=41.88, lon=-87.63,
                     observed_at=datetime.fromtimestamp(NOW - 5).astimezone(),
                     in_service=True, train="669", line="UP-NW", trip_id="UP-NW_UNW669_V2_C")
         base.update(kw)

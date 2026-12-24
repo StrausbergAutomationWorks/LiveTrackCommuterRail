@@ -10,7 +10,7 @@ D10_LAYERS = {"fixed", "water", "rail", "air_low", "air"}
 NEVER = {"heading_deg", "speed_kmh", "max_extrapolation_s", "object_ids",
          "z_index_offset", "mmsi", "imo", "icao24", "registration"}
 
-REC = {"vehicle_id": "8528", "latitude": 41.9, "longitude": -87.9,
+REC = {"vehicle_id": "8528", "latitude": 41.88, "longitude": -87.63,
        "in_service": True, "marker_label": "47", "train": "47", "line": "UP-W",
        "observed_at": "2026-10-02T07:00:00+00:00", "course_deg": 12.3,
        "icon_rotation_deg": 12.3, "icon_rotation_basis": "course"}
