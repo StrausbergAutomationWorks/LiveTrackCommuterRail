@@ -18,7 +18,7 @@ Hver bane tilføjes for sig, ud fra dens egne åbne data.
 > Mangler din? [Foreslå den](#hjælp-den-med-at-vokse), eller tilføj den selv:
 > vi hjælper dig med det.
 
-**Status: 0.1.12, udgivet.** I Markedspladsens katalog ([installér den
+**Status: 0.1.13, udgivet.** I Markedspladsens katalog ([installér den
 nedenfor](#installation-trin-for-trin)).
 
 Originalt værk af StrausbergAutomationWorks. Ikke tilknyttet eller godkendt af
