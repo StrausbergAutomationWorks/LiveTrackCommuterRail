@@ -1,4 +1,4 @@
-/*! live-track-map-card 0.1.23+e1ca974 */
+/*! live-track-map-card 0.1.24+5f80d67 */
 /*!
  * Third-party notices for the packages bundled in this file:
  *
@@ -17778,7 +17778,7 @@ const HoverBox = leafletSrcExports.Tooltip.extend({
 /** Between the box and what lies over the map, px. A box is moved only once it is covered, and then this far off. */
 const CLEARANCE = 8;
 /** How often one opening may look again after moving the map: the panel can have changed, or the map may not go there. */
-const LOOKS = 3;
+const LOOKS$1 = 3;
 
 /**
  * Where a box goes so that nothing lies over it, as near as can be to where it is. All in the map container's pixels.
@@ -17855,7 +17855,7 @@ leafletSrcExports.Popup.include({
   /** Leaflet calls this when the box opens, when its content changes and when its marker moves. */
   _adjustPan() {
     if (this.options.keepInView) leaflet.adjustPan.call(this);
-    else if (this.options.autoPan && !this._ltmcHeld && !this._ltmcPanning) this._ltmcClear(LOOKS);
+    else if (this.options.autoPan && !this._ltmcHeld && !this._ltmcPanning) this._ltmcClear(LOOKS$1);
   },
 
   /**
@@ -21870,6 +21870,66 @@ function parsePathOptions(input = {}) {
 }
 
 /**
+ * How the card draws a Live Track entity when the dashboard does not say (backlog 413, 2026-12-27).
+ *
+ * Until then every option had to be pasted from a README, and one README left them out: each ship sat on a grey
+ * disc and pointed north, whatever its heading. These are the options of the map this card was tuned on. A
+ * dashboard's own option always wins, one by one, so nothing written is ever overruled.
+ *
+ * The objects are shared and frozen: the same look is the same object, so EntityFilter can tell by identity
+ * whether an entity's look changed.
+ */
+
+
+const PICTURE$1 = { color: "transparent", position_transition: "auto", rotation_attribute: "icon_rotation_deg", rotation_transition: 3 };
+const LABEL$1 = { display: "attribute", attribute: "marker_label", position_transition: "auto" };
+const LABEL_ARROW = { ...LABEL$1, arrow_attribute: "icon_rotation_deg", rotation_transition: 3 };
+
+const LOOKS = Object.freeze({
+  picture: Object.freeze({ ...PICTURE$1, size: 60 }),
+  threat: Object.freeze({ ...PICTURE$1, size: 36 }),
+  pill: Object.freeze({ ...LABEL$1, size: 28 }),
+  label: Object.freeze({ ...LABEL_ARROW, size: 28 }),
+  train: Object.freeze({ ...LABEL_ARROW, size: 46 }),
+});
+
+/** Every Live Track module's `source` starts with this. */
+const LIVE_TRACK_SOURCE = "live_track_";
+
+/**
+ * @param {object} st a state object
+ * @returns {object|null} the default options (shared, frozen), or null for anything that is not Live Track's
+ */
+function liveTrackDefaults(st) {
+  const a = st?.attributes;
+  const source = a?.source;
+  if (typeof source !== "string" || !source.startsWith(LIVE_TRACK_SOURCE)) return null;
+  if (a.map_layer === THREAT_LAYER) return LOOKS.threat;
+  switch (source) {
+    case "live_track_aircraft": return a.marker_shape === "pill" ? LOOKS.pill : LOOKS.picture;
+    case "live_track_salt":
+    case "live_track_ships": return LOOKS.picture;
+    case "live_track_intercity_rail":
+      return a.marker_shape === "pill" || a.marker_shape === "bus" || a.operator === "brightline" ? LOOKS.label : LOOKS.train;
+    default: return LOOKS.label;
+  }
+}
+
+/**
+ * An `entities:` entry with the defaults under its own options. An entry that gets none is returned as it is.
+ * @param {object|string} ent the entry as written
+ * @param {object} states hass.states
+ * @returns {object|string}
+ */
+function withLiveTrackDefaults(ent, states) {
+  const plain = typeof ent === "string" || ent instanceof String;
+  const id = plain ? String(ent) : ent?.entity;
+  const look = typeof id === "string" ? liveTrackDefaults(states?.[id]) : null;
+  if (!look) return ent;
+  return plain ? { ...look, entity: id } : { ...look, ...ent };
+}
+
+/**
  * `entity_filter` (Lee, 2026-11-20): the card picks its own entities, so a dashboard no longer needs
  * auto-entities around it. The syntax is auto-entities' own include / exclude form, so moving a
  * dashboard over is a paste of its `filter:` block:
@@ -21902,11 +21962,14 @@ function parsePathOptions(input = {}) {
  * - Any other rule key is refused with an error naming it, never ignored (06_MAP_CONTRACT.md
  *   D6a-ii: a silently ignored key and a broken feature look the same).
  *
+ * - A Live Track entity starts from its default look (util/LiveTrackDefaults.js); the rule's `options` win.
+ *
  * The work is incremental: Home Assistant's frontend replaces only the state objects that changed,
  * so an entity is matched again only when its own state object changed, or, for
  * `away_from_person_m`, when a person carrying it changed. The list (and `version`) changes only
  * when an entity arrives, leaves or moves to another rule.
  */
+
 
 const RULE_KEYS = Object.freeze(["domain", "entity_id", "state", "attributes", "not", "options", "has_position", "away_from_person_m"]);
 const FILTER_KEYS = Object.freeze(["include", "exclude"]);
@@ -22076,7 +22139,7 @@ class EntityFilter {
    */
   constructor(spec) {
     this.spec = spec;
-    /** @type {Map<string, {st: object, rule: number, entry: object|null}>} */
+    /** @type {Map<string, {st: object, rule: number, look: object|null, entry: object|null}>} */
     this._cache = new globalThis.Map();
     this._states = null;
     this._entries = [];
@@ -22149,15 +22212,18 @@ class EntityFilter {
       const c = this._cache.get(id);
       if (c && c.st === st && !(recheck && recheck.has(id))) continue;
       const rule = this._ruleFor(id, st, states);
+      // The look follows the entity (an aircraft becomes a pill): a shared object, compared by identity.
+      const look = rule < 0 ? null : liveTrackDefaults(st);
       if (c) {
         c.st = st;
-        if (c.rule !== rule) {
+        if (c.rule !== rule || c.look !== look) {
           c.rule = rule;
-          c.entry = rule < 0 ? null : { ...this.spec.include[rule].options, entity: id };
+          c.look = look;
+          c.entry = rule < 0 ? null : { ...look, ...this.spec.include[rule].options, entity: id };
           changed = true;
         }
       } else {
-        this._cache.set(id, { st, rule, entry: rule < 0 ? null : { ...this.spec.include[rule].options, entity: id } });
+        this._cache.set(id, { st, rule, look, entry: rule < 0 ? null : { ...look, ...this.spec.include[rule].options, entity: id } });
         if (rule >= 0) changed = true;
       }
     }
@@ -22173,8 +22239,8 @@ class EntityFilter {
   }
 
   /**
-   * The entries, in rule order then entity id: `{...rule options, entity: id}`. An entry object
-   * stays the same while its entity keeps its rule, so a caller can cache what it builds from it.
+   * The entries, in rule order then entity id: `{...default look, ...rule options, entity: id}`. An entry
+   * object stays the same while its entity keeps its rule and look, so a caller can cache what it builds from it.
    * @returns {object[]}
    */
   entries() {
@@ -22412,6 +22478,20 @@ class MapConfig {
   }
 
   /**
+   * Live Track entities listed in `entities:` by hand (or by auto-entities) get their default look too. Needs the
+   * states, which a config does not have when it is parsed; runs once per config.
+   * @param {object} states hass.states
+   */
+  applyLiveTrackDefaults(states) {
+    if (this._defaultsApplied || !states) return;
+    this._defaultsApplied = true;
+    const next = this.staticEntries.map((ent) => withLiveTrackDefaults(ent, states));
+    if (next.every((ent, i) => ent === this.staticEntries[i])) return;
+    this.staticEntries = next;
+    this.entities = next.map((ent) => this.entityConfigFor(ent));
+  }
+
+  /**
    * The entity list with the filter's entries after the dashboard's own (the first entry per
    * entity wins, so an entity listed in `entities:` keeps its own options).
    * @param {object[]} filtered entries from EntityFilter.entries()
@@ -22488,7 +22568,7 @@ class MapConfig {
 
 }
 
-/* global "0.1.23+e1ca974" */
+/* global "0.1.24+5f80d67" */
 
 /**
  * This card's version, stamped in at build time by build/stamp-version.js:
@@ -22498,7 +22578,7 @@ class MapConfig {
  * "0.0.0-unbuilt", which can never be mistaken for a release.
  * @type {string}
  */
-const VERSION = "0.1.23+e1ca974" ;
+const VERSION = "0.1.24+5f80d67" ;
 
 class HaUrlResolveService {
   hass;
@@ -37643,6 +37723,59 @@ function afterFrame(update, raf = globalThis.requestAnimationFrame) {
   return nextFrame(raf).then(() => update());
 }
 
+/**
+ * The ready-made Live Track map: what the card picker inserts and what the Live Track dashboard shows (backlog 413).
+ * It names no module, so whatever is installed appears, and a module added later appears without an edit.
+ */
+
+/** Open on the home when something tracked is this near; otherwise fit the map to what is tracked. */
+const NEAR_HOME_M = 300000;
+const HOME_ZOOM = 9;
+
+/**
+ * @param {object} hass
+ * @returns {boolean} whether any Live Track object is within NEAR_HOME_M of the home
+ */
+function tracksNearHome(hass) {
+  const { latitude, longitude } = hass?.config ?? {};
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return false;
+  let any = false;
+  for (const id in hass?.states ?? {}) {
+    const a = hass.states[id]?.attributes;
+    if (typeof a?.source !== "string" || !a.source.startsWith(LIVE_TRACK_SOURCE)) continue;
+    if (!Number.isFinite(a.latitude) || !Number.isFinite(a.longitude)) continue;
+    any = true;
+    if (metresBetween(latitude, longitude, a.latitude, a.longitude) <= NEAR_HOME_M) return true;
+  }
+  return !any; // nothing tracked yet: the home is the only sensible place to look
+}
+
+/**
+ * @param {object} hass
+ * @returns {object} a card config
+ */
+function liveTrackMapConfig(hass) {
+  const c = {
+    type: "custom:live-track-map-card",
+    entity_filter: {
+      include: [
+        { domain: "geo_location", attributes: { source: `${LIVE_TRACK_SOURCE}*` } },
+        // People and their devices are context: the map never zooms out to fit someone who is away.
+        { domain: "person", options: { size: 44, position_transition: "auto", focus_on_fit: false } },
+        { domain: "device_tracker", has_position: true, away_from_person_m: 100, options: { size: 44, position_transition: "auto", focus_on_fit: false } },
+        { entity_id: "zone.home", options: { size: 36, focus_on_fit: false } },
+      ],
+      exclude: [{ state: "unavailable" }],
+    },
+  };
+  if (tracksNearHome(hass)) {
+    c.x = hass.config.latitude;
+    c.y = hass.config.longitude;
+    c.zoom = HOME_ZOOM;
+  }
+  return c;
+}
+
 class MapCard extends i {
   static get properties() {
     return {
@@ -37694,6 +37827,7 @@ class MapCard extends i {
       this._teardown();
     }
 
+    this._config.applyLiveTrackDefaults(this.hass?.states);
     this.themeMode = this._config.themeMode;
     this.map = this._setupMap();
     this._setupCreditsToggle();
@@ -37996,6 +38130,7 @@ class MapCard extends i {
    * @returns {boolean} whether the list was rebuilt
    */
   _mergeFiltered() {
+    this._config?.applyLiveTrackDefaults(this.hass?.states);
     const f = this._entityFilter;
     if (!f || !this._config || !this.hass?.states) return false;
     f.update(this.hass.states);
@@ -38315,21 +38450,14 @@ class MapCard extends i {
     return VERSION;
   }
 
+  /**
+   * What the card picker inserts: the ready-made map (util/LiveTrackMap.js). It was a fixed list of whatever had a
+   * position at that moment, with 24 hours of history lines: ships that arrived later never appeared (backlog 413).
+   * @param {object} hass
+   * @returns {object}
+   */
   static getStubConfig(hass) {
-    // Find a power entity for default
-    const sampleEntities = Object.keys(hass.states).filter(
-      (entityId) => {
-        const entity = hass.states[entityId];
-        return (entity.state && entity.attributes && entity.attributes.latitude && entity.attributes.longitude);
-      }
-    );
-
-    // Sample config
-    return {
-      type: 'custom:live-track-map-card',
-      history_start: '24 hours ago',
-      entities: sampleEntities
-    };
+    return liveTrackMapConfig(hass);
   }
 
   static get styles() {
@@ -40206,6 +40334,61 @@ class GroupFilterCard extends i {
   }
 }
 
+/**
+ * The Live Track dashboard (backlog 413): Settings > Dashboards > Add dashboard > Live Track. The dashboard was part
+ * of the design from the start; until 2026-12-27 a user had to build it from README examples.
+ *
+ * Home Assistant stores only `strategy: {type: custom:live-track}` and asks this class for the views each time the
+ * dashboard opens, so a card update improves every user's dashboard and nothing a user made is ever rewritten.
+ *
+ * Options, all optional: `map:` a mapping laid over the map card's config (x, y, zoom, theme_mode, tile_layers ...);
+ * `filters: false` leaves out the second view.
+ */
+
+const STRATEGY = "live-track";
+
+class LiveTrackDashboardStrategy extends HTMLElement {
+  static noEditor = true;
+
+  /** Home Assistant 2026.7+. Nothing here depends on a registry: the map card follows the states by itself. */
+  static registryDependencies = [];
+
+  /**
+   * Never. By default a strategy is run again on every entity registry change, and every ship that arrives is one:
+   * the map would be rebuilt, and the view lost, many times an hour.
+   * @returns {boolean}
+   */
+  static shouldRegenerate() {
+    return false;
+  }
+
+  /** @returns {{title: string, icon: string}} what the create dialog starts with */
+  static getCreateSuggestions() {
+    return { title: "Live Track", icon: "mdi:radar" };
+  }
+
+  /**
+   * @param {object} config the strategy as stored
+   * @param {object} hass
+   * @returns {Promise<object>} the dashboard
+   */
+  static async generate(config, hass) {
+    const extra = config?.map && typeof config.map === "object" && !Array.isArray(config.map) ? config.map : {};
+    const views = [{
+      title: "Map",
+      path: "map",
+      icon: "mdi:map",
+      type: "panel",
+      // The People / Devices / Zones panel would cover half the map on a phone; people are still drawn. `map: {overview: true}` shows it.
+      cards: [{ ...liveTrackMapConfig(hass), overview: false, ...extra, type: "custom:live-track-map-card" }],
+    }];
+    if (config?.filters !== false) {
+      views.push({ title: "Show on the map", path: "filters", icon: "mdi:filter-variant", cards: [{ type: "custom:live-track-map-filter-card" }] });
+    }
+    return { title: "Live Track", views };
+  }
+}
+
 // ⚠ The element names below are what make this card DISTINCT from
 // nathan-gs/ha-map-card. The guard is upstream's and it fails SILENTLY: if
 // another module has already claimed a name, the second registration simply
@@ -40225,6 +40408,19 @@ if (!customElements.get("live-track-map-card")) {
 // has the map card from an older bundle still gets it.
 if (!customElements.get("live-track-map-filter-card")) {
   customElements.define("live-track-map-filter-card", GroupFilterCard);
+}
+
+// The Live Track dashboard (backlog 413): its own guard, for the same reason. Home Assistant 2026.5+ lists it under
+// Add dashboard > Community dashboards; older versions take `strategy: {type: custom:live-track}`.
+if (!customElements.get(`ll-strategy-dashboard-${STRATEGY}`)) {
+  customElements.define(`ll-strategy-dashboard-${STRATEGY}`, LiveTrackDashboardStrategy);
+  window.customStrategies = window.customStrategies || [];
+  window.customStrategies.push({
+    type: STRATEGY,
+    strategyType: "dashboard",
+    name: "Live Track",
+    description: "Everything your Live Track integrations follow, on one map. New ones appear on their own.",
+  });
 }
 
 // Register card so that it appears in the "Card Picker". Create the list

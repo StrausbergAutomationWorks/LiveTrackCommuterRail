@@ -19,7 +19,7 @@ omista avoimista tiedoista.
 > Puuttuuko omasi? [Ehdota sitä](#auta-sitä-kasvamaan), tai lisää se itse:
 > autamme sinua.
 
-**Tila: 0.1.13, julkaistu.** Markkinapaikan luettelossa ([asenna se
+**Tila: 0.1.14, julkaistu.** Markkinapaikan luettelossa ([asenna se
 alempana](#asenna-se-vaihe-vaiheelta)).
 
 StrausbergAutomationWorksin alkuperäinen työ. Ei sidoksissa seuraaviin,
@@ -369,10 +369,16 @@ kortti, jolle jokainen Live Track -moduuli piirtää. **Se asennetaan Live Track
 Commuter Railin mukana**: ei mitään ladattavaa, ei mitään kopioitavaa, ei
 resurssia lisättäväksi.
 
-1. Avaa kojelauta, valitse kynä (**Muokkaa käyttöliittymää**) ja sitten
-   **Lisää kortti**.
-2. Vieritä alas ja valitse **Manuaalinen**.
-3. Liitä tämä ja valitse **Tallenna**:
+1. Avaa **Asetukset → Kojelaudat** ja valitse **Lisää kojelauta**.
+2. Valitse kohdasta **Yhteisön kojelaudat** **Live Track** ja sitten **Luo**.
+
+Siinä kaikki: kojelaudalla on kartta ja toisella välilehdellä valintaruudut
+sille, mitä kartta näyttää. Muut Live Track -moduulit ilmestyvät samalle
+kartalle itsestään. Jos **Live Track** ei ole luettelossa, lataa sivu uudelleen.
+
+**Kojelaudalle, joka sinulla jo on:** valitse kynä (**Muokkaa
+käyttöliittymää**), sitten **Lisää kortti** ja sitten **Live Track Map Card**.
+Tai valitse siellä **Manuaalinen** ja liitä tämä:
 
 ```yaml
 type: custom:live-track-map-card

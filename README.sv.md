@@ -18,7 +18,7 @@ nästa station. Varje bana läggs till för sig, från bananas egna öppna data.
 > Saknas din? [Föreslå den](#hjälp-den-att-växa), eller lägg till den själv:
 > vi hjälper dig.
 
-**Status: 0.1.13, utgiven.** I Marknadsplatsens katalog ([installera den
+**Status: 0.1.14, utgiven.** I Marknadsplatsens katalog ([installera den
 nedan](#installera-den-steg-för-steg)).
 
 Originalarbete av StrausbergAutomationWorks. Inte knuten till, eller godkänd
@@ -366,10 +366,18 @@ kortet som alla Live Track-moduler ritar på. **Det installeras med Live Track
 Commuter Rail**: inget att ladda ner, inget att kopiera, ingen resurs att
 lägga till.
 
-1. Öppna en kontrollpanel, välj pennan (**Redigera kontrollpanel**) och sedan
-   **Lägg till kort**.
-2. Bläddra längst ner och välj **Manuell**.
-3. Klistra in detta och välj **Spara**:
+1. Öppna **Inställningar → Kontrollpaneler** och välj **Lägg till
+   kontrollpanel**.
+2. Under **Gemenskapens instrumentpaneler** väljer du **Live Track** och sedan
+   **Skapa**.
+
+Det är allt: kontrollpanelen har kartan och på den andra fliken kryssrutor för
+vad den visar. Andra Live Track-moduler dyker upp på samma karta av sig själva.
+Finns **Live Track** inte i listan, ladda om sidan.
+
+**På en kontrollpanel du redan har:** välj pennan (**Redigera kontrollpanel**),
+sedan **Lägg till kort** och sedan **Live Track Map Card**. Eller välj
+**Manuell** där och klistra in detta:
 
 ```yaml
 type: custom:live-track-map-card

@@ -19,7 +19,7 @@ sus propios datos abiertos.
 > ¿Falta la tuya? [Sugiérela](#ayúdanos-a-hacerlo-crecer), o añádela tú mismo:
 > te ayudaremos a hacerlo.
 
-**Estado: 0.1.13, publicado.** En el catálogo del Marketplace ([instálalo más
+**Estado: 0.1.14, publicado.** En el catálogo del Marketplace ([instálalo más
 abajo](#instalarlo-paso-a-paso)).
 
 Obra original de StrausbergAutomationWorks. Sin relación con Metra, el
@@ -369,10 +369,18 @@ la tarjeta en la que dibujan todos los módulos de Live Track. **Se instala con
 Live Track Commuter Rail**: nada que descargar, nada que copiar, ningún
 recurso que añadir.
 
-1. Abre un panel de control, elige el lápiz (**Editar panel de control**) y
-   luego **Añadir tarjeta**.
-2. Desplázate hasta abajo y elige **Manual**.
-3. Pega esto y elige **Guardar**:
+1. Abre **Configuración → Paneles de control** y elige **Añadir panel de
+   control**.
+2. En **Paneles de control de la comunidad**, elige **Live Track** y luego
+   **Crear**.
+
+Eso es todo: el panel tiene el mapa y, en su segunda pestaña, casillas para
+elegir lo que muestra. Los otros módulos de Live Track aparecen solos en el
+mismo mapa. Si **Live Track** no está en la lista, vuelve a cargar la página.
+
+**En un panel que ya tienes:** elige el lápiz (**Editar panel de control**),
+luego **Añadir tarjeta** y luego **Live Track Map Card**. O elige allí
+**Manual** y pega esto:
 
 ```yaml
 type: custom:live-track-map-card

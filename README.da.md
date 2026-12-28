@@ -18,7 +18,7 @@ Hver bane tilføjes for sig, ud fra dens egne åbne data.
 > Mangler din? [Foreslå den](#hjælp-den-med-at-vokse), eller tilføj den selv:
 > vi hjælper dig med det.
 
-**Status: 0.1.13, udgivet.** I Markedspladsens katalog ([installér den
+**Status: 0.1.14, udgivet.** I Markedspladsens katalog ([installér den
 nedenfor](#installation-trin-for-trin)).
 
 Originalt værk af StrausbergAutomationWorks. Ikke tilknyttet eller godkendt af
@@ -358,10 +358,18 @@ det kort, som hvert Live Track-modul tegner på. **Det installeres med Live
 Track Commuter Rail**: intet at hente, intet at kopiere, ingen ressource at
 tilføje.
 
-1. Åbn et dashboard, vælg blyanten (**Redigér betjeningspanel**) og derefter
-   **Tilføj kort**.
-2. Rul helt ned, og vælg **Manuel**.
-3. Indsæt dette, og vælg **Gem**:
+1. Åbn **Indstillinger → Betjeningspaneler**, og vælg **Tilføj
+   betjeningspanel**.
+2. Under **Fællesskabs-betjeningspaneler** vælger du **Live Track** og derefter
+   **Opret**.
+
+Det er det hele: betjeningspanelet har kortet og på den anden fane
+afkrydsningsfelter for, hvad det viser. Andre Live Track-moduler kommer selv på
+det samme kort. Står **Live Track** ikke på listen, så genindlæs siden.
+
+**På et betjeningspanel, du allerede har:** vælg blyanten (**Redigér
+betjeningspanel**), derefter **Tilføj kort** og så **Live Track Map Card**.
+Eller vælg **Manuel** dér, og indsæt dette:
 
 ```yaml
 type: custom:live-track-map-card

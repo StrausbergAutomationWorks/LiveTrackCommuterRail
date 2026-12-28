@@ -19,7 +19,7 @@ leith, óna shonraí oscailte féin.
 > iarnród agus tíortha leis. An bhfuil d'iarnród féin in easnamh?
 > [Mol é](#cuidigh-leis-fás), nó cuir leis tú féin é: cabhróimid leat.
 
-**Stádas: 0.1.13, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
+**Stádas: 0.1.14, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
 é](#suiteáil-é-céim-ar-chéim)).
 
 Saothar bunaidh le StrausbergAutomationWorks. Níl baint aige le Metra,
@@ -379,10 +379,17 @@ an léarscáil, an cárta a dtarraingíonn gach modúl Live Track air. **Suiteá
 é le Live Track Commuter Rail**: faic le híoslódáil, faic le cóipeáil, gan aon
 acmhainn le cur leis.
 
-1. Oscail painéal, roghnaigh an peann luaidhe (**Cuir painéal in eagar**), ansin
-   **Cuir cárta leis**.
-2. Scrollaigh go dtí an bun agus roghnaigh **Lámhleabhar** (an rogha láimhe).
-3. Greamaigh é seo, agus roghnaigh **Sábháil**:
+1. Oscail **Socruithe → Deais** agus roghnaigh **Cuir painéal leis**.
+2. Faoi **Painéil phobail**, roghnaigh **Live Track**, ansin **Cruthaigh**.
+
+Sin é: tá an léarscáil ar an bpainéal agus, ar an dara cluaisín, ticbhoscaí le
+haghaidh a dtaispeánann sí. Tagann modúil eile Live Track ar an léarscáil
+chéanna uathu féin. Mura bhfuil **Live Track** ar an liosta, athlódáil an
+leathanach.
+
+**Ar phainéal atá agat cheana:** roghnaigh an peann luaidhe (**Cuir painéal in
+eagar**), ansin **Cuir cárta leis**, ansin **Live Track Map Card**. Nó roghnaigh
+**Lámhleabhar** (an rogha láimhe) ansin agus greamaigh é seo:
 
 ```yaml
 type: custom:live-track-map-card

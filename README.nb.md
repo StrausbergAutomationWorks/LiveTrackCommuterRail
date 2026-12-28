@@ -17,7 +17,7 @@ Hver bane legges til for seg, fra banens egne åpne data.
 > i 9 land på 3 kontinenter, og vi legger til flere baner og land. Mangler din?
 > [Foreslå den](#hjelp-den-å-vokse), eller legg den til selv: vi hjelper deg.
 
-**Status: 0.1.13, utgitt.** I katalogen til Marketplace ([installer den
+**Status: 0.1.14, utgitt.** I katalogen til Marketplace ([installer den
 nedenfor](#installer-den-trinn-for-trinn)).
 
 Originalt arbeid av StrausbergAutomationWorks. Ikke tilknyttet, eller
@@ -366,10 +366,16 @@ kortet alle Live Track-moduler tegner på. **Det installeres med Live Track
 Commuter Rail**: ingenting å laste ned, ingenting å kopiere, ingen ressurs å
 legge til.
 
-1. Åpne et dashbord, velg blyanten (**Rediger dashbord**) og så **Legg til
-   kort**.
-2. Bla helt ned og velg **Manuell**.
-3. Lim inn dette og velg **Lagre**:
+1. Åpne **Innstillinger → Dashbord** og velg **Legg til dashbord**.
+2. Under **Fellesskapsdashbord** velger du **Live Track** og så **Opprett**.
+
+Det er alt: dashbordet har kartet og på den andre fanen avkrysningsbokser for
+hva det viser. Andre Live Track-moduler dukker opp på det samme kartet av seg
+selv. Står ikke **Live Track** på listen, last siden på nytt.
+
+**På et dashbord du allerede har:** velg blyanten (**Rediger dashbord**), så
+**Legg til kort** og så **Live Track Map Card**. Eller velg **Manuell** der og
+lim inn dette:
 
 ```yaml
 type: custom:live-track-map-card
