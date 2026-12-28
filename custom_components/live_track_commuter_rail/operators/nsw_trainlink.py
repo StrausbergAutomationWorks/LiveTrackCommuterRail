@@ -27,8 +27,10 @@ stop_id and bearing cleared, and a run not yet departed only on a fix at most 30
 * STOP SEQUENCES. Sydney Trains sends stop_sequence 0 and no time on its stop updates (delays only: 16,914 of 18,264
   arrivals without a time, bin\\ltcr319_measure.txt): each Sydney Trains trip's sequences are filled from its own
   stop_times (saw_livetrack.gtfs.realtime.sequence_by_stop) before the origin is taken out and the next stop read.
-* EMPTY TRAINS, the cut's "Empty Train" headsign (2,136 of 10,132 Intercity trips): not in service under SSOT 4.3a,
-  "NIS <run>" in grey, shown from their first move over 50 m until 10 minutes standing (Fleet), never swapped.
+* EMPTY TRAINS, the cut's "Empty Train" headsign on a trip nobody can board and leave: not in service under SSOT 4.3a,
+  "NIS <run>" in grey, shown from their first move over 50 m until 10 minutes standing (Fleet), never swapped. The
+  headsign alone is wrong: 909 of the 1,804 Intercity trips it names carry passengers (MEASURED on the timetable of
+  2026-12-28; W631, Central to Lithgow, boards at 26 stations). Those are drawn as any other train.
 * S2: a fix older than 600 s is not drawn (max_fix_age_s). S3: drop_finished, the run's end being its last scheduled
   arrival plus its latest delay.
 
@@ -89,7 +91,7 @@ FINISHED_AGE_S = 300.0
 # S2 (design section 5): a fix older than this is not drawn, the family's 10-minute hold.
 MAX_FIX_AGE_S = 600.0
 INTERCITY_ROUTE_TYPE = "100"
-# Sydney Trains' timetable names its trips that carry no passengers so (trip_headsign).
+# Sydney Trains' timetable names its trips that carry no passengers so (trip_headsign), and many that do (is_empty).
 EMPTY_HEADSIGN = "Empty Train"
 # A trip's service day is the one whose span holds now, from this long before its first time to this long after its last.
 RUN_BEFORE_S = 2 * 3600.0
@@ -97,7 +99,7 @@ RUN_AFTER_S = 6 * 3600.0
 # Used when a route has no colour in the timetable (every route had one on 2026-11-12): NSW TrainLink orange.
 DEFAULT_COLOUR = "#F6891F"
 # extras["trip"] rows: [route_id, shape line, reversed, direction_id or None, first time s, last time s, first name,
-# last name, first stop_sequence, first stop_id, headsign]
+# last name, first stop_sequence, first stop_id, headsign, whether passengers can board and leave]
 _ZONE = ZoneInfo(TIME_ZONE)
 _RUN = re.compile(r"^[A-Za-z0-9]{2,8}$")
 # Tests patch this.
@@ -220,10 +222,17 @@ def extras(z: zipfile.ZipFile, distilled: dict[str, Any], shape_index: dict[str,
 
     keep = distilled.get("sched") or {}
     ends: dict[str, list] = {}
+    boards: set[str] = set()
+    leaves: set[str] = set()
     for r in _rows(z, "stop_times.txt"):
         tid = r.get("trip_id", "")
         if tid not in keep:
             continue
+        # 1 is "not here", blank is "yes" (GTFS); a timetable without the columns says nothing, so nobody boards.
+        if r.get("pickup_type", "1") != "1":
+            boards.add(tid)
+        if r.get("drop_off_type", "1") != "1":
+            leaves.add(tid)
         try:
             seq = int(r.get("stop_sequence", ""))
         except ValueError:
@@ -248,7 +257,8 @@ def extras(z: zipfile.ZipFile, distilled: dict[str, Any], shape_index: dict[str,
         ix = shape_index.get(r.get("shape_id", ""), [-1, 0])
         d = r.get("direction_id", "")
         trips[tid] = [r.get("route_id", ""), ix[0], ix[1], d if d in ("0", "1") else None, e[1], e[4],
-                      short_name(name(e[2])), short_name(name(e[5])), e[0], e[2], r.get("trip_headsign", "")]
+                      short_name(name(e[2])), short_name(name(e[5])), e[0], e[2], r.get("trip_headsign", ""),
+                      tid in boards and tid in leaves]
     return {"route": routes, "trip": trips}
 
 
@@ -463,8 +473,9 @@ def drop_finished(observations: list[Obs], static: dict[str, Any] | None, now: f
 
 
 def is_empty(info: list | None) -> bool:
-    """An Empty Train: the timetable's headsign says so (a row from before 2026-11-13 has none: never)."""
-    return bool(info) and len(info) > 10 and info[10] == EMPTY_HEADSIGN
+    """An Empty Train: the timetable's headsign says so and nobody can board and leave it. A cached row from before
+    2026-12-28 does not say who can: the headsign alone; one from before 2026-11-13 has no headsign: never."""
+    return bool(info) and len(info) > 10 and info[10] == EMPTY_HEADSIGN and not (len(info) > 11 and info[11])
 
 
 def refine(observations: list[Obs], static: dict[str, Any] | None, now: float, updates: Any = None) -> list[Obs]:

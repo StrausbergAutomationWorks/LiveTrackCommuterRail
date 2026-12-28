@@ -147,7 +147,25 @@ class Extras(unittest.TestCase):
         # Ends by sequence, not by file order; parent station names, " Station" dropped.
         self.assertEqual(self.ex["trip"]["KN56.x"],
                          ["4T.T.SCO", 4, 1, "1", 13 * 3600 + 16 * 60, 13 * 3600 + 52 * 60, "Bomaderry", "Kiama",
-                          1, "BMD2", "Kiama"])
+                          1, "BMD2", "Kiama", False])
+
+    def test_who_can_board_and_leave(self):
+        """Each trip's [pickup_type, drop_off_type] at its first and its last stop."""
+        for first, last, want in (((0, 1), (1, 0), True),       # an ordinary run: on at the first, off at the last
+                                  (("", ""), ("", ""), True),   # blank is a regular stop
+                                  ((2, 1), (1, 3), True),       # by arrangement
+                                  ((1, 1), (1, 1), False),      # an empty run
+                                  ((0, 1), (1, 1), False),      # on, never off
+                                  ((1, 1), (1, 0), False)):     # off, never on
+            rows = "trip_id,arrival_time,departure_time,stop_id,stop_sequence,pickup_type,drop_off_type\n"
+            rows += "HM1.x,09:00:00,09:00:00,KMA,1,%s,%s\nHM1.x,10:00:00,10:00:00,BMD,2,%s,%s\n" % (first + last)
+            ex = nsw.extras(zip_of(dict(TIMETABLE, **{"stop_times.txt": rows})), {"sched": {"HM1.x": {}}}, {})
+            self.assertIs(ex["trip"]["HM1.x"][11], want, (first, last))
+            self.assertIs(nsw.is_empty(ex["trip"]["HM1.x"]), not want, (first, last))
+
+    def test_a_timetable_that_does_not_say_who_can_board(self):
+        self.assertIs(self.ex["trip"]["HM1.x"][11], False)
+        self.assertTrue(nsw.is_empty(self.ex["trip"]["HM1.x"]))
 
     def test_headsign_kept(self):
         self.assertEqual(self.ex["trip"]["HM1.x"][10], "Empty Train")
@@ -459,6 +477,8 @@ def _late_updates(trip, delay):
 class Refine(unittest.TestCase):
     static = {"extras": {"trip": {"KN56.x": ["r", 0, 0, "0", 12 * 3600, 13 * 3600, "a", "b", 1, "A", "Kiama"],
                                   "E1.x": ["r", 0, 0, "0", 13 * 3600, 14 * 3600, "a", "b", 1, "A", "Empty Train"],
+                                  "E2.x": ["r", 0, 0, "0", 13 * 3600, 14 * 3600, "a", "b", 1, "A", "Empty Train", False],
+                                  "W631.x": ["r", 0, 0, "0", 13 * 3600, 14 * 3600, "a", "b", 1, "A", "Empty Train", True],
                                   "OLD.x": ["r", 0, 0, "0", 13 * 3600, 14 * 3600, "a", "b", 1, "A"]}}}
 
     def test_empty_trains_are_not_in_service(self):
@@ -472,6 +492,12 @@ class Refine(unittest.TestCase):
         # A row from before the headsign was kept is never an Empty Train.
         self.assertIs(got[2], o)
 
+    def test_a_train_named_empty_that_carries_passengers_stays_in_service(self):
+        w, e = _at(NOW - 60, "W631.x"), _at(NOW - 60, "E2.x")
+        got = nsw.refine([w, e], self.static, NOW)
+        self.assertIs(got[0], w)
+        self.assertFalse(got[1].in_service)
+
     def test_finished_runs_dropped_with_their_delay(self):
         old = _at(NOW - 301, "KN56.x")
         self.assertEqual(nsw.refine([old], self.static, NOW), [])
@@ -480,6 +506,8 @@ class Refine(unittest.TestCase):
 
     def test_is_empty(self):
         self.assertTrue(nsw.is_empty(self.static["extras"]["trip"]["E1.x"]))
+        self.assertTrue(nsw.is_empty(self.static["extras"]["trip"]["E2.x"]))
+        self.assertFalse(nsw.is_empty(self.static["extras"]["trip"]["W631.x"]))
         self.assertFalse(nsw.is_empty(self.static["extras"]["trip"]["KN56.x"]))
         self.assertFalse(nsw.is_empty(self.static["extras"]["trip"]["OLD.x"]))
         self.assertFalse(nsw.is_empty(None))
