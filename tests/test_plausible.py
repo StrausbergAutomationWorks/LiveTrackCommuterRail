@@ -303,7 +303,7 @@ class WiringTests(unittest.TestCase):
                             "live_track_commuter_rail", "coordinator.py")
         with open(path, encoding="utf-8") as fh:
             src = fh.read()
-        i_fresh = src.index("poll.fresh_only(op.parse(feed)")
+        i_fresh = src.index("parsed = op.parse(feed)")
         i_filter = src.index("observations = self._plausible.filter(\n"
                              "                observations, static, now,\n"
                              "                untrusted=op.untrusted_fixes(feed) if op.untrusted_fixes is not None else ())")

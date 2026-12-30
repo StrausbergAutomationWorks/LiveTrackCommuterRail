@@ -93,6 +93,10 @@
     "map_card_duplicate_resources": {
       "title": "La tarjeta de mapa de Live Track está registrada más de una vez",
       "description": "Estos recursos de panel también cargan la tarjeta de mapa: {urls}. Solo se usa uno y los demás no hacen nada. Elimínalos en Ajustes > Paneles de control > Recursos (Settings > Dashboards > Resources)."
+    },
+    "vline_feed_dead": {
+      "title": "{name}: los datos en directo se han detenido",
+      "description": "Transport Victoria no ha enviado ninguna posición nueva de trenes desde {since} (hora de Melbourne), y debería haber {trains} trenes en circulación. Hasta que vuelvan los datos, los trenes se dibujan según el horario: semitransparentes y con la palabra \"Timetable\". Puede haber algún tren cancelado entre ellos. Este aviso desaparece solo."
     }
   },
   "selector": {

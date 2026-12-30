@@ -36,6 +36,9 @@ convention used for VR, Norway and Irish Rail here). NEXT STOP: the library's (t
 never the origin), named as published ("Geelong Station"; the commuter trips call at 70 stops, none named for a
 platform, MEASURED on the box's copy, bin\\vl337_zip_probe.txt).
 
+THE FEED DEAD (backlog 418): every train from its timetable, marked, until it is back (vline_runs.py). Its rows, dicts,
+come here beside the reports.
+
 POSITIONS: no speed in the feed (Intercity's measurement); the arrow is the trip's own shape's bearing where the train
 is (qr_citytrain.shape_course), as nsw_trainlink. Each user brings a key (header KeyId). CREDIT: text, no logo.
 """
@@ -193,6 +196,12 @@ def parse(reports) -> list[Obs]:
     its run's last accepted fix; the trip is the timetable's (the twin for a live id it lacks)."""
     out: list[Obs] = []
     for rep in reports or ():
+        if isinstance(rep, dict):
+            # A train from the timetable (vline_runs.py): no fix, at the place it is drawn.
+            out.append(Obs(vehicle_id=rep["key"], lat=rep["lat"], lon=rep["lon"],
+                           observed_at=dt.datetime.fromtimestamp(rep["at"], dt.timezone.utc), in_service=True,
+                           train=rep["number"], line=rep["code"] or None, reported_course=None, trip_id=rep["trip_id"]))
+            continue
         run = rep.run
         if run.lat is None or run.lon is None:
             continue
@@ -218,6 +227,12 @@ def vline_stops(reports, static: dict[str, Any] | None, now: float) -> tuple[dic
     stops: dict[str, tuple[str, float | None]] = {}
     delays: dict[str, int] = {}
     for rep in reports or ():
+        if isinstance(rep, dict):
+            if rep["next"] is not None:
+                stops[rep["trip_id"]] = rep["next"]
+            if rep["delay_s"] is not None:
+                delays[rep["trip_id"]] = rep["delay_s"]
+            continue
         run = rep.run
         trip = run.table_id or run.trip_id
         nxt = vline_next_stop(run.rows, run.delays, run.skipped, now)

@@ -138,9 +138,9 @@ class Registry(unittest.TestCase):
         self.assertIn("not sponsored", op.attribution)
 
     def test_the_manifest_asks_for_0_2_38_or_later(self):
-        # 0.2.50 since 2026-12-22: the Dutch delays by day, an NS train by its line. 0.2.49 since 2026-12-21: Denmark (saw_livetrack.rejseplan, LiveFeed). 0.2.45 since 2026-12-04: the switch on the Dutch calendar and the hover's note. 0.2.44 since 2026-11-28: NS's line look, saw_livetrack.ns.train_look (backlog 369). 0.2.42 from 2026-11-20: Live Track writes only its own map-card resource rows (hacs/default review). 0.2.40 from 2026-11-13: saw_livetrack.transperth (Perth, SSOT 20). 0.2.39 from 2026-11-13 (Adelaide, SSOT 19); V/Line needs 0.2.38.
+        # 0.2.57 since 2026-12-29: V/Line's timetable while its feed is dead (backlog 418). 0.2.50 since 2026-12-22: the Dutch delays by day, an NS train by its line. 0.2.49 since 2026-12-21: Denmark (saw_livetrack.rejseplan, LiveFeed). 0.2.45 since 2026-12-04: the switch on the Dutch calendar and the hover's note. 0.2.44 since 2026-11-28: NS's line look, saw_livetrack.ns.train_look (backlog 369). 0.2.42 from 2026-11-20: Live Track writes only its own map-card resource rows (hacs/default review). 0.2.40 from 2026-11-13: saw_livetrack.transperth (Perth, SSOT 20). 0.2.39 from 2026-11-13 (Adelaide, SSOT 19); V/Line needs 0.2.38.
         m = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
-        self.assertIn("saw-livetrack[gtfs]>=0.2.50,<0.3", m["requirements"])
+        self.assertIn("saw-livetrack[gtfs]>=0.2.57,<0.3", m["requirements"])
 
 
 class Cut(unittest.TestCase):
@@ -369,7 +369,8 @@ class CoordinatorWiring(unittest.TestCase):
         src = (HERE / "coordinator.py").read_text(encoding="utf-8")
         self.assertIn("get_shared_transport_vic_client(hass, op.transport_vic_consumer", src)
         self.assertIn("whole = client.feed_newest(consumer)", src)
-        self.assertIn("VLineTimetable(self._static_data()), whole)", src)
+        self.assertIn("static = self._static_data()\n        timetable = VLineTimetable(static)", src)
+        self.assertIn("self._vic_runs.update(positions, updates, now, timetable, whole)", src)
         self.assertIn("release_shared_transport_vic_client(self.hass, self.operator.transport_vic_consumer)", src)
         self.assertIn("SOURCE_TRANSPORT_VIC, SOURCE_TRANSPERTH)\n                and feed.header.HasField", src)
 

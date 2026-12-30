@@ -93,6 +93,10 @@
     "map_card_duplicate_resources": {
       "title": "Live Trackin karttakortti on rekisteröity useammin kuin kerran",
       "description": "Myös nämä kojelaudan resurssit lataavat karttakortin: {urls}. Vain yhtä käytetään, eivätkä muut tee mitään. Poista ne kohdassa Asetukset > Kojelaudat > Resurssit (Settings > Dashboards > Resources)."
+    },
+    "vline_feed_dead": {
+      "title": "{name}: reaaliaikainen syöte on pysähtynyt",
+      "description": "Transport Victoria ei ole lähettänyt uusia junien sijainteja {since} jälkeen (Melbournen aikaa), ja {trains} junan pitäisi olla liikenteessä. Kunnes syöte palaa, junat piirretään aikataulun mukaan: puoliksi läpinäkyvinä ja merkinnällä \"Timetable\". Joukossa voi olla peruttu juna. Tämä ilmoitus poistuu itsestään."
     }
   },
   "selector": {

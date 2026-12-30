@@ -93,6 +93,10 @@
     "map_card_duplicate_resources": {
       "title": "Live Tracks kortkort er registreret mere end én gang",
       "description": "Disse ressourcer indlæser også kortkortet: {urls}. Kun én bruges, og de andre gør ingenting. Fjern dem under Indstillinger > Betjeningspaneler > Ressourcer (Settings > Dashboards > Resources)."
+    },
+    "vline_feed_dead": {
+      "title": "{name}: livedata er holdt op",
+      "description": "Transport Victoria har ikke sendt nye togpositioner siden {since} (Melbourne-tid), og {trains} tog burde være i drift. Indtil dataene er tilbage, tegnes togene efter køreplanen: halvt gennemsigtige og mærket \"Timetable\". Et aflyst tog kan være iblandt dem. Denne besked forsvinder af sig selv."
     }
   },
   "selector": {

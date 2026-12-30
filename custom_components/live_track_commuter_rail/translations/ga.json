@@ -93,6 +93,10 @@
     "map_card_duplicate_resources": {
       "title": "Tá cárta léarscáile Live Track cláraithe níos mó ná uair amháin",
       "description": "Lódálann na hacmhainní deaise seo an cárta léarscáile freisin: {urls}. Ní úsáidtear ach ceann amháin, agus ní dhéanann na cinn eile faic. Bain iad i Settings > Dashboards > Resources."
+    },
+    "vline_feed_dead": {
+      "title": "{name}: tá an fotha beo stoptha",
+      "description": "Níor sheol Transport Victoria aon suíomh nua traenach ó {since} (am Melbourne), agus ba cheart {trains} traein a bheith ag rith. Go dtí go bhfillfidh an fotha, tarraingítear na traenacha de réir an amchláir: leath-thrédhearcach agus an focal \"Timetable\" orthu. D'fhéadfadh traein a cuireadh ar ceal a bheith ina measc. Imeoidh an fógra seo uaidh féin."
     }
   },
   "selector": {

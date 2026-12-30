@@ -24,6 +24,7 @@ import aiohttp
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -38,6 +39,7 @@ from .const import (
     CONF_TENANT,
     DEFAULT_SCAN_INTERVAL,
     DEFAULT_SHOW_PARKED,
+    DOMAIN,
     MAX_TRANSIENT_FAILURES,
     REQUEST_TIMEOUT,
     USER_AGENT,
@@ -51,13 +53,15 @@ from saw_livetrack.trafikverket import AuthRefused, KeyedError
 from saw_livetrack.irish_rail import KeyedError as IrishRailError
 from saw_livetrack.ns import AuthRefused as NsAuthRefused, KeyedError as NsKeyedError
 from saw_livetrack.tfnsw import AuthRefused as TfnswAuthRefused, KeyedError as TfnswKeyedError
-from saw_livetrack.transport_vic import AuthRefused as VicAuthRefused, KeyedError as VicKeyedError
-from saw_livetrack.vline import VLineRuns
+from saw_livetrack.transport_vic import (AuthRefused as VicAuthRefused, KeyedError as VicKeyedError,
+                                         KeyRefused as VicKeyRefused)
+from saw_livetrack.vline import TimetableFallback, VLineRuns, melbourne_time
 from . import entur_push, irish_runs, ns_lines, plausible, poll, rail, shapepath, sweden_lines, tracknet, tunnel
 from .operators import Operator
 from .operators.base import (SOURCE_DIGITRAFFIC, SOURCE_ENTUR, SOURCE_IRISH_RAIL, SOURCE_NS, SOURCE_RENFE,
                              SOURCE_TFNSW, SOURCE_TRAFIKVERKET, SOURCE_TRANSPORT_VIC)
 from .operators.vline import Timetable as VLineTimetable
+from .vline_runs import VLineTimetableRuns
 from .shared_digitraffic_rail import get_shared_rail_client, release_shared_rail_client
 from .shared_irish_rail import get_shared_irish_rail_client, release_shared_irish_rail_client
 from .shared_ns import get_shared_ns_client, release_shared_ns_client
@@ -211,10 +215,16 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._vic_runs: VLineRuns | None = None
         self._vic_version: Any = None
         self.vic_skipped: dict[str, int] | None = None
+        self._vic_fallback: TimetableFallback | None = None
+        self._vic_timetable: VLineTimetableRuns | None = None
+        self._vic_drawn: Any = None
         if op.source == SOURCE_TRANSPORT_VIC:
             self._vic = get_shared_transport_vic_client(hass, op.transport_vic_consumer,
                                                         str(entry.data.get(CONF_API_KEY, "")))
             self._vic_runs = VLineRuns()
+            # The feed dead (SSOT 32): which trains the timetable has out, and where each is drawn on its shape.
+            self._vic_fallback = TimetableFallback(op.transport_vic_consumer)
+            self._vic_timetable = VLineTimetableRuns()
         raw_source = None
         if self._tfnsw is not None:
             raw_source = partial(self._tfnsw_zip, op.tfnsw_timetable)
@@ -316,6 +326,8 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._vic is not None:
             self._vic = None
             release_shared_transport_vic_client(self.hass, self.operator.transport_vic_consumer)
+            # A reload finds a dead feed again on its first poll; a removed entry's notice must not stay.
+            ir.async_delete_issue(self.hass, DOMAIN, self._vic_issue)
 
     def _vic_zip(self) -> bytes | None:
         """The shared Transport Victoria client's copy of this consumer's folder, or None before it has one (blocking: the
@@ -332,17 +344,53 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def _read_vic(self) -> tuple[list, Any]:
         """(V/Line's runs to draw, the version of the client's copy the timetable is distilled from). The client's
         share of the feed through V/Line's rules (saw_livetrack.vline), with the whole feed's newest fix for the frozen
-        rule and this entry's timetable. Blocking: the executor. Raises the client's errors."""
+        rule and this entry's timetable. While the feed is dead (TimetableFallback; SSOT 32) the timetable's trains stand
+        beside them, as vline_runs' rows, and a failed read is no failure. Blocking: the executor. Raises the client's
+        errors."""
         op = self.operator
         client = self._vic
         consumer = op.transport_vic_consumer
-        positions, updates = client.for_consumer(consumer)
-        whole = client.feed_newest(consumer)
-        version = client.static_version(consumer)
-        reports, skipped = self._vic_runs.update(positions, updates, time.time(),
-                                                 VLineTimetable(self._static_data()), whole)
-        self.vic_skipped = skipped
-        return reports, version
+        static = self._static_data()
+        timetable = VLineTimetable(static)
+        try:
+            positions, updates = client.for_consumer(consumer)
+        except (VicAuthRefused, VicKeyRefused):
+            # The key, not the feed: the user is asked for a new one.
+            raise
+        except VicKeyedError:
+            now = time.time()
+            drawn = self._vic_fallback.step(None, None, None, now, timetable)
+            if not drawn.dead:
+                raise
+        else:
+            now = time.time()
+            whole = client.feed_newest(consumer)
+            reports, self.vic_skipped = self._vic_runs.update(positions, updates, now, timetable, whole)
+            drawn = self._vic_fallback.step(reports, updates, whole[0] if whole else None, now, timetable)
+        self._vic_drawn = drawn
+        rows = self._vic_timetable.poll(drawn.scheduled, static, now)
+        return [*drawn.reports, *rows], client.static_version(consumer)
+
+    @property
+    def _vic_issue(self) -> str:
+        return f"vline_feed_dead_{self.config_entry.entry_id}"
+
+    def _say_feed(self, event: str | None) -> None:
+        """The feed died or came back: one log line and a Repairs notice that goes with it (SSOT 32). On the event loop."""
+        name = self.operator.name
+        fallback = self._vic_fallback
+        if event == "dead":
+            since = melbourne_time(fallback.watch.silent_since)
+            _LOGGER.warning(
+                "%s: Transport Victoria has sent no new train position since %s (Melbourne time), and %s trains should be "
+                "running. They are drawn from the timetable until the feed is back", name, since, fallback.expected)
+            ir.async_create_issue(
+                self.hass, DOMAIN, self._vic_issue, is_fixable=False, severity=ir.IssueSeverity.WARNING,
+                translation_key="vline_feed_dead",
+                translation_placeholders={"name": name, "since": since, "trains": str(fallback.expected)})
+        elif event == "back":
+            _LOGGER.info("%s: Transport Victoria's live feed is back", name)
+            ir.async_delete_issue(self.hass, DOMAIN, self._vic_issue)
 
     async def _fetch_vic(self):
         """(runs, version) from the shared Transport Victoria client, or None on a failed fetch (HTTP 500 "(still) no
@@ -364,7 +412,8 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._vic is None:
             return None
         return {**self._vic.stats(), "runs": len(self._vic_runs.runs) if self._vic_runs else 0,
-                "skipped": self.vic_skipped}
+                "skipped": self.vic_skipped,
+                "fallback": {**self._vic_fallback.stats(), "unplaced": self._vic_timetable.unplaced}}
 
     def _tfnsw_zip(self, timetable: str | None = None) -> bytes | None:
         """The shared TfNSW client's copy of `timetable` (None: nswtrains), or None before it has one (blocking: the
@@ -792,6 +841,7 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             feed = None
             if got is not None:
                 feed, version = got
+                self._say_feed(self._vic_drawn.event)
                 if version != self._vic_version:
                     if self._vic_version is not None:
                         self._static.request_refresh()
@@ -929,7 +979,11 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self.feed_timestamp = int(feed.header.timestamp)
         # A fix older than the operator's limit is refused before Fleet sees it
         # (poll.fresh_only; SE Queensland's frozen fixes, SSOT 9.1).
-        observations, stale = poll.fresh_only(op.parse(feed), now, op.max_fix_age_s)
+        # A train from its timetable (V/Line, SSOT 32) has no fix, so no fix age: never refused by it.
+        parsed = op.parse(feed)
+        timed = self._vic_timetable.rows if self._vic_timetable is not None else {}
+        observations, stale = poll.fresh_only([o for o in parsed if o.vehicle_id not in timed], now, op.max_fix_age_s)
+        observations += [o for o in parsed if o.vehicle_id in timed]
         if op.obs_filter is not None:
             # The operator's own refusals (Norway: a finished run's train still in the feed).
             if op.obs_filter_updates:
@@ -942,6 +996,10 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             observations = self._plausible.filter(
                 observations, static, now,
                 untrusted=op.untrusted_fixes(feed) if op.untrusted_fixes is not None else ())
+        switched = self._vic_drawn.switched if self._vic_drawn is not None else ()
+        for vid in switched:
+            # From live to the timetable or back: no way between the two places (vline_runs.py).
+            self.fleet.restart(vid)
         result = self.fleet.update(
             observations, now,
             show_parked=self._show_parked, delays=delays, next_stops=next_stops,
@@ -985,5 +1043,11 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._dk_runs is not None:
             # Denmark: every train a no-fix estimate along its trip's shape, last of all (D3d, danish_runs.py).
             result["estimated"] = self._dk_runs.publish(result)
+        if self._vic_timetable is not None:
+            # V/Line while its feed is dead: marked no-fix estimates, last of all (D3d, vline_runs.py). The count stays the
+            # LIVE trains', so its history shows an outage.
+            result["estimated"] = self._vic_timetable.publish(result, switched)
+            result["trains_in_service"] = len({o.train or o.vehicle_id for o in observations
+                                               if o.in_service and o.vehicle_id not in timed})
         self._last_good = result
         return result

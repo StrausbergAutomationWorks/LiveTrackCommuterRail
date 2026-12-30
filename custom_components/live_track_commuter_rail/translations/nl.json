@@ -93,6 +93,10 @@
     "map_card_duplicate_resources": {
       "title": "De kaartweergave van Live Track is meer dan eens geregistreerd",
       "description": "Deze dashboardbronnen laden de kaartweergave ook: {urls}. Er wordt er maar één gebruikt; de andere doen niets. Verwijder ze via Instellingen > Dashboards > Bronnen (Settings > Dashboards > Resources)."
+    },
+    "vline_feed_dead": {
+      "title": "{name}: de live gegevens zijn gestopt",
+      "description": "Transport Victoria heeft sinds {since} (tijd in Melbourne) geen nieuwe treinposities gestuurd, terwijl er {trains} treinen zouden moeten rijden. Tot de gegevens terug zijn, worden de treinen volgens de dienstregeling getekend: half doorzichtig en met het woord \"Timetable\". Er kan een uitgevallen trein bij zijn. Deze melding verdwijnt vanzelf."
     }
   },
   "selector": {

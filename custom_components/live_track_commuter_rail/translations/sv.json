@@ -93,6 +93,10 @@
     "map_card_duplicate_resources": {
       "title": "Live Tracks kartkort är registrerat mer än en gång",
       "description": "De här resurserna läser också in kartkortet: {urls}. Bara ett används och de andra gör ingenting. Ta bort dem under Inställningar > Instrumentpaneler > Resurser (Settings > Dashboards > Resources)."
+    },
+    "vline_feed_dead": {
+      "title": "{name}: realtidsdata har upphört",
+      "description": "Transport Victoria har inte skickat någon ny tågposition sedan {since} (Melbournetid), och {trains} tåg borde vara i trafik. Tills data är tillbaka ritas tågen efter tidtabellen: halvt genomskinliga och märkta \"Timetable\". Ett inställt tåg kan finnas bland dem. Meddelandet försvinner av sig självt."
     }
   },
   "selector": {

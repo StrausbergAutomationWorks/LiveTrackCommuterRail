@@ -58,6 +58,9 @@ PASSTHROUGH = (
     "marker_symbol_outline_color",
     "late_threshold_min",
     "very_late_threshold_min",
+    # A V/Line train drawn from the timetable while the feed is dead (vline_runs.py): D4c-status, D4k.
+    "marker_status",
+    "marker_fade",
 )
 
 
