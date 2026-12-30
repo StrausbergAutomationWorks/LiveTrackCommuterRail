@@ -19,7 +19,7 @@ omista avoimista tiedoista.
 > Puuttuuko omasi? [Ehdota sitä](#auta-sitä-kasvamaan), tai lisää se itse:
 > autamme sinua.
 
-**Tila: 0.1.14, julkaistu.** Markkinapaikan luettelossa ([asenna se
+**Tila: 0.1.15, julkaistu.** Markkinapaikan luettelossa ([asenna se
 alempana](#asenna-se-vaihe-vaiheelta)).
 
 StrausbergAutomationWorksin alkuperäinen työ. Ei sidoksissa seuraaviin,
@@ -573,6 +573,13 @@ jäätyvät keskiyön tienoilla. Siksi juna säilyttää viimeisen sijaintinsa
 enintään 10 minuuttia ja poistuu sitten kartalta, ja myöhässä oleva juna voi
 kadota ennen viimeistä asemaansa. Myöhässä 6 minuutista (V/Linen sääntö
 lähijunille), paljon myöhässä 12 minuutista.
+
+**Kun V/Linen reaaliaikainen syöte pysähtyy** (ei uutta sijaintia 20
+minuuttiin, vaikka ainakin kolmen junan pitäisi olla liikkeellä), junat
+piirretään aikataulun mukaan puolella voimakkuudella ja merkinnällä
+"Timetable", ja siitä kertoo ilmoitus kohdassa **Korjaukset**. Peruttu juna voi
+silloin yhä näkyä. Jokainen juna palaa todelliseen sijaintiinsa, kun syöte
+palaa.
 
 ### NS Sprinter (Alankomaat)
 

@@ -18,7 +18,7 @@ next stop. Each railroad is added on its own, from its own open data.
 > countries. Is yours missing? [Suggest it](#help-it-grow), or add it
 > yourself: we will help you do it.
 
-**Status: 0.1.14, released.** In the Marketplace's catalog ([install it
+**Status: 0.1.15, released.** In the Marketplace's catalog ([install it
 below](#install-it-step-by-step)).
 
 Original work by StrausbergAutomationWorks. Not affiliated with, or endorsed
@@ -539,6 +539,12 @@ freeze around midnight. So a train keeps its last position for up to 10
 minutes and then leaves the map, and a late train can disappear before its
 last station. Late from 6 minutes (V/Line's rule for commuter services), very
 late from 12.
+
+**When V/Line's live feed stops** (no new position for 20 minutes while at
+least three trains should be running), its trains are drawn from the timetable
+at half strength, marked "Timetable", and a notice under **Repairs** says so. A
+cancelled train can then still be shown. Each train goes back to its live
+position when the feed returns.
 
 ### Perth's trains (Western Australia, Australia)
 

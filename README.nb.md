@@ -17,7 +17,7 @@ Hver bane legges til for seg, fra banens egne åpne data.
 > i 9 land på 3 kontinenter, og vi legger til flere baner og land. Mangler din?
 > [Foreslå den](#hjelp-den-å-vokse), eller legg den til selv: vi hjelper deg.
 
-**Status: 0.1.14, utgitt.** I katalogen til Marketplace ([installer den
+**Status: 0.1.15, utgitt.** I katalogen til Marketplace ([installer den
 nedenfor](#installer-den-trinn-for-trinn)).
 
 Originalt arbeid av StrausbergAutomationWorks. Ikke tilknyttet, eller
@@ -565,6 +565,12 @@ og posisjonene fryser rundt midnatt. Derfor beholder et tog sin siste posisjon
 i høyst 10 minutter og forlater så kartet, og et forsinket tog kan forsvinne
 før siste stasjon. Forsinket fra 6 minutter (V/Lines regel for lokaltog),
 svært forsinket fra 12.
+
+**Når V/Lines sanntidsstrøm stopper** (ingen ny posisjon på 20 minutter mens
+minst tre tog skulle vært i gang), tegnes togene etter rutetabellen i halv
+styrke og merket "Timetable", og et varsel under **Reparasjoner** sier fra. Et
+innstilt tog kan da fortsatt vises. Hvert tog går tilbake til sin virkelige
+posisjon når strømmen er tilbake.
 
 ### DSB S-tog og Lokaltog (Danmark)
 

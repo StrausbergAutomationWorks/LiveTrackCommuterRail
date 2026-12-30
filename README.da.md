@@ -18,7 +18,7 @@ Hver bane tilføjes for sig, ud fra dens egne åbne data.
 > Mangler din? [Foreslå den](#hjælp-den-med-at-vokse), eller tilføj den selv:
 > vi hjælper dig med det.
 
-**Status: 0.1.14, udgivet.** I Markedspladsens katalog ([installér den
+**Status: 0.1.15, udgivet.** I Markedspladsens katalog ([installér den
 nedenfor](#installation-trin-for-trin)).
 
 Originalt værk af StrausbergAutomationWorks. Ikke tilknyttet eller godkendt af
@@ -547,6 +547,12 @@ sin planlagte ankomst, uanset hvor toget er, og positionerne fryser omkring
 midnat. Derfor beholder et tog sin seneste position i op til 10 minutter og
 forlader så kortet, og et forsinket tog kan forsvinde før sin sidste station.
 Forsinket fra 6 minutter (V/Lines regel for nærbanetog), meget forsinket fra 12.
+
+**Når V/Lines livefeed går i stå** (ingen ny position i 20 minutter, mens
+mindst tre tog burde køre), tegnes togene efter køreplanen i halv styrke og
+mærket "Timetable", og en besked under **Reparationer** gør opmærksom på det.
+Et aflyst tog kan så stadig blive vist. Hvert tog går tilbage til sin
+liveposition, når feedet er i gang igen.
 
 ### Perths tog (Western Australia, Australien)
 

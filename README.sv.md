@@ -18,7 +18,7 @@ nästa station. Varje bana läggs till för sig, från bananas egna öppna data.
 > Saknas din? [Föreslå den](#hjälp-den-att-växa), eller lägg till den själv:
 > vi hjälper dig.
 
-**Status: 0.1.14, utgiven.** I Marknadsplatsens katalog ([installera den
+**Status: 0.1.15, utgiven.** I Marknadsplatsens katalog ([installera den
 nedan](#installera-den-steg-för-steg)).
 
 Originalarbete av StrausbergAutomationWorks. Inte knuten till, eller godkänd
@@ -556,6 +556,12 @@ runt midnatt. Därför behåller ett tåg sin senaste position i högst 10 minut
 och lämnar sedan kartan, och ett försenat tåg kan försvinna före sin sista
 station. Försenat från 6 minuter (V/Lines regel för pendeltåg), mycket
 försenat från 12.
+
+**När V/Lines realtidsflöde stannar** (ingen ny position på 20 minuter medan
+minst tre tåg borde vara i gång) ritas tågen efter tidtabellen med halv styrka
+och märkta "Timetable", och ett meddelande under **Lagningar** talar om det.
+Ett inställt tåg kan då ändå visas. Varje tåg går tillbaka till sin verkliga
+position när flödet är tillbaka.
 
 ### Perths tåg (Västaustralien, Australien)
 

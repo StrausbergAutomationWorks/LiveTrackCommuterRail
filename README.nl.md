@@ -19,7 +19,7 @@ open data.
 > landen toe. Ontbreekt de jouwe? [Stel hem voor](#help-het-groeien), of voeg
 > hem zelf toe: we helpen je daarbij.
 
-**Status: 0.1.14, uitgebracht.** In de catalogus van de Marktplaats ([installeer
+**Status: 0.1.15, uitgebracht.** In de catalogus van de Marktplaats ([installeer
 het hieronder](#installeren-stap-voor-stap)).
 
 Origineel werk van StrausbergAutomationWorks. Niet verbonden aan, of
@@ -557,6 +557,12 @@ zijn laatste positie hoogstens 10 minuten en verlaat dan de kaart, en kan een
 vertraagde trein verdwijnen voor zijn laatste station. Vertraagd vanaf 6
 minuten (de regel van V/Line voor forensendiensten), sterk vertraagd vanaf
 12.
+
+**Als de livefeed van V/Line stilvalt** (20 minuten geen nieuwe positie terwijl
+er minstens drie treinen zouden moeten rijden), worden de treinen volgens de
+dienstregeling op halve sterkte getekend, met "Timetable" erbij, en meldt een
+bericht onder **Reparaties** dat. Een geannuleerde trein kan dan nog steeds te
+zien zijn. Elke trein gaat terug naar zijn livepositie zodra de feed terug is.
 
 ### Treinen van Perth (West-Australië, Australië)
 

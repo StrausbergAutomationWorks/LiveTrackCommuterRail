@@ -19,7 +19,7 @@ sus propios datos abiertos.
 > ¿Falta la tuya? [Sugiérela](#ayúdanos-a-hacerlo-crecer), o añádela tú mismo:
 > te ayudaremos a hacerlo.
 
-**Estado: 0.1.14, publicado.** En el catálogo del Marketplace ([instálalo más
+**Estado: 0.1.15, publicado.** En el catálogo del Marketplace ([instálalo más
 abajo](#instalarlo-paso-a-paso)).
 
 Obra original de StrausbergAutomationWorks. Sin relación con Metra, el
@@ -568,6 +568,12 @@ medianoche. Por eso un tren conserva su última posición durante 10 minutos
 como máximo y luego sale del mapa, y un tren con retraso puede desaparecer
 antes de su última estación. Con retraso desde 6 minutos (la regla de V/Line
 para los servicios de cercanías), con mucho retraso desde 12.
+
+**Cuando el canal en directo de V/Line se detiene** (ninguna posición nueva en
+20 minutos mientras deberían circular al menos tres trenes), sus trenes se
+dibujan según el horario a media intensidad, marcados "Timetable", y un aviso
+en **Reparaciones** lo indica. Un tren cancelado puede entonces seguir
+apareciendo. Cada tren vuelve a su posición en directo cuando el canal vuelve.
 
 ### Trenes de Perth (Australia Occidental, Australia)
 

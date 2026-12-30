@@ -19,7 +19,7 @@ leith, óna shonraí oscailte féin.
 > iarnród agus tíortha leis. An bhfuil d'iarnród féin in easnamh?
 > [Mol é](#cuidigh-leis-fás), nó cuir leis tú féin é: cabhróimid leat.
 
-**Stádas: 0.1.14, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
+**Stádas: 0.1.15, eisithe.** I gcatalóg an Mhargaidh ([suiteáil thíos
 é](#suiteáil-é-céim-ar-chéim)).
 
 Saothar bunaidh le StrausbergAutomationWorks. Níl baint aige le Metra,
@@ -592,6 +592,12 @@ suíomhanna timpeall meán oíche. Mar sin coinníonn traein a suíomh deireanac
 feadh 10 nóiméad ar a mhéad agus fágann sí an léarscáil ansin, agus is féidir
 le traein mhoillithe imeacht roimh a stáisiún deireanach. Moillithe ó 6
 nóiméad (riail V/Line do sheirbhísí comaitéara), an-mhoillithe ó 12.
+
+**Nuair a stopann beofhotha V/Line** (gan suíomh nua ar feadh 20 nóiméad nuair
+ba chóir trí thraein ar a laghad a bheith ag rith), tarraingítear na traenacha
+de réir an chláir ama ar leathneart, marcáilte "Timetable", agus deir fógra
+faoi **Deisiúcháin** é sin. Is féidir go mbeidh traein a cuireadh ar ceal le
+feiceáil fós. Filleann gach traein ar a beoshuíomh nuair a fhilleann an fotha.
 
 ### DSB S-tog agus Lokaltog (An Danmhairg)
 
