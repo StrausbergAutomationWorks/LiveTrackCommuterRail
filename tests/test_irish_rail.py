@@ -588,7 +588,7 @@ class OperatorTests(unittest.TestCase):
         # 0.2.57 since 2026-12-29: V/Line's timetable while its feed is dead (backlog 418). 0.2.50 since 2026-12-22: the Dutch delays by day, an NS train by its line. 0.2.49 since 2026-12-21: Denmark (saw_livetrack.rejseplan, LiveFeed). 0.2.45 since 2026-12-04: the switch on the Dutch calendar and the hover's note. 0.2.44 since 2026-11-28: NS's line look, saw_livetrack.ns.train_look (backlog 369). 0.2.42 from 2026-11-20: Live Track writes only its own map-card resource rows (hacs/default review). 0.2.40 from 2026-11-13: saw_livetrack.transperth (Perth, SSOT 20). 0.2.39 from 2026-11-13: saw_livetrack.adelaide_metro (Adelaide, SSOT 19). 0.2.38 from 2026-11-13: V/Line's commuter consumer and saw_livetrack.vline (SSOT 17). 0.2.37 from
         # 2026-11-13: Sydney Trains in saw_livetrack.tfnsw (NSW, SSOT 16). 0.2.35 from 2026-11-11: saw_livetrack.ns
         # (NS, SSOT 15). 0.2.34 from 2026-11-11: the runs.
-        self.assertIn("saw-livetrack[gtfs]>=0.2.57,<0.3", m["requirements"])
+        self.assertIn("saw-livetrack[gtfs]>=0.2.59,<0.3", m["requirements"])
 
     def test_attributes_pass_the_band(self):
         self.assertIn("marker_inner_ring_color", attributes.PASSTHROUGH)
