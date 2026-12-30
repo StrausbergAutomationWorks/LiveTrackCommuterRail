@@ -352,6 +352,13 @@ class NextStopTests(Base):
                                        at_oslo((8, 8, 0)))
         self.assertEqual(nxt[T1][0], "Skøyen")           # a skipped stop is never the next
 
+    def test_a_train_that_has_not_left_is_still_going_there(self):
+        """Backlog 419: at Bryn at 08:09 with no delay; by the clock alone it is past Oslo S."""
+        tu = self.tu([])
+        self.assertEqual(nw.stops_from_updates(tu, self.st(), NOW)[0][T1][0], "Nationaltheatret")
+        nxt, _ = nw.stops_from_updates(tu, self.st(), NOW, observations=[obs(lat=BRYN[0], lon=BRYN[1], at=NOW)])
+        self.assertEqual(nxt[T1], ("Oslo S", NOW + 300))
+
     def test_unknown_and_finished(self):
         self.assertEqual(nw.stops_from_updates(self.tu([(1, 0, False)], trip="x"), self.st(), NOW), ({}, {}))
         self.assertEqual(nw.stops_from_updates(self.tu([(1, 0, False)]), None, NOW), ({}, {}))
@@ -364,6 +371,7 @@ class NextStopTests(Base):
     def test_registered(self):
         for op_id in ("vy", "go_ahead_norge", "flytoget"):
             self.assertIs(ops.OPERATORS[op_id].stops_from_updates, nw.stops_from_updates)
+            self.assertTrue(ops.OPERATORS[op_id].stops_read_fixes)
         for op in ops.OPERATORS.values():
             if op.source not in (base.SOURCE_ENTUR, base.SOURCE_TFNSW):   # NSW's: tests/test_nsw.py
                 self.assertIsNone(op.stops_from_updates, op.id)

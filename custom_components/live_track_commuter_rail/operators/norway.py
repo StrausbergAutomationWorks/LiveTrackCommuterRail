@@ -49,8 +49,10 @@ from zoneinfo import ZoneInfo
 
 from saw_livetrack.entur import (ATTRIBUTION, COMMUTER, TERMS_URL, TIME_ZONE, TRIP_UPDATES_URL, letters,
                                  line_from_route_id, local_id)
+from saw_livetrack.gtfs.place import RunPlaces
 from saw_livetrack.gtfs.schedule import next_by_timetable, update_delays
 
+from ..shapepath import trip_line
 from .base import SOURCE_ENTUR, Obs, Operator, position_of, vehicle_time
 from .qr_citytrain import shape_course
 
@@ -295,13 +297,19 @@ def short_name(station: str) -> str:
     return station[:-len(" stasjon")] if station.endswith(" stasjon") else station
 
 
-def stops_from_updates(tu, static: dict[str, Any] | None, now: float) -> tuple[dict, dict]:
+_PLACES = RunPlaces(trip_line)
+
+
+def stops_from_updates(tu, static: dict[str, Any] | None, now: float,
+                       observations: Iterable[Obs] = ()) -> tuple[dict, dict]:
     """({trip: (next stop's name, estimated arrival epoch)}, {trip: delay seconds at it}) from Entur's trip updates and
     the timetable (Operator.stops_from_updates). MEASURED 2026-11-08 (bin\\no_flt_debug.txt): Entur's updates list
     every stop of the run from the first, passed ones included, with a delay and no clock time, so the generic
     next_stops (first update not behind the train) took the ORIGIN. As Live Track Intercity Rail does for Norway: the
     first stop whose departure (else arrival) plus its delay is still ahead (saw_livetrack's next_by_timetable), never
-    the origin; the origin's delay counts for the stop after it."""
+    the origin; the origin's delay counts for the stop after it. A stop the train's own fix (observations) has not reached
+    is never passed (gtfs.RunPlaces)."""
+    fixes = {o.trip_id: o for o in observations if o.trip_id}
     ex = (static or {}).get("extras") or {}
     trips = ex.get("trip") or {}
     names = (static or {}).get("stops") or {}
@@ -323,7 +331,11 @@ def stops_from_updates(tu, static: dict[str, Any] | None, now: float) -> tuple[d
         known = dict(delays)
         if rows[0][0] in known and ahead[0][0] not in known:
             known[ahead[0][0]] = known[rows[0][0]]
-        got = next_by_timetable(ahead, known, skipped, now)
+        o = fixes.get(tid)
+        place = None
+        if o is not None:
+            place = _PLACES.place(static, o.vehicle_id, tid, o.lat, o.lon, epoch(o.observed_at), now, rows, delays)
+        got = next_by_timetable(ahead, known, skipped, now, place, origin=rows[0])
         if got is None:
             continue
         seq, sid, delay, eta = got
@@ -382,6 +394,7 @@ def make_operator(*, op_id: str, name: str, short: str, codespace: str, default_
         decorate=make_decorate(look),
         obs_filter=drop_finished,
         stops_from_updates=stops_from_updates,
+        stops_read_fixes=True,
         off_rail_m=OFF_RAIL_M,
         narn=False,
         stall_m=STALL_M,

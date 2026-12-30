@@ -106,6 +106,17 @@ def line_of(static: dict[str, Any], idx: int) -> Line | None:
     return _lines[idx]
 
 
+
+def trip_line(static: dict[str, Any], trip_id: str) -> tuple[list, dict[str, Any]] | None:
+    """(the trip's shape the way it runs, the timetable's stop positions) for saw_livetrack.gtfs.RunPlaces, or None."""
+    info = (static.get("trip_shapes") or {}).get(trip_id)
+    shapes = static.get("rail_shapes") or []
+    if not info or not 0 <= info[0] < len(shapes):
+        return None
+    line = shapes[info[0]]
+    return line[::-1] if len(info) > 1 and info[1] else line, static.get("stop_pos") or {}
+
+
 def trip_path(static: dict[str, Any] | None, trip_id: str | None,
               start: tuple[float, float], end: tuple[float, float]) -> list[list[float]] | None:
     """`track_path` from `start` (published last) to `end` (now) along the trip's own

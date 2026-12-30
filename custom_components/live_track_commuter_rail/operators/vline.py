@@ -51,10 +51,12 @@ import io
 import zipfile
 from typing import Any
 
+from saw_livetrack.gtfs.place import RunPlaces
 from saw_livetrack.transport_vic import (ATTRIBUTION, CKAN_URL, COMMUTER, REALTIME_BASE, TERMS_URL,
                                          VLINE_COMMUTER_ROUTES, route_code)
 from saw_livetrack.vline import ROW_GONE_TIMED_S, next_stop as vline_next_stop
 
+from ..shapepath import trip_line
 from .base import SOURCE_TRANSPORT_VIC, Obs, Operator
 from .qr_citytrain import shape_course
 
@@ -69,6 +71,7 @@ VERY_LATE_MIN = 12
 MAX_FIX_AGE_S = 600.0
 POSITIONS_URL = REALTIME_BASE + "vline/vehicle-positions"
 _WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+_PLACES = RunPlaces(trip_line)
 # extras["trip"] rows: [route_id, shape line, reversed, direction_id or None, first stop name, last stop name]
 
 
@@ -221,7 +224,7 @@ def parse(reports) -> list[Obs]:
 
 def vline_stops(reports, static: dict[str, Any] | None, now: float) -> tuple[dict, dict, dict]:
     """(next_stops {trip: (name, eta)}, trip_delays {trip: seconds}, extras {}): each run's next stop by the library's
-    rule (the timetable plus the update's delay, never the origin), named as published; a delay only where the update
+    rule (where the train is, the timetable plus the update's delay, never the origin), named as published; a delay only where the update
     gave one (D0)."""
     names = (static or {}).get("stops") or {}
     stops: dict[str, tuple[str, float | None]] = {}
@@ -235,7 +238,10 @@ def vline_stops(reports, static: dict[str, Any] | None, now: float) -> tuple[dic
             continue
         run = rep.run
         trip = run.table_id or run.trip_id
-        nxt = vline_next_stop(run.rows, run.delays, run.skipped, now)
+        place = None
+        if static and run.lat is not None and run.lon is not None:
+            place = _PLACES.place(static, rep.key, trip, run.lat, run.lon, run.when, now, run.rows, run.delays)
+        nxt = vline_next_stop(run.rows, run.delays, run.skipped, now, place)
         if nxt is None:
             continue
         _, stop, delay, eta = nxt

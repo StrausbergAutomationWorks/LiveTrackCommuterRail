@@ -194,7 +194,9 @@ class Operator:
     # (trip updates, the distilled timetable or None, now) -> (next_stops {trip: (name, eta)}, trip_delays {trip:
     # seconds}), in place of saw_livetrack's next_stops and stop_delays (Norway: Entur's updates list every stop with
     # delays only, so the generic rule took the origin). None: the generic rule.
-    stops_from_updates: Callable[[Any, dict[str, Any] | None, float], tuple[dict, dict]] | None = None
+    stops_from_updates: Callable[..., tuple[dict, dict]] | None = None
+    # True: stops_from_updates takes the poll's observations too, and answers from where each train is.
+    stops_read_fixes: bool = False
     # A feed of trip updates -> this operator's own, before anything reads them (Renfe:
     # one feed for every network; the timetable check must count its own trips). None:
     # the feed as fetched.

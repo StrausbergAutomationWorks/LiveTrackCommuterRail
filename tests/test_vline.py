@@ -226,6 +226,18 @@ class ParseAndStops(unittest.TestCase):
         self.assertEqual(delays, {TWIN: 300})
         self.assertEqual(extras, {})
 
+    def test_held_at_southern_cross_it_is_still_going_to_footscray(self):
+        """Backlog 419: not gone at 10:20, and by the clock alone Geelong's."""
+        st = static() | {"rail_shapes": [[[-37.818, 144.952], [-37.801, 144.903], [-38.144, 144.355]]],
+                         "trip_shapes": {TWIN: [0, False], DOWN: [0, True]},
+                         "stop_pos": {"SSS": [-37.818, 144.952], "FSY": [-37.801, 144.903], "GLG": [-38.144, 144.355]}}
+        reps = reports(positions((LIVE, -37.818, 144.952, T(10, 20))), None, T(10, 20), st=st)
+        self.assertEqual(vl.vline_stops(reps, static(), T(10, 20))[0][TWIN][0], "Geelong Station")
+        self.assertEqual(vl.vline_stops(reps, st, T(10, 20))[0][TWIN], ("Footscray Station", T(10, 30)))
+        # The other way along the same shape.
+        reps = reports(positions((DOWN, -38.144, 144.355, T(13, 0))), None, T(13, 0), st=st)
+        self.assertEqual(vl.vline_stops(reps, st, T(13, 0))[0][DOWN][0], "Footscray Station")
+
     def test_a_stop_the_timetable_cannot_name_is_not_shown(self):
         st = static()
         del st["stops"]["FSY"]

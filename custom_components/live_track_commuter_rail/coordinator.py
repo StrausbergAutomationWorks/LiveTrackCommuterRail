@@ -964,7 +964,8 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 next_stops = next_stops_from(tu, static, now)
             if op.stops_from_updates is not None:
                 # Norway: from the timetable plus the update's delays, never the origin.
-                next_stops, trip_delays = op.stops_from_updates(tu, static, now)
+                fixes = {"observations": op.parse(feed)} if op.stops_read_fixes else {}
+                next_stops, trip_delays = op.stops_from_updates(tu, static, now, **fixes)
 
         extras = None
         if op.parse_stops is not None:
