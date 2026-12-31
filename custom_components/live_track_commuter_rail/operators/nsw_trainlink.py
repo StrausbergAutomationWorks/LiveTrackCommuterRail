@@ -38,8 +38,10 @@ IDENTITY: <run>-<day of the run date>, the run being the trip id's first field (
 Sydney Trains' trip ids share (SN47.1421.149.64.N.2.92126706), so a run reads the same from either feed. Sydney Trains'
 start_date is the client's (0.2.37); without one, Sydney's day now.
 
-NEXT STOP: saw_livetrack's rule on the trip updates with each trip's origin call taken out (the origin is never a next
-stop, Intercity Rail's NSW rule and Norway's here), named by station, never platform (stops_from_updates, station_name).
+NEXT STOP: the first stop the train has not reached, from its fix on its trip's line (gtfs.RunPlaces; backlog 419), with
+the timetable plus the update's delays for the time. Without a fresh fix, a line or the trip's calls: saw_livetrack's rule
+on the trip updates alone. The origin is never a next stop (Intercity Rail's NSW rule and Norway's here); named by station,
+never platform (stops_from_updates, station_name).
 
 LABEL the line code (BMT, CCN, HUN, SCO, SHL: Transport for NSW's own "short abbreviated codes"), the run in the hover.
 THE LOOK (06_MAP_CONTRACT.md D4a-direction, hub Sydney Central): the line's timetable colour filled, white ring and
@@ -63,18 +65,23 @@ import csv
 import dataclasses
 import datetime as dt
 import io
+import math
 import re
 import time
 import zipfile
-from typing import Any, Callable
+from typing import Any, Callable, Iterable
 from zoneinfo import ZoneInfo
 
 from saw_livetrack.gtfs import next_stops, stop_delays
+from saw_livetrack.gtfs.place import RunPlaces
 from saw_livetrack.gtfs.realtime import sequence_by_stop
+from saw_livetrack.gtfs.schedule import PAST_S, next_by_timetable, update_delays
 from saw_livetrack.tfnsw import (ATTRIBUTION, COMMUTER, POSITIONS_URL, STATIC_URL, SYDNEY_COMMUTER,
                                  SYDNEY_POSITIONS_URL, SYDNEY_STATIC_URL, SYDNEYTRAINS, TERMS_URL, TIME_ZONE,
                                  sydney_consumer_of, timetable_of)
 
+from .. import poll
+from ..shapepath import trip_line
 from .base import SOURCE_TFNSW, Obs, Operator, position_of, vehicle_time
 from .qr_citytrain import shape_course
 
@@ -90,6 +97,10 @@ OFF_RAIL_M = 1000.0
 FINISHED_AGE_S = 300.0
 # S2 (design section 5): a fix older than this is not drawn, the family's 10-minute hold.
 MAX_FIX_AGE_S = 600.0
+# A fix further from the train's last one than this allows is not the train's place: nswtrains put SN47 60 km back along
+# its line for a reading, and four Kiama to Bomaderry trains 17 km off, each back on the next (MEASURED 2026-11-13).
+JUMP_KMH = 200.0
+JUMP_M = 10000.0
 INTERCITY_ROUTE_TYPE = "100"
 # Sydney Trains' timetable names its trips that carry no passengers so (trip_headsign), and many that do (is_empty).
 EMPTY_HEADSIGN = "Empty Train"
@@ -100,6 +111,10 @@ RUN_AFTER_S = 6 * 3600.0
 DEFAULT_COLOUR = "#F6891F"
 # extras["trip"] rows: [route_id, shape line, reversed, direction_id or None, first time s, last time s, first name,
 # last name, first stop_sequence, first stop_id, headsign, whether passengers can board and leave]
+# extras["calls"]: each kept trip's stops [stop_sequence, stop_id, arrival s, departure s], in order.
+_PLACES = RunPlaces(trip_line)
+# {vehicle_id: (lat, lon, fix time)} of the last fix believed.
+_BELIEVED: dict[str, tuple[float, float, float]] = {}
 _ZONE = ZoneInfo(TIME_ZONE)
 _RUN = re.compile(r"^[A-Za-z0-9]{2,8}$")
 # Tests patch this.
@@ -211,7 +226,8 @@ def short_name(station: str) -> str:
 
 
 def extras(z: zipfile.ZipFile, distilled: dict[str, Any], shape_index: dict[str, list[int]]) -> dict[str, Any]:
-    """static_extras: each route's [short name, colour, long name]; each kept trip's row (extras["trip"], above)."""
+    """static_extras: each route's [short name, colour, long name]; each kept trip's row (extras["trip"]) and
+    calls (extras["calls"], both above)."""
     routes = {r["route_id"]: [r.get("route_short_name", ""), _hex(r.get("route_color")), r.get("route_long_name", "")]
               for r in _rows(z, "routes.txt") if r.get("route_id")}
     stops = {r["stop_id"]: r for r in _rows(z, "stops.txt") if r.get("stop_id")}
@@ -224,6 +240,8 @@ def extras(z: zipfile.ZipFile, distilled: dict[str, Any], shape_index: dict[str,
     ends: dict[str, list] = {}
     boards: set[str] = set()
     leaves: set[str] = set()
+    calls: dict[str, list] = {}
+    passed: dict[str, set[int]] = {}
     for r in _rows(z, "stop_times.txt"):
         tid = r.get("trip_id", "")
         if tid not in keep:
@@ -240,6 +258,10 @@ def extras(z: zipfile.ZipFile, distilled: dict[str, Any], shape_index: dict[str,
         dep, arr = _secs(r.get("departure_time", "")), _secs(r.get("arrival_time", ""))
         t = dep if dep is not None else arr
         a = arr if arr is not None else t
+        if t is not None:
+            calls.setdefault(tid, []).append([seq, r.get("stop_id", ""), arr, dep])
+            if r.get("pickup_type") == "1" and r.get("drop_off_type") == "1":
+                passed.setdefault(tid, set()).add(seq)
         e = ends.get(tid)
         if e is None:
             ends[tid] = [seq, t, r.get("stop_id", ""), seq, a, r.get("stop_id", "")]
@@ -259,7 +281,12 @@ def extras(z: zipfile.ZipFile, distilled: dict[str, Any], shape_index: dict[str,
         trips[tid] = [r.get("route_id", ""), ix[0], ix[1], d if d in ("0", "1") else None, e[1], e[4],
                       short_name(name(e[2])), short_name(name(e[5])), e[0], e[2], r.get("trip_headsign", ""),
                       tid in boards and tid in leaves]
-    return {"route": routes, "trip": trips}
+    for tid, rows in calls.items():
+        # A stop nobody can board or leave at is run through, but for a train that carries nobody at all.
+        if tid in boards and tid in leaves:
+            rows[:] = [c for c in rows if c[0] not in passed.get(tid, ())]
+        rows.sort(key=lambda c: c[0])
+    return {"route": routes, "trip": trips, "calls": calls}
 
 
 def sydney_intercity(route: dict[str, str]) -> bool:
@@ -296,7 +323,8 @@ def merge(first: dict[str, Any] | None, second: dict[str, Any] | None) -> dict[s
     ex1, ex2 = first.get("extras") or {}, second.get("extras") or {}
     out["extras"] = {"route": {**(ex2.get("route") or {}), **(ex1.get("route") or {})},
                      "trip": {**{t: [r[0], moved(r[1]), *r[2:]] for t, r in (ex2.get("trip") or {}).items()},
-                              **(ex1.get("trip") or {})}}
+                              **(ex1.get("trip") or {})},
+                     "calls": {**(ex2.get("calls") or {}), **(ex1.get("calls") or {})}}
     out["fetched_at"] = float(first.get("fetched_at") or 0) + float(second.get("fetched_at") or 0)
     return out
 
@@ -397,6 +425,23 @@ def rows_of(static: dict[str, Any] | None, trip_id: str) -> list[tuple[int, str]
     return sorted(out)
 
 
+def at_timetabled_platforms(trip_update, rows: list[tuple[int, str]], names: dict[str, str]) -> None:
+    """A stop update at another platform than the timetable's gets the timetable's stop id for that station, in place.
+    Sydney Trains names the platform a train will use, and an id the trip's rows lack cannot be placed: the station was
+    passed over as if the train ran through it (471K at Sutherland, N448 at Central, MEASURED 2026-11-13)."""
+    i = 0
+    for u in trip_update.stop_time_update:
+        ahead = range(i, len(rows))
+        j = next((k for k in ahead if rows[k][1] == u.stop_id), None)
+        if j is None and names.get(u.stop_id):
+            station = station_name(names[u.stop_id])
+            j = next((k for k in ahead if station_name(names.get(rows[k][1]) or "") == station), None)
+            if j is not None:
+                u.stop_id = rows[j][1]
+        if j is not None:
+            i = j + 1
+
+
 def fill_sequences(feed, static: dict[str, Any] | None) -> int:
     """Each Sydney Trains trip update's stop sequences from its own timetable rows, in place (sequence_by_stop: a stop
     update the rows cannot place is removed, so a trip the cut lacks keeps none); how many stop updates placed. Sydney
@@ -410,19 +455,26 @@ def fill_sequences(feed, static: dict[str, Any] | None) -> int:
         tid = tu_.trip.trip_id.strip()
         if timetable_of(tid) != SYDNEYTRAINS:
             continue
-        placed += sequence_by_stop(tu_, rows_of(static, tid))
+        rows = rows_of(static, tid)
+        at_timetabled_platforms(tu_, rows, (static or {}).get("stops") or {})
+        placed += sequence_by_stop(tu_, rows)
     return placed
 
 
-def stops_from_updates(tu, static: dict[str, Any] | None, now: float) -> tuple[dict, dict]:
-    """saw_livetrack's next stops and delays, from the trip updates WITHOUT each trip's origin call: the origin is
-    never a next stop (Intercity Rail's rule for NSW TrainLink, and Norway's here). MEASURED live 2026-11-12 20:54: V945
-    waiting at Newcastle Interchange read "next Newcastle Interchange". Sydney Trains' sequences are filled first
-    (fill_sequences), so its origin is found by sequence too and its delays land on the timetable's stops."""
+def stops_from_updates(tu, static: dict[str, Any] | None, now: float,
+                       observations: Iterable[Obs] = ()) -> tuple[dict, dict]:
+    """({trip: (next stop's name, estimated arrival epoch)}, {trip: delay seconds}): by_place for a train whose place is
+    known, else saw_livetrack's from the trip updates WITHOUT each trip's origin call: the origin is never a next stop
+    (Intercity Rail's rule for NSW TrainLink, and Norway's here). MEASURED live 2026-11-12 20:54: V945 waiting at
+    Newcastle Interchange read "next Newcastle Interchange". Sydney Trains' sequences are filled first (fill_sequences),
+    so its origin is found by sequence too and its delays land on the timetable's stops."""
     trips = ((static or {}).get("extras") or {}).get("trip") or {}
     cut = type(tu)()
     cut.CopyFrom(tu)
     fill_sequences(cut, static)
+    said = {ent.trip_update.trip.trip_id.strip(): update_delays(ent.trip_update)
+            for ent in cut.entity if ent.HasField("trip_update")}
+    poll.drop_skipped(cut)
     for ent in cut.entity:
         if not ent.HasField("trip_update"):
             continue
@@ -432,7 +484,58 @@ def stops_from_updates(tu, static: dict[str, Any] | None, now: float) -> tuple[d
         if len(keep) != len(tu_.stop_time_update):
             del tu_.stop_time_update[:]
             tu_.stop_time_update.extend(keep)
-    return next_stops(cut, static, now), stop_delays(cut, static, now)
+    stops, delays = next_stops(cut, static, now), stop_delays(cut, static, now)
+    names = (static or {}).get("stops") or {}
+    for o in observations:
+        got = by_place(o, static, now, *said.get(o.trip_id or "", ({}, set())))
+        if got is None:
+            continue
+        seq, sid, delay, eta = got
+        stops.pop(o.trip_id, None)
+        delays.pop(o.trip_id, None)
+        if seq == static["extras"]["calls"][o.trip_id][-1][0] and eta is not None and eta < now - PAST_S:
+            # Arrived: no next stop.
+            continue
+        if names.get(sid):
+            stops[o.trip_id] = (names[sid], eta)
+        if o.trip_id in said and said[o.trip_id][0]:
+            # With no delay in the update nothing is said.
+            delays[o.trip_id] = int(delay)
+    return stops, delays
+
+
+def believable(o: Obs, fixed: float) -> bool:
+    """Whether a train could have come here since its last believed fix (JUMP_KMH, JUMP_M); a believed fix is kept."""
+    last = _BELIEVED.get(o.vehicle_id)
+    if last is not None:
+        north = math.radians(o.lat - last[0])
+        east = math.radians(o.lon - last[1]) * math.cos(math.radians(o.lat))
+        if 6371000.0 * math.hypot(north, east) > JUMP_M + abs(fixed - last[2]) * JUMP_KMH / 3.6:
+            return False
+    else:
+        for k in [k for k, v in _BELIEVED.items() if fixed - v[2] > 86400.0]:
+            del _BELIEVED[k]
+    _BELIEVED[o.vehicle_id] = (o.lat, o.lon, fixed)
+    return True
+
+
+def by_place(o: Obs, static: dict[str, Any] | None, now: float, delays: dict[int, int],
+             skipped: set[int]) -> tuple | None:
+    """next_by_timetable's answer for a train whose fix says where it is among its trip's calls; None where it cannot."""
+    calls = (((static or {}).get("extras") or {}).get("calls") or {}).get(o.trip_id or "")
+    fixed = epoch(o.observed_at)
+    if not calls or len(calls) < 2 or fixed is None or not believable(o, fixed):
+        return None
+    first, last = (next(t for t in call if t is not None) for call in (calls[0][:1:-1], calls[-1][2:]))
+    day = now - service_seconds(now, first, last)
+    rows = [(seq, sid, None if a is None else day + a, None if d is None else day + d) for seq, sid, a, d in calls]
+    place = _PLACES.place(static, o.vehicle_id, o.trip_id, o.lat, o.lon, fixed, now, rows, delays)
+    if place is None:
+        return None
+    known = dict(delays)
+    if rows[0][0] in known:
+        known.setdefault(rows[1][0], known[rows[0][0]])
+    return next_by_timetable(rows[1:], known, skipped, now, place, origin=rows[0])
 
 
 def latest_delays(updates) -> dict[str, int]:
@@ -559,6 +662,7 @@ NSW_TRAINLINK = Operator(
     obs_filter=refine,
     obs_filter_updates=True,
     stops_from_updates=stops_from_updates,
+    stops_read_fixes=True,
     off_rail_m=OFF_RAIL_M,
     narn=False,
     # ! A marker only: the shared client sends the key in the header `Authorization: apikey <key>`, never as a query

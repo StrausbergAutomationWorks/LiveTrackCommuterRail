@@ -691,6 +691,103 @@ class SydneySequences(unittest.TestCase):
         self.assertEqual(nsw.next_stops(_sydney_updates(), static, now)[SYD_TRIP], ("Central Station Platform 1", None))
 
 
+class NextStopByPlace(unittest.TestCase):
+    """The next stop from where the train is: calls at 0, 10, 20 and 30 km along a line running south."""
+
+    KM = 1 / 111.195
+    SIDS = ("A1", "B1", "C1", "D1")
+    NAMES = ("Central Station", "Strathfield Station", "Hornsby Station", "Gosford Station")
+
+    def setUp(self):
+        nsw._BELIEVED.clear()
+        pos = {sid: [-33.0 - 10 * i * self.KM, 151.0] for i, sid in enumerate(self.SIDS)}
+        noon = 12 * 3600
+        calls = [[i + 1, sid, noon + 600 * i, noon + 600 * i + 60] for i, sid in enumerate(self.SIDS)]
+        # It stands a quarter of an hour at its last station.
+        calls[-1][3] += 840
+        names = {sid: "%s Platform 1" % n for sid, n in zip(self.SIDS, self.NAMES)}
+        names["C2"] = "Hornsby Station, Platform 2"
+        self.static = {
+            "v": 4, "tz": "Australia/Sydney", "stops": names, "stop_pos": pos,
+            "sched": {SYD_TRIP: {sid: c[2] for sid, c in zip(self.SIDS, calls)}},
+            "stop_times": {SYD_TRIP: {str(c[0]): [c[1], "12:%02d:00" % (10 * i)] for i, c in enumerate(calls)}},
+            "rail_shapes": [[[-33.0 - k * self.KM, 151.0] for k in range(31)]], "trip_shapes": {SYD_TRIP: [0, 0]},
+            "extras": {"trip": {SYD_TRIP: ["CCN_1a", 0, 0, "0", noon, noon + 1800, "Central", "Gosford", 1, "A1",
+                                           "Gosford"]},
+                       "calls": {SYD_TRIP: calls}}}
+
+    def at(self, minute):
+        return dt.datetime(2026, 11, 13, 12, minute, tzinfo=SYD).timestamp()
+
+    def ask(self, km, minute, stops=("A1", "B1", "C1", "D1"), delay=0, age=30, skip=()):
+        tu = _sydney_updates(stops=stops)
+        for u in tu.entity[0].trip_update.stop_time_update:
+            u.arrival.delay = delay
+            if u.stop_id in skip:
+                u.schedule_relationship = 1
+        now = self.at(minute)
+        o = base.Obs(vehicle_id="S1-13", lat=-33.0 - km * self.KM, lon=151.0, trip_id=SYD_TRIP, train="S1", in_service=True,
+                     observed_at=dt.datetime.fromtimestamp(now - age, dt.timezone.utc))
+        stops_, late = nsw.stops_from_updates(tu, self.static, now, observations=[o])
+        got = stops_.get(SYD_TRIP)
+        return (nsw.station_name(got[0]), got[1]) if got else None, late.get(SYD_TRIP)
+
+    def test_a_held_train_keeps_the_stop_it_has_not_reached(self):
+        # 12:25 and 5 km along: the timetable alone says Gosford.
+        (name, eta), _ = self.ask(5, 25)
+        self.assertEqual(name, "Strathfield Station")
+        self.assertGreaterEqual(eta, self.at(25))
+        nsw._BELIEVED.clear()
+        self.assertEqual(self.ask(5, 25, age=400)[0][0], "Gosford Station")
+
+    def test_a_stop_behind_is_never_next(self):
+        self.assertEqual(self.ask(15, 8)[0][0], "Hornsby Station")
+
+    def test_a_skipped_stop_is_passed_over(self):
+        self.assertEqual(self.ask(12, 12)[0][0], "Hornsby Station")
+        self.assertEqual(self.ask(12, 12, skip=("C1",))[0][0], "Gosford Station")
+
+    def test_no_next_stop_once_it_has_arrived(self):
+        self.assertEqual(self.ask(29.95, 30)[0][0], "Gosford Station")
+        self.assertEqual(self.ask(29.95, 40), (None, None))
+
+    def test_another_platform_keeps_its_station_and_its_delay(self):
+        got, late = self.ask(12, 12, stops=("A1", "B1", "C2", "D1"), delay=240)
+        self.assertEqual(got, ("Hornsby Station", self.at(24)))
+        self.assertEqual(late, 240)
+        tu = _sydney_updates(stops=("B1", "C2", "D1"))
+        self.assertEqual(nsw.fill_sequences(tu, self.static), 3)
+        self.assertEqual([u.stop_sequence for u in tu.entity[0].trip_update.stop_time_update], [2, 3, 4])
+
+    def test_a_leap_no_train_makes_is_not_believed(self):
+        self.assertEqual(self.ask(25, 25)[0][0], "Gosford Station")
+        # A minute later the feed puts it 24 km back; then it returns.
+        (name, _), late = self.ask(1, 26)
+        self.assertEqual((name, late), ("Gosford Station", 0))
+        self.assertEqual(self.ask(26, 27)[0][0], "Gosford Station")
+        # The same place, once a train could have got there.
+        self.assertEqual(self.ask(1, 45)[0][0], "Strathfield Station")
+
+    def test_without_calls_the_updates_alone(self):
+        # A timetable stored before the calls were kept.
+        del self.static["extras"]["calls"]
+        self.assertEqual(self.ask(5, 25)[0][0], "Gosford Station")
+
+    def test_the_coordinator_gives_the_fixes_and_the_skipped_stops(self):
+        self.assertTrue(nsw.NSW_TRAINLINK.stops_read_fixes)
+        src = (HERE / "coordinator.py").read_text(encoding="utf-8")
+        self.assertIn("op.stops_from_updates(whole, static, now, **fixes)", src)
+        self.assertLess(src.index("tu.CopyFrom(whole)"), src.index("poll.drop_skipped(tu)"))
+
+    def test_the_timetable_keeps_each_trips_calls(self):
+        ex = nsw.extras(zip_of(TIMETABLE), {"sched": {"KN56.x": {}}}, {"S1": [4, 1]})
+        rows = ex["calls"]["KN56.x"]
+        self.assertEqual((rows[0][:2], rows), ([1, "BMD2"], sorted(rows, key=lambda r: r[0])))
+        a, b = _first(), _second()
+        a["extras"]["calls"], b["extras"]["calls"] = {NSW_TRIP: [[1, "A", 0, 0]]}, {SYD_TRIP: [[1, "B", 0, 0]]}
+        self.assertEqual(set(nsw.merge(a, b)["extras"]["calls"]), {NSW_TRIP, SYD_TRIP})
+
+
 class LatestDelays(unittest.TestCase):
     def test_the_last_update_with_a_delay(self):
         tu = _sydney_updates()
