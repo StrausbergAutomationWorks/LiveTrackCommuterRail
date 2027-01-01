@@ -78,7 +78,7 @@ class Entry:
         poll.unstall_stale(r, obs, now, vl.VLINE.stand_max_fix_age_s)
         poll.decorate_all(r, obs, STATIC, vl.decorate)
         shapepath.add_shape_paths(r, obs, STATIC)
-        self.n = self.timed.publish(r, d.switched)
+        self.n = self.timed.publish(r, d.switched, d.dead)
         return r["vehicles"]
 
     def die(self, now, tu=None):
@@ -169,6 +169,22 @@ class Switching(unittest.TestCase):
         self.assertNotIn("position_source", v[FIRST])
 
 
+class Thin(unittest.TestCase):
+    """1 January 2027 (backlog 424): a feed that lives with one of four trains in it."""
+
+    def test_the_live_one_stays_live_and_the_rest_are_drawn(self):
+        e = Entry()
+        for s in range(0, 601, 30):
+            now = T(10, 45, s)
+            v = e.poll(now, positions(("01-GEL--5-T0-8751", -37.95 - s / 1e4, 144.60, now - 20)))
+        self.assertEqual((e.drawn.event, e.drawn.dead, e.n, sorted(v)), ("thin", False, 3, ["8751-13", "8753-13", "8755-13", "8757-13"]))
+        for k in ("marker_status", "marker_fade", "position_source"):
+            self.assertNotIn(k, v[FIRST])
+        rec = v["8753-13"]
+        self.assertEqual((rec["marker_status"], rec["position_source"]), ("Timetable", "estimated"))
+        self.assertEqual(rec["line_name"], "Train 8753 · Geelong - Melbourne · timetable only, no live position")
+
+
 class Wiring(unittest.TestCase):
     """The coordinator imports Home Assistant: its source text, as test_vline does."""
 
@@ -177,8 +193,19 @@ class Wiring(unittest.TestCase):
         self.assertIn("except (VicAuthRefused, VicKeyRefused):", src)
         self.assertIn("self._say_feed(self._vic_drawn.event)", src)
         self.assertIn("self.fleet.restart(vid)", src)
-        self.assertIn("self._vic_timetable.publish(result, switched)", src)
+        self.assertIn("self._vic_timetable.publish(result, switched, self._vic_drawn.dead)", src)
         self.assertIn('translation_key="vline_feed_dead"', src)
+        self.assertIn('elif event == "thin":', src)
+        self.assertIn('translation_key="vline_feed_thin"', src)
+
+    def test_the_notice_in_every_language(self):
+        files = [COMP / "strings.json", *sorted((COMP / "translations").glob("*.json"))]
+        self.assertEqual(len(files), 9)
+        for f in files:
+            issues = json.loads(f.read_text(encoding="utf-8"))["issues"]
+            self.assertIn("{name}", issues["vline_feed_thin"]["title"])
+            for p in ("{live}", "{trains}", "{since}", '"Timetable"'):
+                self.assertIn(p, issues["vline_feed_thin"]["description"], f.name)
 
 
 if __name__ == "__main__":

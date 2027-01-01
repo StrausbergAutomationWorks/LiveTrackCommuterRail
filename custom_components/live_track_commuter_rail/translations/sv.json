@@ -97,6 +97,10 @@
     "vline_feed_dead": {
       "title": "{name}: realtidsdata har upphört",
       "description": "Transport Victoria har inte skickat någon ny tågposition sedan {since} (Melbournetid), och {trains} tåg borde vara i trafik. Tills data är tillbaka ritas tågen efter tidtabellen: halvt genomskinliga och märkta \"Timetable\". Ett inställt tåg kan finnas bland dem. Meddelandet försvinner av sig självt."
+    },
+    "vline_feed_thin": {
+      "title": "{name}: de flesta tåg saknar realtidsposition",
+      "description": "Transport Victoria skickar bara en position för {live} av de {trains} tåg som borde vara i trafik ({since}, Melbournetid). Tills resten är tillbaka ritas de efter tidtabellen: halvt genomskinliga och märkta \"Timetable\". Ett inställt tåg kan finnas bland dem. Meddelandet försvinner av sig själv."
     }
   },
   "selector": {

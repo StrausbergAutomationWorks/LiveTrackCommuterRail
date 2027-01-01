@@ -97,6 +97,10 @@
     "vline_feed_dead": {
       "title": "{name}: livedata er holdt op",
       "description": "Transport Victoria har ikke sendt nye togpositioner siden {since} (Melbourne-tid), og {trains} tog burde være i drift. Indtil dataene er tilbage, tegnes togene efter køreplanen: halvt gennemsigtige og mærket \"Timetable\". Et aflyst tog kan være iblandt dem. Denne besked forsvinder af sig selv."
+    },
+    "vline_feed_thin": {
+      "title": "{name}: de fleste tog mangler en liveposition",
+      "description": "Transport Victoria sender kun en position for {live} af de {trains} tog, der burde være i drift ({since}, Melbourne-tid). Indtil resten er tilbage, tegnes de efter køreplanen: halvt gennemsigtige og mærket \"Timetable\". Et aflyst tog kan være iblandt dem. Denne besked forsvinder af sig selv."
     }
   },
   "selector": {

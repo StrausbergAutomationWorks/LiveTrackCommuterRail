@@ -97,6 +97,10 @@
     "vline_feed_dead": {
       "title": "{name}: sanntidsdataene har stoppet",
       "description": "Transport Victoria har ikke sendt nye togposisjoner siden {since} (Melbourne-tid), og {trains} tog skulle ha vært i trafikk. Til dataene er tilbake, tegnes togene etter rutetabellen: halvt gjennomsiktige og merket \"Timetable\". Et innstilt tog kan være blant dem. Denne meldingen forsvinner av seg selv."
+    },
+    "vline_feed_thin": {
+      "title": "{name}: de fleste tog mangler sanntidsposisjon",
+      "description": "Transport Victoria sender bare posisjon for {live} av de {trains} togene som skulle ha vært i trafikk ({since}, Melbourne-tid). Til resten er tilbake, tegnes de etter rutetabellen: halvt gjennomsiktige og merket \"Timetable\". Et innstilt tog kan være blant dem. Denne meldingen forsvinner av seg selv."
     }
   },
   "selector": {

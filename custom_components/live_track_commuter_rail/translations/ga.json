@@ -97,6 +97,10 @@
     "vline_feed_dead": {
       "title": "{name}: tá an fotha beo stoptha",
       "description": "Níor sheol Transport Victoria aon suíomh nua traenach ó {since} (am Melbourne), agus ba cheart {trains} traein a bheith ag rith. Go dtí go bhfillfidh an fotha, tarraingítear na traenacha de réir an amchláir: leath-thrédhearcach agus an focal \"Timetable\" orthu. D'fhéadfadh traein a cuireadh ar ceal a bheith ina measc. Imeoidh an fógra seo uaidh féin."
+    },
+    "vline_feed_thin": {
+      "title": "{name}: níl suíomh beo ag formhór na dtraenacha",
+      "description": "Ní sheolann Transport Victoria suíomh ach do {live} as an {trains} traein ba cheart a bheith ag rith ({since}, am Melbourne). Go dtí go bhfillfidh an chuid eile, tarraingítear iad de réir an amchláir: leath-thrédhearcach agus an focal \"Timetable\" orthu. D'fhéadfadh traein a cuireadh ar ceal a bheith ina measc. Imeoidh an fógra seo uaidh féin."
     }
   },
   "selector": {

@@ -344,8 +344,8 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def _read_vic(self) -> tuple[list, Any]:
         """(V/Line's runs to draw, the version of the client's copy the timetable is distilled from). The client's
         share of the feed through V/Line's rules (saw_livetrack.vline), with the whole feed's newest fix for the frozen
-        rule and this entry's timetable. While the feed is dead (TimetableFallback; SSOT 32) the timetable's trains stand
-        beside them, as vline_runs' rows, and a failed read is no failure. Blocking: the executor. Raises the client's
+        rule and this entry's timetable. While the feed is dead or thin (TimetableFallback; SSOT 32) the timetable's trains
+        stand beside them, as vline_runs' rows; while it is dead a failed read is no failure. Blocking: the executor. Raises the client's
         errors."""
         op = self.operator
         client = self._vic
@@ -376,7 +376,7 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return f"vline_feed_dead_{self.config_entry.entry_id}"
 
     def _say_feed(self, event: str | None) -> None:
-        """The feed died or came back: one log line and a Repairs notice that goes with it (SSOT 32). On the event loop."""
+        """The feed died, lost most of its trains or came back: one log line and a Repairs notice that goes with it (SSOT 32). On the event loop."""
         name = self.operator.name
         fallback = self._vic_fallback
         if event == "dead":
@@ -388,6 +388,16 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self.hass, DOMAIN, self._vic_issue, is_fixable=False, severity=ir.IssueSeverity.WARNING,
                 translation_key="vline_feed_dead",
                 translation_placeholders={"name": name, "since": since, "trains": str(fallback.expected)})
+        elif event == "thin":
+            since = melbourne_time(time.time())
+            trains, live = fallback.seen
+            _LOGGER.warning(
+                "%s: Transport Victoria has a live position for only %s of the %s trains that should be running, at %s "
+                "(Melbourne time). The rest are drawn from the timetable until they are back", name, live, trains, since)
+            ir.async_create_issue(
+                self.hass, DOMAIN, self._vic_issue, is_fixable=False, severity=ir.IssueSeverity.WARNING,
+                translation_key="vline_feed_thin",
+                translation_placeholders={"name": name, "since": since, "trains": str(trains), "live": str(live)})
         elif event == "back":
             _LOGGER.info("%s: Transport Victoria's live feed is back", name)
             ir.async_delete_issue(self.hass, DOMAIN, self._vic_issue)
@@ -1051,9 +1061,9 @@ class CommuterRailCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # Denmark: every train a no-fix estimate along its trip's shape, last of all (D3d, danish_runs.py).
             result["estimated"] = self._dk_runs.publish(result)
         if self._vic_timetable is not None:
-            # V/Line while its feed is dead: marked no-fix estimates, last of all (D3d, vline_runs.py). The count stays the
+            # V/Line while its feed is dead or thin: marked no-fix estimates, last of all (D3d, vline_runs.py). The count stays the
             # LIVE trains', so its history shows an outage.
-            result["estimated"] = self._vic_timetable.publish(result, switched)
+            result["estimated"] = self._vic_timetable.publish(result, switched, self._vic_drawn.dead)
             result["trains_in_service"] = len({o.train or o.vehicle_id for o in observations
                                                if o.in_service and o.vehicle_id not in timed})
         self._last_good = result

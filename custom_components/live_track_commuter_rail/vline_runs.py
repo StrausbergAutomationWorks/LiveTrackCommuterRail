@@ -6,6 +6,9 @@ the map went empty and nothing said why. When the feed is dead, which trains are
 saw-livetrack 0.2.57's (vline.TimetableFallback); where a run is drawn along its shape and what is published are
 irish_runs.py's, as Perth's and Denmark's are. This module is what differs:
 
+THIN (backlog 424). On 1 January 2027 the feed lived with 3 of 33 trains in it: then the live ones stay live
+and only the missing ones are drawn here, each saying "no live position" and not that the feed is down.
+
 ONE ENTRY, TWO SOURCES. Perth's trains are always the timetable's; here a train is live on one poll and the timetable's on
 the next, under one identity ("8810-30"), so on one marker. On the poll where a train changes source it is PLACED
 (`position_jump`), never slid: the two places are not two fixes of one journey, and a straight slide between them would
@@ -48,14 +51,16 @@ class VLineTimetableRuns(IrishRuns):
         self.rows = {r["key"]: r for r in rows}
         return rows
 
-    def publish(self, result: dict[str, Any], switched: Iterable[str] = ()) -> int:  # type: ignore[override]
+    def publish(self, result: dict[str, Any], switched: Iterable[str] = (),  # type: ignore[override]
+                dead: bool = True) -> int:
         """The timetable's trains as marked no-fix estimates, and every train that changed source placed, in place, after
-        Fleet and everything else that touches a record; how many are the timetable's."""
+        Fleet and everything else that touches a record; how many are the timetable's. `dead`: the whole feed is, not
+        these trains' places in it."""
         n = super().publish(result)
         vehicles = result.get("vehicles") or {}
         for vid, rec in vehicles.items():
             if vid in self.rows:
-                mark_timetable(rec)
+                mark_timetable(rec, dead)
         for vid in switched:
             if vid in vehicles:
                 vehicles[vid]["position_jump"] = True

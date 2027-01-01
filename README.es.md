@@ -574,6 +574,9 @@ para los servicios de cercanías), con mucho retraso desde 12.
 dibujan según el horario a media intensidad, marcados "Timetable", y un aviso
 en **Reparaciones** lo indica. Un tren cancelado puede entonces seguir
 apareciendo. Cada tren vuelve a su posición en directo cuando el canal vuelve.
+Si durante diez minutos menos de un tercio de
+los trenes que deberían circular tiene posición en directo, solo los que faltan
+se dibujan así.
 
 ### Trenes de Perth (Australia Occidental, Australia)
 

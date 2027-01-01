@@ -97,6 +97,10 @@
     "vline_feed_dead": {
       "title": "{name}: de live gegevens zijn gestopt",
       "description": "Transport Victoria heeft sinds {since} (tijd in Melbourne) geen nieuwe treinposities gestuurd, terwijl er {trains} treinen zouden moeten rijden. Tot de gegevens terug zijn, worden de treinen volgens de dienstregeling getekend: half doorzichtig en met het woord \"Timetable\". Er kan een uitgevallen trein bij zijn. Deze melding verdwijnt vanzelf."
+    },
+    "vline_feed_thin": {
+      "title": "{name}: de meeste treinen hebben geen live positie",
+      "description": "Transport Victoria stuurt maar voor {live} van de {trains} treinen die zouden moeten rijden een positie ({since}, tijd in Melbourne). Tot de rest terug is, worden die volgens de dienstregeling getekend: half doorzichtig en met het woord \"Timetable\". Er kan een uitgevallen trein bij zijn. Deze melding verdwijnt vanzelf."
     }
   },
   "selector": {

@@ -97,6 +97,10 @@
     "vline_feed_dead": {
       "title": "{name}: los datos en directo se han detenido",
       "description": "Transport Victoria no ha enviado ninguna posición nueva de trenes desde {since} (hora de Melbourne), y debería haber {trains} trenes en circulación. Hasta que vuelvan los datos, los trenes se dibujan según el horario: semitransparentes y con la palabra \"Timetable\". Puede haber algún tren cancelado entre ellos. Este aviso desaparece solo."
+    },
+    "vline_feed_thin": {
+      "title": "{name}: la mayoría de los trenes no tiene posición en directo",
+      "description": "Transport Victoria solo envía la posición de {live} de los {trains} trenes que deberían estar en circulación ({since}, hora de Melbourne). Hasta que vuelvan los demás, se dibujan según el horario: semitransparentes y con la palabra \"Timetable\". Puede haber algún tren cancelado entre ellos. Este aviso desaparece solo."
     }
   },
   "selector": {
